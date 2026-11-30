@@ -125,6 +125,9 @@ export interface FrameworkFileRole {
     confidence: number;
 }
 
+/** File selection strategy */
+export type FileSelectionStrategy = "entry-points" | "whole-directories";
+
 /** Configuration for the parser */
 export interface ParserConfig {
     /** Repository root directory */
@@ -141,6 +144,8 @@ export interface ParserConfig {
     followSymlinks: boolean;
     /** Framework adapters to use */
     adapters: FrameworkAdapter[];
+    /** File selection strategy */
+    selectionStrategy: FileSelectionStrategy;
 }
 
 export const DEFAULT_CONFIG: Omit<ParserConfig, "rootDir"> = {
@@ -172,4 +177,5 @@ export const DEFAULT_CONFIG: Omit<ParserConfig, "rootDir"> = {
     maxFileSize: 1024 * 1024, // 1MB
     followSymlinks: false,
     adapters: [],
+    selectionStrategy: "whole-directories",
 };

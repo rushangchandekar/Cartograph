@@ -19,7 +19,7 @@
       "ext": ".ts",
       "loc": 35,
       "totalLines": 42,
-      "hash": "c7b2df0593564dc93ead414fd03d5e4139aa95fafa5b4b687795831159467bd3",
+      "hash": "abe1b0cc98bbcbf2c75726adf1c654221d2b92ab9842fe311846d679c17ce1a3",
       "language": "typescript",
       "parsed": true
     },
@@ -41,7 +41,7 @@
       "ext": ".tsx",
       "loc": 130,
       "totalLines": 143,
-      "hash": "1354b1865cb1c4b21e45614fa13540df8498e565c7d7d977218455f6ba5d0167",
+      "hash": "1246dad09e253345042f1d550905917f480890572ffd095a08d9db57017317fd",
       "language": "typescript",
       "parsed": true
     },
@@ -118,7 +118,7 @@
       "ext": ".tsx",
       "loc": 110,
       "totalLines": 119,
-      "hash": "dea10d8c5f9b5e2258bd2240fe3fa764859a6d7a644db21ca37c93db73cc2077",
+      "hash": "9a388bd50cb336da15361eb65f29d0189fd4ba91e9aed8ed51149af5403356b9",
       "language": "typescript",
       "parsed": true
     },
@@ -129,7 +129,7 @@
       "ext": ".tsx",
       "loc": 157,
       "totalLines": 169,
-      "hash": "a96bc4524066ffdb303bf2a94a500ed0582c4e2333e4eef003b9994c8b7926ba",
+      "hash": "708c4ac128c009995e1d5de24723eafcf9f79034c58e04debae4da9479b2e773",
       "language": "typescript",
       "parsed": true
     },
@@ -138,9 +138,9 @@
       "relativePath": "components/canvas-right-pane.tsx",
       "folder": "components",
       "ext": ".tsx",
-      "loc": 125,
-      "totalLines": 135,
-      "hash": "0b79e41b7dd1bd9598170fb7f2d3f798bbeb5a64b256087bf709a667debe7203",
+      "loc": 211,
+      "totalLines": 228,
+      "hash": "90167bce7ccc71c1a73d69282edeb7710a459620fe13ff987c44ca1996382122",
       "language": "typescript",
       "parsed": true
     },
@@ -149,9 +149,9 @@
       "relativePath": "components/canvas-shell.tsx",
       "folder": "components",
       "ext": ".tsx",
-      "loc": 172,
-      "totalLines": 196,
-      "hash": "6d19535596bd26a4b5fe1f1b41aca875d64ad9cdc4375ac76e7df392978eb068",
+      "loc": 178,
+      "totalLines": 202,
+      "hash": "22facdf3525e6cf61a5b49a150b0f84c022440461b188a19cd4c831ccc30a657",
       "language": "typescript",
       "parsed": true
     },
@@ -217,7 +217,7 @@
       "ext": ".ts",
       "loc": 352,
       "totalLines": 426,
-      "hash": "13b3e23083cab51d1e25ad0a52adf9a53a4fedc294af561cee1832b97ed2455b",
+      "hash": "a7e4f2a3c871e6a01cb48762c9b4094fc1a787fa3a8d68b036832ff352013fde",
       "language": "typescript",
       "parsed": true
     },
@@ -283,7 +283,7 @@
       "ext": ".ts",
       "loc": 6,
       "totalLines": 8,
-      "hash": "59c49f30eac4952f62023cf5e74b721f1400d472698db4d4e7698ab448842192",
+      "hash": "6d727c509edb3eb113261ebf5428f13f11d0e1bbb35debfd96d8317dce307617",
       "language": "typescript",
       "parsed": true
     },
@@ -689,6 +689,14 @@
       "line": 5
     },
     {
+      "from": "components/canvas-right-pane.tsx",
+      "to": "lib/parse-result.ts",
+      "specifier": "@/lib/parse-result",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
       "from": "components/canvas-shell.tsx",
       "to": "",
       "specifier": "react",
@@ -1029,8 +1037,8 @@
     }
   ],
   "coverage": {
-    "totalImports": 81,
-    "resolved": 24,
+    "totalImports": 82,
+    "resolved": 25,
     "external": 55,
     "unresolved": 2,
     "unresolvedByReason": {
@@ -1058,7 +1066,7 @@
   },
   "fanIn": {
     "components/canvas-shell.tsx": 1,
-    "lib/parse-result.ts": 4,
+    "lib/parse-result.ts": 5,
     "lib/supabase-client.ts": 1,
     "lib/env.ts": 1,
     "components/app-shell.tsx": 1,
@@ -1086,7 +1094,7 @@
     "components/app-shell.tsx": 6,
     "components/canvas-left-rail.tsx": 2,
     "components/canvas-nodes/FolderPanelNode.tsx": 3,
-    "components/canvas-right-pane.tsx": 3,
+    "components/canvas-right-pane.tsx": 4,
     "components/canvas-shell.tsx": 8,
     "components/org-switcher.tsx": 2,
     "components/theme-toggle.tsx": 2,
@@ -1103,6 +1111,6 @@
     "middleware.ts": 2,
     "next.config.ts": 1
   },
-  "timestamp": "2026-11-29T13:40:14.736Z",
+  "timestamp": "2026-11-30T15:41:36.225Z",
   "parserVersion": "1.0.0"
 }

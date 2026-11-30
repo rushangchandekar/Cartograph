@@ -137,9 +137,11 @@ if (isMainModule) {
     const args = process.argv.slice(2);
     const rootDir = args[0] || process.cwd();
     const outputPath = args[1];
+    const strategyArg = args.find(a => a.startsWith("--strategy="));
+    const strategy = strategyArg ? strategyArg.split("=")[1] : undefined;
 
     try {
-        const result = parseRepository(rootDir);
+        const result = parseRepository(rootDir, strategy ? { selectionStrategy: strategy as "entry-points" | "whole-directories" } : undefined);
         if (outputPath) {
             writeParseResult(result, outputPath);
         }

@@ -21,6 +21,7 @@ export function CanvasShell({ parseResult }: { parseResult: ParseResult }) {
     const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
     const [selectedFilePath, setSelectedFilePath] = useState<string | null>(null);
     const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+    const [activeCategory, setActiveCategory] = useState<string | null>(null);
     const reactFlowInstance = useRef<ReactFlowInstance | null>(null);
     const prevExpandedCount = useRef(expandedFolders.size);
 
@@ -82,7 +83,7 @@ export function CanvasShell({ parseResult }: { parseResult: ParseResult }) {
                 ...node,
                 data: {
                     ...node.data,
-                    dimmed: false,
+                    dimmed: activeCategory !== null && node.data.folder !== activeCategory,
                     selectedFilePath: null,
                     onToggleFolder: toggleFolder,
                     onSelectFile: (filePath: string) => {
@@ -121,7 +122,7 @@ export function CanvasShell({ parseResult }: { parseResult: ParseResult }) {
             ...node,
             data: {
                 ...node.data,
-                dimmed: !connectedNodeIds.has(node.id),
+                dimmed: !connectedNodeIds.has(node.id) || (activeCategory !== null && node.data.folder !== activeCategory),
                 selectedFilePath: node.id === selectedNodeId ? selectedFilePath : null,
                 onToggleFolder: toggleFolder,
                 onSelectFile: (filePath: string) => {
@@ -149,7 +150,7 @@ export function CanvasShell({ parseResult }: { parseResult: ParseResult }) {
             displayEdges: edgesWithSelection,
             focusSet: connectedNodeIds,
         };
-    }, [layout.nodes, layout.edges, selectedNodeId, selectedFilePath, toggleFolder]);
+    }, [layout.nodes, layout.edges, selectedNodeId, selectedFilePath, toggleFolder, activeCategory]);
 
     return (
         <div className="flex flex-1 h-full w-full overflow-hidden bg-zinc-50 dark:bg-zinc-950" onClick={handlePaneClick}>
@@ -160,6 +161,8 @@ export function CanvasShell({ parseResult }: { parseResult: ParseResult }) {
                 onToggleFolder={toggleFolder}
                 focusSet={focusSet}
                 selectedNodeId={selectedNodeId}
+                activeCategory={activeCategory}
+                onCategoryClick={setActiveCategory}
             />
 
             {/* Center - Canvas */}

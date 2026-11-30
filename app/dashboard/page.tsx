@@ -1,6 +1,8 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { getSupabaseClientWithToken } from "@/lib/supabase-client";
+import { parseResultSchema, type ParseResult } from "@/lib/parse-result";
+import { CanvasShell } from "@/components/canvas-shell";
 import styles from "./dashboard.module.css";
 
 interface SupabaseAnalysisRow {
@@ -16,6 +18,14 @@ interface SupabaseAnalysisRow {
     created_at: string;
     updated_at: string;
     projects: { name: string } | Array<{ name: string }> | null;
+}
+
+interface SubmissionState {
+    id: string;
+    status: "pending" | "running" | "completed" | "failed";
+    message: string;
+    startedAt: string;
+    updatedAt: string;
 }
 
 export default async function Dashboard() {
@@ -69,6 +79,31 @@ export default async function Dashboard() {
                 </div>
             </header>
 
+            <section className={styles.submitSection} aria-label="Submit repository">
+                <form className={styles.submitForm} action="/api/analyses" method="POST">
+                    <div className={styles.submitRow}>
+                        <label htmlFor="repo-url" className={styles.submitLabel}>
+                            Repository URL
+                        </label>
+                        <input
+                            id="repo-url"
+                            name="repository_url"
+                            type="url"
+                            className={styles.submitInput}
+                            placeholder="https://github.com/owner/repo"
+                            required
+                            pattern="https://github\.com/.+/.+"
+                        />
+                        <button type="submit" className={styles.submitButton}>
+                            Analyse
+                        </button>
+                    </div>
+                    <p className={styles.submitHint}>
+                        Public GitHub repositories only. Branch defaults to <code>main</code>.
+                    </p>
+                </form>
+            </section>
+
             {analysesData.length === 0 ? (
                 <div className={styles.emptyState}>
                     <svg className={styles.emptyIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
@@ -79,7 +114,7 @@ export default async function Dashboard() {
                     <p className={styles.emptyDesc}>
                         Your team has not run any repository analyses yet.
                         <br />
-                        <span className={styles.emptyHint}>Run an analysis from the CLI or API to populate this list.</span>
+                        <span className={styles.emptyHint}>Submit a repository URL above to create your first analysis.</span>
                     </p>
                 </div>
             ) : (
@@ -105,13 +140,36 @@ function AnalysisCard({ analysis }: { analysis: SupabaseAnalysisRow }) {
         return `${d.getMonth() + 1}/${d.getDate()} ${d.getHours().toString().padStart(2, "0")}:${d.getMinutes().toString().padStart(2, "0")}`;
     };
 
+    const formatRelative = (dateStr: string | null) => {
+        if (!dateStr) return "—";
+        const d = new Date(dateStr);
+        const now = new Date();
+        const diffMs = now.getTime() - d.getTime();
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMs / 3600000);
+        const diffDays = Math.floor(diffMs / 86400000);
+        if (diffMins < 1) return "now";
+        if (diffMins < 60) return `${diffMins}m ago`;
+        if (diffHours < 24) return `${diffHours}h ago`;
+        return `${diffDays}d ago`;
+    };
+
+    const statusClass = `${styles.status} ${styles[analysis.status]}`;
+    const isActive = analysis.status === "running" || analysis.status === "pending";
+
     return (
         <article className={styles.card} role="listitem">
             <div className={styles.cardMain}>
                 <div className={styles.repoRow}>
-                    <span className={styles.repoName}>{repoName}</span>
-                    <span className={styles.branch}>@{analysis.repository_branch}</span>
-                    <span className={`${styles.status} ${styles[analysis.status]}`}>
+                    <a
+                        href={`/dashboard/canvas/${analysis.id}`}
+                        className={styles.repoLink}
+                        aria-label={`View analysis for ${repoName}`}
+                    >
+                        <span className={styles.repoName}>{repoName}</span>
+                        <span className={styles.branch}>@{analysis.repository_branch}</span>
+                    </a>
+                    <span className={statusClass}>
                         {analysis.status}
                     </span>
                 </div>
@@ -122,12 +180,24 @@ function AnalysisCard({ analysis }: { analysis: SupabaseAnalysisRow }) {
                     </span>
                     <span className={styles.metaItem}>
                         <span className={styles.metaLabel}>Created</span>
-                        <span className={styles.metaValue}>{formatDate(analysis.created_at)}</span>
+                        <time className={styles.metaValue} dateTime={analysis.created_at}>
+                            {formatRelative(analysis.created_at)}
+                        </time>
                     </span>
+                    {analysis.started_at && (
+                        <span className={styles.metaItem}>
+                            <span className={styles.metaLabel}>Started</span>
+                            <time className={styles.metaValue} dateTime={analysis.started_at}>
+                                {formatRelative(analysis.started_at)}
+                            </time>
+                        </span>
+                    )}
                     {analysis.completed_at && (
                         <span className={styles.metaItem}>
                             <span className={styles.metaLabel}>Completed</span>
-                            <span className={styles.metaValue}>{formatDate(analysis.completed_at)}</span>
+                            <time className={styles.metaValue} dateTime={analysis.completed_at}>
+                                {formatRelative(analysis.completed_at)}
+                            </time>
                         </span>
                     )}
                     {analysis.error_message && (
