@@ -15,7 +15,7 @@ interface SupabaseAnalysisRow {
     completed_at: string | null;
     created_at: string;
     updated_at: string;
-    projects: Array<{ name: string }> | null;
+    projects: { name: string } | Array<{ name: string }> | null;
 }
 
 export default async function Dashboard() {
@@ -95,7 +95,9 @@ export default async function Dashboard() {
 
 function AnalysisCard({ analysis }: { analysis: SupabaseAnalysisRow }) {
     const repoName = analysis.repository_url.split("/").slice(-2).join("/");
-    const projectName = analysis.projects?.[0]?.name ?? "—";
+    const projectName = Array.isArray(analysis.projects)
+        ? (analysis.projects[0]?.name ?? "—")
+        : (analysis.projects?.name ?? "—");
 
     const formatDate = (dateStr: string | null) => {
         if (!dateStr) return "—";

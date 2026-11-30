@@ -18,16 +18,19 @@ export function createConfig(rootDir: string, overrides?: Partial<ParserConfig>)
 }
 
 function shouldExclude(relPath: string, config: ParserConfig): boolean {
-    // Check exclude directories
+    const normalized = relPath.replace(/\\/g, "/");
+    const segments = normalized.split("/");
+
+    // Check exclude directories at any depth
     for (const dir of config.excludeDirs) {
-        if (relPath.startsWith(dir + "/") || relPath.startsWith(dir + "\\") || relPath === dir) {
+        if (segments.includes(dir) || normalized.startsWith(dir + "/") || normalized === dir) {
             return true;
         }
     }
 
     // Check exclude file patterns
     for (const pattern of config.excludeFiles) {
-        if (minimatch(relPath, pattern, { dot: true })) {
+        if (minimatch(normalized, pattern, { dot: true })) {
             return true;
         }
     }
@@ -88,7 +91,8 @@ export function walkRepository(config: ParserConfig): ParsedFile[] {
 
         for (const entry of entries) {
             const fullPath = path.join(dir, entry.name);
-            const relPath = path.relative(rootDir, fullPath);
+            const relPath = path.relative(rootDir, fullPath).replace(/\\/g, "/");
+            const folder = path.posix.dirname(relPath);
 
             if (shouldExclude(relPath, config)) {
                 continue;
@@ -102,7 +106,7 @@ export function walkRepository(config: ParserConfig): ParsedFile[] {
                     files.push({
                         path: fullPath,
                         relativePath: relPath,
-                        folder: path.dirname(relPath) || ".",
+                        folder: folder === "." ? "root" : folder,
                         ext: path.extname(fullPath),
                         loc: 0,
                         totalLines: 0,
@@ -121,7 +125,7 @@ export function walkRepository(config: ParserConfig): ParsedFile[] {
                 files.push({
                     path: fullPath,
                     relativePath: relPath,
-                    folder: path.dirname(relPath) || ".",
+                    folder: folder === "." ? "root" : folder,
                     ext: path.extname(fullPath),
                     loc,
                     totalLines,

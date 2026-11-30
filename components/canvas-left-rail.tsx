@@ -8,40 +8,51 @@ interface Category {
     fileCount: number;
     color: string;
     expanded: boolean;
+    isFocused: boolean;
+    isDimmed: boolean;
 }
 
 interface CanvasLeftRailProps {
     graphData: GraphData;
     expandedFolders: Set<string>;
     onToggleFolder: (folder: string) => void;
+    focusSet: Set<string>;
+    selectedNodeId: string | null;
 }
 
-export function CanvasLeftRail({ graphData, expandedFolders, onToggleFolder }: CanvasLeftRailProps) {
+export function CanvasLeftRail({ graphData, expandedFolders, onToggleFolder, focusSet, selectedNodeId }: CanvasLeftRailProps) {
     const categories = useMemo((): Category[] => {
         const folderMap = new Map<string, { count: number; color: string }>();
 
         for (const node of graphData.nodes) {
             const folder = node.data.folder || "root";
+            const fileCount = node.data.fileCount ?? 1;
             const existing = folderMap.get(folder);
             if (existing) {
-                existing.count += 1;
+                existing.count += fileCount;
             } else {
                 folderMap.set(folder, {
-                    count: 1,
+                    count: fileCount,
                     color: node.data.color || "#888"
                 });
             }
         }
 
         return Array.from(folderMap.entries())
-            .map(([folder, { count, color }]) => ({
-                folder,
-                fileCount: count,
-                color,
-                expanded: expandedFolders.has(folder),
-            }))
+            .map(([folder, { count, color }]) => {
+                const isFocused = focusSet.has(folder);
+                const isDimmed = selectedNodeId !== null && !isFocused;
+                return {
+                    folder,
+                    fileCount: count,
+                    color,
+                    expanded: expandedFolders.has(folder),
+                    isFocused,
+                    isDimmed,
+                };
+            })
             .sort((a, b) => b.fileCount - a.fileCount);
-    }, [graphData.nodes, expandedFolders]);
+    }, [graphData.nodes, expandedFolders, focusSet, selectedNodeId]);
 
     if (categories.length === 0) {
         return (
@@ -53,6 +64,12 @@ export function CanvasLeftRail({ graphData, expandedFolders, onToggleFolder }: C
         );
     }
 
+    const dimmedStyle = (isDimmed: boolean) => ({
+        opacity: isDimmed ? 0.35 : 1,
+        filter: isDimmed ? "grayscale(0.8)" : "none",
+        transition: "opacity 150ms ease, filter 150ms ease",
+    });
+
     return (
         <div className="w-48 flex-shrink-0 border-r border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-3 overflow-y-auto">
             <h3 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-3 font-mono">
@@ -60,7 +77,7 @@ export function CanvasLeftRail({ graphData, expandedFolders, onToggleFolder }: C
             </h3>
             <div className="space-y-2">
                 {categories.map((cat) => (
-                    <div key={cat.folder} className="group">
+                    <div key={cat.folder} className="group" style={dimmedStyle(cat.isDimmed)}>
                         <button
                             onClick={() => onToggleFolder(cat.folder)}
                             className="w-full flex items-center gap-2 px-2 py-1.5 rounded text-left hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
@@ -78,7 +95,7 @@ export function CanvasLeftRail({ graphData, expandedFolders, onToggleFolder }: C
                             </span>
                         </button>
                         {cat.expanded && (
-                            <div className="ml-6 mt-1 space-y-1 border-l border-zinc-300 dark:border-zinc-700 pl-2">
+                            <div className="ml-6 mt-1 space-y-1 border-l border-zinc-300 dark:border-zinc-700 pl-2" style={dimmedStyle(cat.isDimmed)}>
                                 {graphData.nodes
                                     .filter(n => n.data.folder === cat.folder)
                                     .slice(0, 10)

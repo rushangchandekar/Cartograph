@@ -2,7 +2,7 @@
  * Coverage calculation and fan-in/fan-out computation.
  */
 
-import { ImportEdge, CoverageReport, UnresolvedReason, ParseResult } from "./types.js";
+import { ImportEdge, CoverageReport, UnresolvedReason } from "./types.js";
 
 export function computeCoverage(edges: ImportEdge[]): CoverageReport {
     const totalImports = edges.length;

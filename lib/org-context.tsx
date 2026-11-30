@@ -30,17 +30,13 @@ export function OrgProvider({ children }: { children: ReactNode }) {
     setHydrated(true);
   }, []);
 
-  if (!hydrated) {
-    return <>{children}</>;
-  }
-
   return (
     <OrgContext.Provider
       value={{
-        organization: (organization as unknown as Organization) ?? null,
-        organizations: memberships.map((m) => m.organization as unknown as Organization),
+        organization: hydrated ? ((organization as unknown as Organization) ?? null) : null,
+        organizations: hydrated ? memberships.map((m) => m.organization as unknown as Organization) : [],
         setActiveOrganization: (orgId: string) => setActive?.({ organization: orgId }),
-        isLoading,
+        isLoading: !hydrated || isLoading,
       }}
     >
       {children}

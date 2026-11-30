@@ -164,10 +164,11 @@ ALTER TABLE insights ENABLE ROW LEVEL SECURITY;
 -- The token carries the org_id in the "org_id" claim (Clerk's default)
 CREATE OR REPLACE FUNCTION current_org_id() RETURNS TEXT AS $$
 BEGIN
-    -- Try to get org_id from the JWT claims
+    -- Try to get org_id from PostgREST JSON JWT claims or individual settings
     RETURN COALESCE(
-        current_setting('request.jwt.claims.org_id', TRUE),
-        current_setting('request.jwt.claims.org.id', TRUE),
+        NULLIF(current_setting('request.jwt.claims', TRUE), '')::jsonb ->> 'org_id',
+        NULLIF(current_setting('request.jwt.claims.org_id', TRUE), ''),
+        NULLIF(current_setting('request.jwt.claims.org.id', TRUE), ''),
         ''
     );
 EXCEPTION WHEN OTHERS THEN

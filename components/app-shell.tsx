@@ -35,7 +35,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Show>
             </div>
           </header>
-          <main className="flex-1 overflow-auto">
+          <main className="flex-1 overflow-auto min-h-0 flex flex-col">
             {children}
           </main>
         </div>

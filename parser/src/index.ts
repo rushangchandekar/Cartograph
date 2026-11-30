@@ -12,15 +12,16 @@ import {
     ImportEdge,
     ParseResult,
     ParserConfig,
-    DEFAULT_CONFIG,
 } from "./types.js";
-import { createConfig, walkRepository, findEntryPoints } from "./file-walker.js";
-import { extractImports, addSourceFiles } from "./import-resolver.js";
+import { createConfig, walkRepository } from "./file-walker.js";
+import { extractImports, addSourceFiles, loadTsConfigPaths } from "./import-resolver.js";
 import { computeCoverage, computeFanIn, computeFanOut, deduplicateEdges } from "./coverage.js";
 import { analyzeFrameworks } from "./framework-adapter.js";
 
 export function parseRepository(rootDir: string, overrides?: Partial<ParserConfig>): ParseResult {
-    const config = createConfig(rootDir, overrides);
+    const resolvedRoot = path.resolve(rootDir);
+    const config = createConfig(resolvedRoot, overrides);
+    const aliasMap = loadTsConfigPaths(resolvedRoot);
     const startTime = Date.now();
 
     console.log(`[parser] Walking repository: ${rootDir}`);
@@ -67,7 +68,7 @@ export function parseRepository(rootDir: string, overrides?: Partial<ParserConfi
         const sourceFile = sourceFileMap.get(normalizedRel);
         if (!sourceFile) continue;
 
-        const imports = extractImports(sourceFile, normalizedRel, sourceFileMap, config.rootDir);
+        const imports = extractImports(sourceFile, normalizedRel, sourceFileMap, config.rootDir, aliasMap);
 
         for (const imp of imports) {
             allImports.push({
@@ -93,7 +94,7 @@ export function parseRepository(rootDir: string, overrides?: Partial<ParserConfi
     const fanOut = computeFanOut(uniqueEdges);
 
     // Step 7: Framework analysis (fallback only in this phase)
-    const frameworkAnalysis = analyzeFrameworks(parsedFiles, (p: string) => fs.readFileSync(p, "utf-8"));
+    analyzeFrameworks(parsedFiles, (p: string) => fs.readFileSync(p, "utf-8"));
 
     // Step 8: Build result
     const result: ParseResult = {
@@ -109,7 +110,10 @@ export function parseRepository(rootDir: string, overrides?: Partial<ParserConfi
 
     const duration = Date.now() - startTime;
     console.log(`[parser] Completed in ${duration}ms`);
-    console.log(`[parser] Coverage: ${coverage.resolved}/${coverage.totalImports} resolved (${((coverage.resolved / coverage.totalImports) * 100).toFixed(1)}%)`);
+    const pct = coverage.totalImports > 0
+        ? ((coverage.resolved / coverage.totalImports) * 100).toFixed(1)
+        : "0.0";
+    console.log(`[parser] Coverage: ${coverage.resolved}/${coverage.totalImports} resolved (${pct}%)`);
 
     return result;
 }

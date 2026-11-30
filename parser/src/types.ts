@@ -99,7 +99,7 @@ export interface FrameworkAdapter {
     /** Whether this adapter handles the given file */
     matches(filePath: string, content: string): boolean;
     /** Extract framework-specific info (routes, components, etc.) */
-    analyze(file: ParsedFile, sourceFile: any): FrameworkAnalysis;
+    analyze(file: ParsedFile, sourceFile: unknown): FrameworkAnalysis;
 }
 
 export interface FrameworkAnalysis {
@@ -108,7 +108,7 @@ export interface FrameworkAnalysis {
     /** Framework-specific roles for files */
     fileRoles: FrameworkFileRole[];
     /** Any other metadata */
-    metadata: Record<string, any>;
+    metadata: Record<string, unknown>;
 }
 
 export interface FrameworkRoute {

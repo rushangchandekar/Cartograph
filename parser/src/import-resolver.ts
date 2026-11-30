@@ -3,9 +3,56 @@
  * Resolves static imports, dynamic imports, re-exports, and require() calls.
  */
 
-import { Project, SourceFile, SyntaxKind, ImportDeclaration, ExportDeclaration, CallExpression, StringLiteral } from "ts-morph";
+import { Project, SourceFile, SyntaxKind, StringLiteral } from "ts-morph";
+import * as fs from "fs";
 import * as path from "path";
-import { ParsedFile, ImportEdge, ImportKind, UnresolvedReason } from "./types.js";
+import { ParsedFile, ImportKind, UnresolvedReason } from "./types.js";
+
+export interface PathAliasMap {
+    baseUrl: string;
+    paths: Record<string, string[]>;
+}
+
+export function loadTsConfigPaths(rootDir: string): PathAliasMap {
+    const tsconfigPath = path.join(rootDir, "tsconfig.json");
+    const fallback: PathAliasMap = { baseUrl: rootDir, paths: {} };
+    if (!fs.existsSync(tsconfigPath)) return fallback;
+    try {
+        const raw = fs.readFileSync(tsconfigPath, "utf-8");
+        const parsed = JSON.parse(raw) as {
+            compilerOptions?: { baseUrl?: string; paths?: Record<string, string[]> };
+        };
+        const baseUrl = parsed.compilerOptions?.baseUrl
+            ? path.resolve(rootDir, parsed.compilerOptions.baseUrl)
+            : rootDir;
+        const paths = parsed.compilerOptions?.paths ?? {};
+        return { baseUrl, paths };
+    } catch {
+        return fallback;
+    }
+}
+
+function resolveAliasTargets(specifier: string, aliasMap?: PathAliasMap): string[] {
+    if (!aliasMap) return [];
+    const results: string[] = [];
+    for (const [pattern, targets] of Object.entries(aliasMap.paths)) {
+        if (pattern.endsWith("/*")) {
+            const prefix = pattern.slice(0, -1);
+            if (specifier.startsWith(prefix)) {
+                const rest = specifier.slice(prefix.length);
+                for (const t of targets) {
+                    const targetPrefix = t.endsWith("/*") ? t.slice(0, -1) : t;
+                    results.push(path.resolve(aliasMap.baseUrl, targetPrefix + rest));
+                }
+            }
+        } else if (specifier === pattern) {
+            for (const t of targets) {
+                results.push(path.resolve(aliasMap.baseUrl, t));
+            }
+        }
+    }
+    return results;
+}
 
 interface ResolvedImport {
     specifier: string;
@@ -41,6 +88,35 @@ function normalizePath(p: string): string {
     return p.replace(/\\/g, "/");
 }
 
+function tryMatchTarget(
+    targetPath: string,
+    sourceFileMap: Map<string, SourceFile>,
+    rootDir: string
+): string | null {
+    const normalizedTarget = normalizePath(path.relative(rootDir, targetPath));
+
+    if (sourceFileMap.has(normalizedTarget)) {
+        return normalizedTarget;
+    }
+
+    const extensions = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"];
+    for (const ext of extensions) {
+        const withExt = normalizedTarget + ext;
+        if (sourceFileMap.has(withExt)) {
+            return withExt;
+        }
+    }
+
+    for (const ext of extensions) {
+        const indexPath = normalizePath(path.join(normalizedTarget, `index${ext}`));
+        if (sourceFileMap.has(indexPath)) {
+            return indexPath;
+        }
+    }
+
+    return null;
+}
+
 /**
  * Resolve an import specifier to a file in the repository.
  */
@@ -48,57 +124,34 @@ function resolveSpecifier(
     specifier: string,
     fromFile: string,
     sourceFileMap: Map<string, SourceFile>,
-    rootDir: string
+    rootDir: string,
+    aliasMap?: PathAliasMap
 ): { resolved: boolean; targetPath?: string; reason?: UnresolvedReason } {
+    // Try tsconfig path aliases first (e.g. @/lib/env)
+    const aliasTargets = resolveAliasTargets(specifier, aliasMap);
+    if (aliasTargets.length > 0) {
+        for (const candidate of aliasTargets) {
+            const matched = tryMatchTarget(candidate, sourceFileMap, rootDir);
+            if (matched) {
+                return { resolved: true, targetPath: matched };
+            }
+        }
+        return { resolved: false, reason: "missing" };
+    }
+
     // External package
     if (!specifier.startsWith(".") && !specifier.startsWith("/")) {
         return { resolved: false, reason: "external" };
     }
 
     const fromDir = path.dirname(fromFile);
-    let targetPath: string;
+    const targetPath = specifier.startsWith("/")
+        ? path.join(rootDir, specifier)
+        : path.resolve(rootDir, fromDir, specifier);
 
-    if (specifier.startsWith("/")) {
-        // Absolute from root
-        targetPath = path.join(rootDir, specifier);
-    } else {
-        // Relative - resolve from the repo root + file's directory
-        targetPath = path.resolve(rootDir, fromDir, specifier);
-    }
-
-    // Normalize for matching
-    const normalizedTarget = normalizePath(path.relative(rootDir, targetPath));
-
-    // Try exact match
-    if (sourceFileMap.has(normalizedTarget)) {
-        return { resolved: true, targetPath: normalizedTarget };
-    }
-
-    // Try with extensions
-    const extensions = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"];
-    for (const ext of extensions) {
-        const withExt = normalizedTarget + ext;
-        if (sourceFileMap.has(withExt)) {
-            return { resolved: true, targetPath: withExt };
-        }
-    }
-
-    // Try index files
-    for (const ext of extensions) {
-        const indexPath = path.join(normalizedTarget, `index${ext}`);
-        const normalizedIndex = normalizePath(indexPath);
-        if (sourceFileMap.has(normalizedIndex)) {
-            return { resolved: true, targetPath: normalizedIndex };
-        }
-    }
-
-    // Check if it's a barrel file (directory with index)
-    for (const ext of extensions) {
-        const indexPath = path.join(targetPath, `index${ext}`);
-        const relIndexPath = normalizePath(path.relative(rootDir, indexPath));
-        if (sourceFileMap.has(relIndexPath)) {
-            return { resolved: true, targetPath: relIndexPath };
-        }
+    const matched = tryMatchTarget(targetPath, sourceFileMap, rootDir);
+    if (matched) {
+        return { resolved: true, targetPath: matched };
     }
 
     // File doesn't exist
@@ -112,7 +165,8 @@ export function extractImports(
     sourceFile: SourceFile,
     fromFile: string,
     sourceFileMap: Map<string, SourceFile>,
-    rootDir: string
+    rootDir: string,
+    aliasMap?: PathAliasMap
 ): ResolvedImport[] {
     const imports: ResolvedImport[] = [];
     const normalizedFromFile = normalizePath(fromFile);
@@ -122,16 +176,11 @@ export function extractImports(
         const specifier = importDecl.getModuleSpecifierValue();
         const line = importDecl.getStartLineNumber();
 
-        const { resolved, targetPath, reason } = resolveSpecifier(specifier, normalizedFromFile, sourceFileMap, rootDir);
-
-        // Check if it's a type-only import (type-only counts as re-export for our purposes)
-        const isTypeOnly = importDecl.isTypeOnly();
-
-        const kind: ImportKind = isTypeOnly ? "reexport" : "static";
+        const { resolved, targetPath, reason } = resolveSpecifier(specifier, normalizedFromFile, sourceFileMap, rootDir, aliasMap);
 
         imports.push({
             specifier,
-            kind,
+            kind: "static",
             resolved,
             targetPath,
             unresolvedReason: reason,
@@ -147,7 +196,7 @@ export function extractImports(
         const specifier = moduleSpecifier.getText().slice(1, -1); // Remove quotes
         const line = exportDecl.getStartLineNumber();
 
-        const { resolved, targetPath, reason } = resolveSpecifier(specifier, normalizedFromFile, sourceFileMap, rootDir);
+        const { resolved, targetPath, reason } = resolveSpecifier(specifier, normalizedFromFile, sourceFileMap, rootDir, aliasMap);
 
         imports.push({
             specifier,

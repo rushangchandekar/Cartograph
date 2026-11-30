@@ -1,89 +1,1108 @@
 {
-  "rootPath": "C:/Users/Rushang/AppData/Local/Temp/test-repo",
+  "rootPath": "C:\\Users\\Rushang\\cartograph",
   "files": [
     {
-      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\test-repo\\src\\index.ts",
-      "relativePath": "src\\index.ts",
-      "folder": "src",
+      "path": "C:\\Users\\Rushang\\cartograph\\app\\api\\auth\\clerk-webhook\\route.ts",
+      "relativePath": "app/api/auth/clerk-webhook/route.ts",
+      "folder": "app/api/auth/clerk-webhook",
+      "ext": ".ts",
+      "loc": 40,
+      "totalLines": 53,
+      "hash": "1cb068e7c73c99b8045191de4c516b95ac9594db6b8f54f69cb348a437c9ebc3",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\app\\api\\parse-result\\route.ts",
+      "relativePath": "app/api/parse-result/route.ts",
+      "folder": "app/api/parse-result",
+      "ext": ".ts",
+      "loc": 35,
+      "totalLines": 42,
+      "hash": "c7b2df0593564dc93ead414fd03d5e4139aa95fafa5b4b687795831159467bd3",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\app\\dashboard\\canvas\\page.tsx",
+      "relativePath": "app/dashboard/canvas/page.tsx",
+      "folder": "app/dashboard/canvas",
+      "ext": ".tsx",
+      "loc": 54,
+      "totalLines": 61,
+      "hash": "442716721e513a299e46e94275e46391925d55b1966f412a79eb6f6bb5f55af0",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\app\\dashboard\\page.tsx",
+      "relativePath": "app/dashboard/page.tsx",
+      "folder": "app/dashboard",
+      "ext": ".tsx",
+      "loc": 130,
+      "totalLines": 143,
+      "hash": "1354b1865cb1c4b21e45614fa13540df8498e565c7d7d977218455f6ba5d0167",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\app\\layout.tsx",
+      "relativePath": "app/layout.tsx",
+      "folder": "app",
+      "ext": ".tsx",
+      "loc": 29,
+      "totalLines": 33,
+      "hash": "8ce5665b746a48ec4a31b0fe5780be979cc894dbb77fb2740febae0fdcc942e1",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\app\\page.tsx",
+      "relativePath": "app/page.tsx",
+      "folder": "app",
+      "ext": ".tsx",
+      "loc": 50,
+      "totalLines": 52,
+      "hash": "81841e4de88da470396564bf495a2683e95c711c908d4781c72b380a4b13edd3",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\app\\select-org\\page.tsx",
+      "relativePath": "app/select-org/page.tsx",
+      "folder": "app/select-org",
+      "ext": ".tsx",
+      "loc": 91,
+      "totalLines": 101,
+      "hash": "c82db841b8ea59b0ed7b6f277914b69af9647fc3978c078b36ede1e1af8606ca",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\app\\sign-in\\[[...sign-in]]\\page.tsx",
+      "relativePath": "app/sign-in/[[...sign-in]]/page.tsx",
+      "folder": "app/sign-in/[[...sign-in]]",
+      "ext": ".tsx",
+      "loc": 8,
+      "totalLines": 10,
+      "hash": "fc90756e73f0bd4401a06b69cb34b73e78045cc671548b2ceb6378d2a973817d",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\app\\sign-up\\[[...sign-up]]\\page.tsx",
+      "relativePath": "app/sign-up/[[...sign-up]]/page.tsx",
+      "folder": "app/sign-up/[[...sign-up]]",
+      "ext": ".tsx",
+      "loc": 8,
+      "totalLines": 10,
+      "hash": "e48f799ed3b7214b9959c065b2ab915e00f7b82cc93027e19272a06f0ba297d8",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\components\\app-shell.tsx",
+      "relativePath": "components/app-shell.tsx",
+      "folder": "components",
+      "ext": ".tsx",
+      "loc": 43,
+      "totalLines": 45,
+      "hash": "f39f4e4a2e8d7c2bf98c231ee6ddc4297a94e71cbee1b9db74bd7db3ea15e99e",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\components\\canvas-left-rail.tsx",
+      "relativePath": "components/canvas-left-rail.tsx",
+      "folder": "components",
+      "ext": ".tsx",
+      "loc": 110,
+      "totalLines": 119,
+      "hash": "dea10d8c5f9b5e2258bd2240fe3fa764859a6d7a644db21ca37c93db73cc2077",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\components\\canvas-nodes\\FolderPanelNode.tsx",
+      "relativePath": "components/canvas-nodes/FolderPanelNode.tsx",
+      "folder": "components/canvas-nodes",
+      "ext": ".tsx",
+      "loc": 157,
+      "totalLines": 169,
+      "hash": "a96bc4524066ffdb303bf2a94a500ed0582c4e2333e4eef003b9994c8b7926ba",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\components\\canvas-right-pane.tsx",
+      "relativePath": "components/canvas-right-pane.tsx",
+      "folder": "components",
+      "ext": ".tsx",
+      "loc": 125,
+      "totalLines": 135,
+      "hash": "0b79e41b7dd1bd9598170fb7f2d3f798bbeb5a64b256087bf709a667debe7203",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\components\\canvas-shell.tsx",
+      "relativePath": "components/canvas-shell.tsx",
+      "folder": "components",
+      "ext": ".tsx",
+      "loc": 172,
+      "totalLines": 196,
+      "hash": "6d19535596bd26a4b5fe1f1b41aca875d64ad9cdc4375ac76e7df392978eb068",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\components\\org-switcher.tsx",
+      "relativePath": "components/org-switcher.tsx",
+      "folder": "components",
+      "ext": ".tsx",
+      "loc": 25,
+      "totalLines": 30,
+      "hash": "4a7ff0f9aac0f96d13ed27bb94f901819718aff1c6bc0e215d6d77355b524864",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\components\\theme-toggle.tsx",
+      "relativePath": "components/theme-toggle.tsx",
+      "folder": "components",
+      "ext": ".tsx",
+      "loc": 18,
+      "totalLines": 21,
+      "hash": "9a758ae72de1bcf756758f60efeccc03be8f676f8adc956525a80faa97dea0ff",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\components\\ui\\select.tsx",
+      "relativePath": "components/ui/select.tsx",
+      "folder": "components/ui",
+      "ext": ".tsx",
+      "loc": 142,
+      "totalLines": 153,
+      "hash": "0c38a115ebc96d9f7f11f31cb3e1070d3c475803fb247eed8c9243fa6ebed554",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\eslint.config.mjs",
+      "relativePath": "eslint.config.mjs",
+      "folder": "root",
+      "ext": ".mjs",
+      "loc": 21,
+      "totalLines": 27,
+      "hash": "6f379981c3a3f64d55c2a315f99932ee9e335fbbda2c55fffcfc144111786889",
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\lib\\env.ts",
+      "relativePath": "lib/env.ts",
+      "folder": "lib",
+      "ext": ".ts",
+      "loc": 22,
+      "totalLines": 31,
+      "hash": "18b07cf3b42d83153650842853fb01e37338e7874c7740fd70484bfe76b0da1f",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\lib\\graph-layout.ts",
+      "relativePath": "lib/graph-layout.ts",
+      "folder": "lib",
+      "ext": ".ts",
+      "loc": 352,
+      "totalLines": 426,
+      "hash": "13b3e23083cab51d1e25ad0a52adf9a53a4fedc294af561cee1832b97ed2455b",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\lib\\org-context.tsx",
+      "relativePath": "lib/org-context.tsx",
+      "folder": "lib",
+      "ext": ".tsx",
+      "loc": 45,
+      "totalLines": 53,
+      "hash": "6fa13bc2120e4a494ce822d825a7a523936ec9aaf94a8de6e81b461620b9d019",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\lib\\org-server.ts",
+      "relativePath": "lib/org-server.ts",
+      "folder": "lib",
+      "ext": ".ts",
+      "loc": 9,
+      "totalLines": 15,
+      "hash": "74a8525a48a45643e65b67a51b5f7e83399a19e553fb888a0bb22a9de53abe21",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\lib\\parse-result.ts",
+      "relativePath": "lib/parse-result.ts",
+      "folder": "lib",
+      "ext": ".ts",
+      "loc": 77,
+      "totalLines": 82,
+      "hash": "e4ef3f3e225c50b463d735cedca6f37df4acc02713ad11b7b4ab252442a87e7c",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\lib\\supabase-client.ts",
+      "relativePath": "lib/supabase-client.ts",
+      "folder": "lib",
+      "ext": ".ts",
+      "loc": 67,
+      "totalLines": 88,
+      "hash": "3365f1e698b8858cc63c479f25d7c211f29046169d6fcc193cb0b2e1b76080bd",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\lib\\theme-provider.tsx",
+      "relativePath": "lib/theme-provider.tsx",
+      "folder": "lib",
+      "ext": ".tsx",
+      "loc": 60,
+      "totalLines": 78,
+      "hash": "ab98159ff998ec6fb30a40a1b66bd71e77ea8c83ead069ac667ed8b33a314214",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\lib\\use-parse-result.ts",
+      "relativePath": "lib/use-parse-result.ts",
+      "folder": "lib",
       "ext": ".ts",
       "loc": 6,
       "totalLines": 8,
-      "hash": "47f0efa7791bef70f9b5ab08c6983a1801a1b06e99f02877c0dff19aac0819f6",
+      "hash": "59c49f30eac4952f62023cf5e74b721f1400d472698db4d4e7698ab448842192",
       "language": "typescript",
       "parsed": true
     },
     {
-      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\test-repo\\src\\utils\\format.ts",
-      "relativePath": "src\\utils\\format.ts",
-      "folder": "src\\utils",
+      "path": "C:\\Users\\Rushang\\cartograph\\lib\\utils.ts",
+      "relativePath": "lib/utils.ts",
+      "folder": "lib",
       "ext": ".ts",
-      "loc": 4,
+      "loc": 5,
       "totalLines": 6,
-      "hash": "177197c2d6a9dd6007e12119cf70744bbfc0532eda9a1eff55804e70bbfdcdb5",
+      "hash": "c16e1a3010d9e45db3fcb9897c1aa7471b19ac4a86746dda6198c1dceaafd0a8",
       "language": "typescript",
       "parsed": true
     },
     {
-      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\test-repo\\src\\utils\\math.ts",
-      "relativePath": "src\\utils\\math.ts",
-      "folder": "src\\utils",
+      "path": "C:\\Users\\Rushang\\cartograph\\middleware.ts",
+      "relativePath": "middleware.ts",
+      "folder": "root",
       "ext": ".ts",
-      "loc": 3,
-      "totalLines": 4,
-      "hash": "9a30ac96b5d5c1b67eca69e1e2cf0798817d9578c8d7d904a81a67b983b35cba",
+      "loc": 36,
+      "totalLines": 52,
+      "hash": "7dc1b34be056863529090a19e47c5d340ec19466669dee232949ffe20e41e0e7",
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\cartograph\\next.config.ts",
+      "relativePath": "next.config.ts",
+      "folder": "root",
+      "ext": ".ts",
+      "loc": 15,
+      "totalLines": 18,
+      "hash": "1109dad2507a5da62c878e8bae34781c15dc880160d206830b1745ff6515fa47",
       "language": "typescript",
       "parsed": true
     }
   ],
   "edges": [
     {
-      "from": "src/index.ts",
-      "to": "src/utils/math.ts",
-      "specifier": "./utils/math",
+      "from": "app/api/auth/clerk-webhook/route.ts",
+      "to": "",
+      "specifier": "svix",
       "kind": "static",
-      "resolved": true,
+      "resolved": false,
+      "unresolvedReason": "external",
       "line": 1
     },
     {
-      "from": "src/index.ts",
-      "to": "src/utils/format.ts",
-      "specifier": "./utils/format",
+      "from": "app/api/auth/clerk-webhook/route.ts",
+      "to": "",
+      "specifier": "next/headers",
       "kind": "static",
-      "resolved": true,
+      "resolved": false,
+      "unresolvedReason": "external",
       "line": 2
     },
     {
-      "from": "src/utils/format.ts",
-      "to": "src/utils/math.ts",
-      "specifier": "./math",
+      "from": "app/api/auth/clerk-webhook/route.ts",
+      "to": "",
+      "specifier": "next/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "app/api/parse-result/route.ts",
+      "to": "",
+      "specifier": "next/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/api/parse-result/route.ts",
+      "to": "",
+      "specifier": "fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "app/api/parse-result/route.ts",
+      "to": "",
+      "specifier": "path",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "app/dashboard/canvas/page.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "app/dashboard/canvas/page.tsx",
+      "to": "components/canvas-shell.tsx",
+      "specifier": "@/components/canvas-shell",
       "kind": "static",
       "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "app/dashboard/canvas/page.tsx",
+      "to": "lib/parse-result.ts",
+      "specifier": "@/lib/parse-result",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "app/dashboard/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/dashboard/page.tsx",
+      "to": "",
+      "specifier": "next/navigation",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "app/dashboard/page.tsx",
+      "to": "lib/supabase-client.ts",
+      "specifier": "@/lib/supabase-client",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "app/dashboard/page.tsx",
+      "to": "",
+      "specifier": "./dashboard.module.css",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "missing",
+      "line": 4
+    },
+    {
+      "from": "app/dashboard/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "dynamic",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 32
+    },
+    {
+      "from": "app/layout.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/layout.tsx",
+      "to": "",
+      "specifier": "next",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "app/layout.tsx",
+      "to": "",
+      "specifier": "next/font/google",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "app/layout.tsx",
+      "to": "",
+      "specifier": "./globals.css",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "missing",
+      "line": 4
+    },
+    {
+      "from": "app/layout.tsx",
+      "to": "lib/env.ts",
+      "specifier": "@/lib/env",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "app/layout.tsx",
+      "to": "components/app-shell.tsx",
+      "specifier": "@/components/app-shell",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
+      "from": "app/page.tsx",
+      "to": "",
+      "specifier": "next/link",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "app/select-org/page.tsx",
+      "to": "",
+      "specifier": "@clerk/react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "app/select-org/page.tsx",
+      "to": "",
+      "specifier": "next/navigation",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "app/select-org/page.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": "app/select-org/page.tsx",
+      "to": "",
+      "specifier": "next/link",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 6
+    },
+    {
+      "from": "app/sign-in/[[...sign-in]]/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/sign-up/[[...sign-up]]/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "components/app-shell.tsx",
+      "to": "lib/theme-provider.tsx",
+      "specifier": "@/lib/theme-provider",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "components/app-shell.tsx",
+      "to": "lib/org-context.tsx",
+      "specifier": "@/lib/org-context",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "components/app-shell.tsx",
+      "to": "components/org-switcher.tsx",
+      "specifier": "@/components/org-switcher",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "components/app-shell.tsx",
+      "to": "components/theme-toggle.tsx",
+      "specifier": "@/components/theme-toggle",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
+      "from": "components/app-shell.tsx",
+      "to": "",
+      "specifier": "@clerk/react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 7
+    },
+    {
+      "from": "components/app-shell.tsx",
+      "to": "",
+      "specifier": "next/link",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 13
+    },
+    {
+      "from": "components/canvas-left-rail.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "components/canvas-left-rail.tsx",
+      "to": "lib/graph-layout.ts",
+      "specifier": "@/lib/graph-layout",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "components/canvas-nodes/FolderPanelNode.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "components/canvas-nodes/FolderPanelNode.tsx",
+      "to": "",
+      "specifier": "reactflow",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "components/canvas-nodes/FolderPanelNode.tsx",
+      "to": "lib/graph-layout.ts",
+      "specifier": "@/lib/graph-layout",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "components/canvas-right-pane.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "components/canvas-right-pane.tsx",
+      "to": "lib/graph-layout.ts",
+      "specifier": "@/lib/graph-layout",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "components/canvas-right-pane.tsx",
+      "to": "",
+      "specifier": "reactflow",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "",
+      "specifier": "reactflow",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "",
+      "specifier": "reactflow/dist/style.css",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "components/canvas-left-rail.tsx",
+      "specifier": "./canvas-left-rail",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "components/canvas-right-pane.tsx",
+      "specifier": "./canvas-right-pane",
+      "kind": "static",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "components/canvas-nodes/FolderPanelNode.tsx",
+      "specifier": "./canvas-nodes/FolderPanelNode",
+      "kind": "static",
+      "resolved": true,
+      "line": 8
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "lib/graph-layout.ts",
+      "specifier": "@/lib/graph-layout",
+      "kind": "static",
+      "resolved": true,
+      "line": 9
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "lib/parse-result.ts",
+      "specifier": "@/lib/parse-result",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "components/org-switcher.tsx",
+      "to": "",
+      "specifier": "@clerk/react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "components/org-switcher.tsx",
+      "to": "components/ui/select.tsx",
+      "specifier": "@/components/ui/select",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "components/theme-toggle.tsx",
+      "to": "lib/theme-provider.tsx",
+      "specifier": "@/lib/theme-provider",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "components/theme-toggle.tsx",
+      "to": "components/ui/select.tsx",
+      "specifier": "@/components/ui/select",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "components/ui/select.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "components/ui/select.tsx",
+      "to": "",
+      "specifier": "@radix-ui/react-select",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "components/ui/select.tsx",
+      "to": "",
+      "specifier": "lucide-react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": "components/ui/select.tsx",
+      "to": "lib/utils.ts",
+      "specifier": "@/lib/utils",
+      "kind": "static",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": "eslint.config.mjs",
+      "to": "",
+      "specifier": "eslint/config",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "eslint.config.mjs",
+      "to": "",
+      "specifier": "eslint-config-next/core-web-vitals",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "eslint.config.mjs",
+      "to": "",
+      "specifier": "eslint-config-next/typescript",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "lib/graph-layout.ts",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "lib/graph-layout.ts",
+      "to": "",
+      "specifier": "dagre",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "lib/graph-layout.ts",
+      "to": "",
+      "specifier": "reactflow",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": "lib/graph-layout.ts",
+      "to": "lib/parse-result.ts",
+      "specifier": "@/lib/parse-result",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
+      "from": "lib/org-context.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "lib/org-context.tsx",
+      "to": "",
+      "specifier": "@clerk/react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "lib/org-server.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "lib/org-server.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "dynamic",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 10
+    },
+    {
+      "from": "lib/parse-result.ts",
+      "to": "",
+      "specifier": "zod",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "lib/supabase-client.ts",
+      "to": "",
+      "specifier": "@supabase/ssr",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "lib/supabase-client.ts",
+      "to": "",
+      "specifier": "next/headers",
+      "kind": "dynamic",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 19
+    },
+    {
+      "from": "lib/supabase-client.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "dynamic",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 47
+    },
+    {
+      "from": "lib/theme-provider.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "lib/use-parse-result.ts",
+      "to": "lib/graph-layout.ts",
+      "specifier": "@/lib/graph-layout",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "lib/use-parse-result.ts",
+      "to": "lib/parse-result.ts",
+      "specifier": "@/lib/parse-result",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "lib/utils.ts",
+      "to": "",
+      "specifier": "clsx",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "lib/utils.ts",
+      "to": "",
+      "specifier": "tailwind-merge",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "middleware.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "middleware.ts",
+      "to": "",
+      "specifier": "next/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "next.config.ts",
+      "to": "",
+      "specifier": "next",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
       "line": 1
     }
   ],
   "coverage": {
-    "totalImports": 3,
-    "resolved": 3,
-    "external": 0,
-    "unresolved": 0,
+    "totalImports": 81,
+    "resolved": 24,
+    "external": 55,
+    "unresolved": 2,
     "unresolvedByReason": {
-      "external": 0,
-      "missing": 0,
+      "external": 55,
+      "missing": 2,
       "ambiguous": 0,
       "excluded": 0,
       "unsupported": 0,
       "barrel_unresolved": 0
     },
-    "unresolvedExamples": []
+    "unresolvedExamples": [
+      {
+        "from": "app/dashboard/page.tsx",
+        "specifier": "./dashboard.module.css",
+        "reason": "missing",
+        "line": 4
+      },
+      {
+        "from": "app/layout.tsx",
+        "specifier": "./globals.css",
+        "reason": "missing",
+        "line": 4
+      }
+    ]
   },
   "fanIn": {
-    "src/utils/math.ts": 2,
-    "src/utils/format.ts": 1
+    "components/canvas-shell.tsx": 1,
+    "lib/parse-result.ts": 4,
+    "lib/supabase-client.ts": 1,
+    "lib/env.ts": 1,
+    "components/app-shell.tsx": 1,
+    "lib/theme-provider.tsx": 2,
+    "lib/org-context.tsx": 1,
+    "components/org-switcher.tsx": 1,
+    "components/theme-toggle.tsx": 1,
+    "lib/graph-layout.ts": 5,
+    "components/canvas-left-rail.tsx": 1,
+    "components/canvas-right-pane.tsx": 1,
+    "components/canvas-nodes/FolderPanelNode.tsx": 1,
+    "components/ui/select.tsx": 2,
+    "lib/utils.ts": 1
   },
   "fanOut": {
-    "src/index.ts": 2,
-    "src/utils/format.ts": 1
+    "app/api/auth/clerk-webhook/route.ts": 3,
+    "app/api/parse-result/route.ts": 3,
+    "app/dashboard/canvas/page.tsx": 3,
+    "app/dashboard/page.tsx": 5,
+    "app/layout.tsx": 6,
+    "app/page.tsx": 2,
+    "app/select-org/page.tsx": 4,
+    "app/sign-in/[[...sign-in]]/page.tsx": 1,
+    "app/sign-up/[[...sign-up]]/page.tsx": 1,
+    "components/app-shell.tsx": 6,
+    "components/canvas-left-rail.tsx": 2,
+    "components/canvas-nodes/FolderPanelNode.tsx": 3,
+    "components/canvas-right-pane.tsx": 3,
+    "components/canvas-shell.tsx": 8,
+    "components/org-switcher.tsx": 2,
+    "components/theme-toggle.tsx": 2,
+    "components/ui/select.tsx": 4,
+    "eslint.config.mjs": 3,
+    "lib/graph-layout.ts": 4,
+    "lib/org-context.tsx": 2,
+    "lib/org-server.ts": 2,
+    "lib/parse-result.ts": 1,
+    "lib/supabase-client.ts": 3,
+    "lib/theme-provider.tsx": 1,
+    "lib/use-parse-result.ts": 2,
+    "lib/utils.ts": 2,
+    "middleware.ts": 2,
+    "next.config.ts": 1
   },
-  "timestamp": "2026-11-22T16:35:40.658Z",
+  "timestamp": "2026-11-29T13:40:14.736Z",
   "parserVersion": "1.0.0"
 }

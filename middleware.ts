@@ -7,11 +7,21 @@ const isProtectedRoute = createRouteMatcher([
   "/api/(.*)",
 ]);
 
+// Exclude parse-result API from auth protection (public endpoint for scaffolding)
+const isPublicApiRoute = createRouteMatcher([
+  "/api/parse-result",
+]);
+
 const isOrgRoute = createRouteMatcher([
   "/org/(.*)",
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
+  // Skip auth for public API routes
+  if (isPublicApiRoute(req)) {
+    return NextResponse.next();
+  }
+
   // Redirect protected routes to sign-in if not authenticated
   if (isProtectedRoute(req)) {
     await auth.protect();
