@@ -1,0 +1,1 @@
+WARN 74 app\page.tsx:44 default palette instead of theme tokens: 10 distinct palette classes (bg-zinc-50 text-zinc-50 text-zinc-600 text-zinc-4… | fix: Extend the Tailwind theme with the Hallmark tokens and use those names

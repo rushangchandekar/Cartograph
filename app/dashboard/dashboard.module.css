@@ -313,6 +313,11 @@
     border-color: var(--status-failed-border);
 }
 
+.status.stale {
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
 /* Meta row — dense key/value pairs */
 .metaRow {
     display: grid;

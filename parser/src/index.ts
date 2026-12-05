@@ -18,6 +18,8 @@ import { extractImports, addSourceFiles, loadTsConfigPaths } from "./import-reso
 import { computeCoverage, computeFanIn, computeFanOut, deduplicateEdges } from "./coverage.js";
 import { analyzeFrameworks } from "./framework-adapter.js";
 
+export type { ParseResult, ParserConfig };
+
 export function parseRepository(rootDir: string, overrides?: Partial<ParserConfig>): ParseResult {
     const resolvedRoot = path.resolve(rootDir);
     const config = createConfig(resolvedRoot, overrides);

@@ -36,13 +36,6 @@ export async function getSupabaseServerClient() {
   });
 }
 
-/**
- * Creates a Supabase client that carries the Clerk token.
- * The token is passed via the Authorization header so RLS policies
- * can read the organization claim from it.
- *
- * Falls back to anonymous client if no token or template not configured.
- */
 export async function getSupabaseClientWithToken() {
   const { auth } = await import("@clerk/nextjs/server");
   const { getToken } = await auth();
@@ -56,20 +49,10 @@ export async function getSupabaseClientWithToken() {
     console.warn("Failed to get Supabase token:", error);
   }
 
-  if (!token) {
-    // No Clerk session or template not configured — return anonymous client (RLS will handle access)
-    return getSupabaseServerClient();
-  }
-
   const { cookies } = await import("next/headers");
   const cookieStore = await cookies();
 
-  return createServerClient(supabaseUrl, supabaseKey, {
-    global: {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    },
+  const clientConfig: Parameters<typeof createServerClient>[2] = {
     cookies: {
       getAll() {
         return cookieStore.getAll();
@@ -84,5 +67,15 @@ export async function getSupabaseClientWithToken() {
         }
       },
     },
-  });
+  };
+
+  if (token) {
+    clientConfig.global = {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+  }
+
+  return createServerClient(supabaseUrl, supabaseKey, clientConfig);
 }

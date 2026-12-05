@@ -18,6 +18,9 @@ interface SupabaseAnalysisRow {
     created_at: string;
     updated_at: string;
     projects: { name: string } | Array<{ name: string }> | null;
+    current_stage?: string | null;
+    stage_message?: string | null;
+    commit_sha?: string | null;
 }
 
 interface SubmissionState {
@@ -44,7 +47,11 @@ export default async function Dashboard() {
     const organization = orgId ? await client.organizations.getOrganization({ organizationId: orgId }) : null;
 
     const supabase = await getSupabaseClientWithToken();
-    const { data: analyses, error } = await supabase
+    
+    // Try to select with new columns, fall back if they don't exist
+    let analyses: SupabaseAnalysisRow[] = [];
+    let error: { code?: string; message?: string } | null = null;
+    const result = await supabase
         .from("analyses")
         .select(`
             id,
@@ -58,15 +65,47 @@ export default async function Dashboard() {
             completed_at,
             created_at,
             updated_at,
+            current_stage,
+            stage_message,
+            commit_sha,
             projects(name)
         `)
         .order("created_at", { ascending: false });
+    
+    analyses = result.data as SupabaseAnalysisRow[];
+    error = result.error;
 
-    if (error) {
-        console.error("Failed to fetch analyses:", JSON.stringify(error, null, 2));
+    // If new columns don't exist, retry without them
+    if (error && error.code === "42703") {
+        console.warn("New analysis columns not found, falling back to basic query");
+        const fallback = await supabase
+            .from("analyses")
+            .select(`
+                id,
+                project_id,
+                repository_url,
+                repository_branch,
+                status,
+                coverage_report,
+                error_message,
+                started_at,
+                completed_at,
+                created_at,
+                updated_at,
+                projects(name)
+            `)
+            .order("created_at", { ascending: false });
+        analyses = fallback.data as SupabaseAnalysisRow[];
+        error = fallback.error;
     }
 
-    const analysesData = (analyses as SupabaseAnalysisRow[]) ?? [];
+    // Add default values for optional fields if they're missing (migration not applied)
+    const analysesData = (analyses ?? []).map(a => ({
+        ...a,
+        current_stage: a.current_stage ?? null,
+        stage_message: a.stage_message ?? null,
+        commit_sha: a.commit_sha ?? null,
+    }));
 
     return (
         <div className={styles.container}>
@@ -154,23 +193,30 @@ function AnalysisCard({ analysis }: { analysis: SupabaseAnalysisRow }) {
         return `${diffDays}d ago`;
     };
 
-    const statusClass = `${styles.status} ${styles[analysis.status]}`;
-    const isActive = analysis.status === "running" || analysis.status === "pending";
+    const now = Date.now();
+    const isRunning = analysis.status === "running" || analysis.status === "pending";
+    const isStale = isRunning && analysis.started_at && (now - new Date(analysis.started_at).getTime()) > 5 * 60 * 1000; // 5 minutes
+
+    // Link to progress page for running/pending, canvas for completed
+    const linkHref = isRunning ? `/dashboard/progress/${analysis.id}` : `/dashboard/canvas/${analysis.id}`;
+    const linkLabel = isRunning ? "View progress" : "View map";
+
+    const statusClass = `${styles.status} ${styles[analysis.status]}${isStale ? ` ${styles.stale}` : ""}`;
 
     return (
         <article className={styles.card} role="listitem">
             <div className={styles.cardMain}>
                 <div className={styles.repoRow}>
                     <a
-                        href={`/dashboard/canvas/${analysis.id}`}
+                        href={linkHref}
                         className={styles.repoLink}
-                        aria-label={`View analysis for ${repoName}`}
+                        aria-label={`${linkLabel} for ${repoName}`}
                     >
                         <span className={styles.repoName}>{repoName}</span>
                         <span className={styles.branch}>@{analysis.repository_branch}</span>
                     </a>
                     <span className={statusClass}>
-                        {analysis.status}
+                        {analysis.status}{isStale && " (stale)"}
                     </span>
                 </div>
                 <div className={styles.metaRow}>
@@ -198,6 +244,12 @@ function AnalysisCard({ analysis }: { analysis: SupabaseAnalysisRow }) {
                             <time className={styles.metaValue} dateTime={analysis.completed_at}>
                                 {formatRelative(analysis.completed_at)}
                             </time>
+                        </span>
+                    )}
+                    {analysis.current_stage && isRunning && (
+                        <span className={styles.metaItem}>
+                            <span className={styles.metaLabel}>Stage</span>
+                            <span className={styles.metaValue}>{analysis.stage_message || analysis.current_stage}</span>
                         </span>
                     )}
                     {analysis.error_message && (
