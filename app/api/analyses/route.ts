@@ -1,11 +1,9 @@
 import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
-import { getSupabaseClientWithToken } from "@/lib/supabase-client";
-import { supabaseAdmin } from "@/lib/pipeline";
-import { v4 as uuidv4 } from "uuid";
+import { withOrgScope } from "@/lib/db";
 
 export async function POST(request: Request) {
-    const { userId, orgId, orgRole } = await auth();
+    const { userId, orgId } = await auth();
 
     if (!userId || !orgId) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -29,95 +27,52 @@ export async function POST(request: Request) {
     const [, owner, repo, branch = "main"] = urlMatch;
     const cleanRepoUrl = `https://github.com/${owner}/${repo}`;
 
-    const supabase = await getSupabaseClientWithToken();
+    const { analysisId, requeue } = await withOrgScope(orgId, userId, async (client) => {
+        // The organization row is tracked only for the FKs; Clerk owns it.
+        await client.query(
+            `INSERT INTO organizations (id, name, slug)
+             VALUES ($1, $1, $1)
+             ON CONFLICT (id) DO NOTHING`,
+            [orgId],
+        );
 
-    // Ensure organization exists
-    const { data: existingOrg } = await supabase
-        .from("organizations")
-        .select("id")
-        .eq("id", orgId)
-        .single();
+        const project = await client.query<{ id: string }>(
+            `INSERT INTO projects (org_id, name, description)
+             VALUES ($1, $2, $3)
+             ON CONFLICT (org_id, name) DO UPDATE SET updated_at = NOW()
+             RETURNING id`,
+            [orgId, repo, `Analysis of ${cleanRepoUrl}`],
+        );
+        const projectId = project.rows[0].id;
 
-    if (!existingOrg) {
-        await supabase.from("organizations").insert({
-            id: orgId,
-            name: orgId,
-            slug: orgId,
-        });
-    }
+        const existing = await client.query<{ id: string; status: string }>(
+            `SELECT id, status FROM analyses
+              WHERE org_id = $1 AND project_id = $2 AND repository_url = $3 AND repository_branch = $4
+              ORDER BY created_at DESC LIMIT 1`,
+            [orgId, projectId, cleanRepoUrl, branch],
+        );
+        // If an analysis already exists, do not re-run. The user must explicitly
+        // click "Re-analyse" on the dashboard card to trigger a new run.
+        if (existing.rows.length > 0) {
+            return { analysisId: existing.rows[0].id, requeue: false };
+        }
 
-    // Get or create project
-    const { data: existingProject } = await supabase
-        .from("projects")
-        .select("id")
-        .eq("org_id", orgId)
-        .single();
-
-    let projectId = existingProject?.id;
-
-    if (!projectId) {
-        const newProjectId = uuidv4();
-        await supabase.from("projects").insert({
-            id: newProjectId,
-            org_id: orgId,
-            name: repo,
-            description: `Analysis of ${cleanRepoUrl}`,
-        });
-        projectId = newProjectId;
-    }
-
-    // Check for existing analysis (one per repo per project)
-    const { data: existingAnalysis } = await supabase
-        .from("analyses")
-        .select("id")
-        .eq("org_id", orgId)
-        .eq("project_id", projectId)
-        .eq("repository_url", cleanRepoUrl)
-        .eq("repository_branch", branch)
-        .single();
-
-    if (existingAnalysis) {
-        // 303 converts the browser's POST into a GET on the redirect target;
-        // 307 (default) would re-POST to a page route and 404.
-        return NextResponse.redirect(new URL(`/dashboard/canvas/${existingAnalysis.id}`, request.url), 303);
-    }
-
-    // Create new analysis
-    const analysisId = uuidv4();
-    let insertError: Error | null = null;
-    try {
-        await supabase.from("analyses").insert({
-            id: analysisId,
-            org_id: orgId,
-            project_id: projectId,
-            repository_url: cleanRepoUrl,
-            repository_branch: branch,
-            status: "pending",
-            current_stage: "pending",
-            stage_message: "Queued",
-        });
-    } catch (e) {
-        insertError = e instanceof Error ? e : new Error(String(e));
-    }
-
-    // Fallback if new columns don't exist
-    if (insertError) {
-        console.warn("New analysis columns not found, inserting without them");
-        await supabase.from("analyses").insert({
-            id: analysisId,
-            org_id: orgId,
-            project_id: projectId,
-            repository_url: cleanRepoUrl,
-            repository_branch: branch,
-            status: "pending",
-        });
-    }
-
-    // Start pipeline asynchronously (fire and forget)
-    const { runPipeline } = await import("@/lib/pipeline");
-    runPipeline(analysisId, orgId, projectId, cleanRepoUrl, branch).catch((error) => {
-        console.error("[pipeline] Unhandled error:", error);
+        const inserted = await client.query<{ id: string }>(
+            `INSERT INTO analyses (org_id, project_id, repository_url, repository_branch, status, current_stage, stage_message)
+             VALUES ($1, $2, $3, $4, 'pending', 'pending', 'Queued')
+             RETURNING id`,
+            [orgId, projectId, cleanRepoUrl, branch],
+        );
+        return { analysisId: inserted.rows[0].id, requeue: true };
     });
 
-    return NextResponse.redirect(new URL(`/dashboard/canvas/${analysisId}`, request.url), 303);
+    // Fire and forget: the progress page follows it through LISTEN/NOTIFY.
+    if (requeue) {
+        const { runPipeline } = await import("@/lib/pipeline");
+        runPipeline(analysisId, orgId, userId, cleanRepoUrl, branch).catch((error) => {
+            console.error("[pipeline] Unhandled error:", error);
+        });
+    }
+
+    return NextResponse.redirect(new URL(`/dashboard/progress/${analysisId}`, request.url), 303);
 }

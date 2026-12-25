@@ -35,6 +35,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# temp extraction directory
+/tmp
+
 # env files (can opt-in for committing if needed)
 .env*
 
@@ -44,3 +47,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.neon

@@ -3,6 +3,9 @@
  * This is the contract between parsing and everything downstream.
  */
 
+/** Extensions the parser claims as source it can read. */
+export const SOURCE_EXTENSIONS = [".ts", ".tsx", ".mts", ".js", ".jsx", ".mjs", ".cjs"];
+
 export interface ParsedFile {
     /** Absolute path to the file */
     path: string;
@@ -18,11 +21,13 @@ export interface ParsedFile {
     totalLines: number;
     /** SHA-256 hash of file contents */
     hash: string;
+    /** Size on disk, in bytes (0 when the file could not be read) */
+    sizeBytes: number;
     /** Language detected from extension */
     language: string;
     /** Whether this file was parsed successfully */
     parsed: boolean;
-    /** Reason if not parsed */
+    /** Why this file was not read, when it wasn't */
     skipReason?: string;
 }
 
@@ -47,13 +52,18 @@ export type ImportKind = "static" | "dynamic" | "reexport" | "require";
 
 export type UnresolvedReason =
     | "external"           // Points to a package outside the repo
-    | "missing"            // File doesn't exist
+    | "missing"            // No file like it exists
     | "ambiguous"          // Multiple possible targets
-    | "excluded"           // Deliberately excluded (config, test, etc.)
-    | "unsupported"        // Unsupported syntax (e.g., variable dynamic import)
+    | "excluded"           // The file exists but this parser dropped it
+    | "unsupported"        // Target only known at runtime (e.g. variable dynamic import)
+    | "not_a_module"       // Real import of a non-code asset (CSS, image, font)
     | "barrel_unresolved"; // Barrel file export couldn't be traced
 
 export interface CoverageReport {
+    /** Everything the walk found, in scope and out of it */
+    totalFiles: number;
+    /** Files this parser did not read, each one left out for a stated reason */
+    skippedFiles: number;
     /** Total imports seen */
     totalImports: number;
     /** Imports resolved to a file in the repo */
@@ -149,7 +159,8 @@ export interface ParserConfig {
 }
 
 export const DEFAULT_CONFIG: Omit<ParserConfig, "rootDir"> = {
-    extensions: [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte"],
+    // ts-morph only reads JavaScript and TypeScript, so nothing else is claimed.
+    extensions: SOURCE_EXTENSIONS,
     excludeDirs: [
         "node_modules",
         ".git",
@@ -160,19 +171,18 @@ export const DEFAULT_CONFIG: Omit<ParserConfig, "rootDir"> = {
         "coverage",
         ".vercel",
         ".netlify",
-        "parser",
-        ".kilo",
-        ".claude",
-        ".agents",
+        "out",
+        "tmp",
     ],
+    // minimatch's * does not cross "/", so these need the ** prefix to hit nested files.
     excludeFiles: [
-        "*.d.ts",
-        "*.test.ts",
-        "*.test.tsx",
-        "*.spec.ts",
-        "*.spec.tsx",
-        "*.stories.ts",
-        "*.stories.tsx",
+        "**/*.d.ts",
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "**/*.spec.ts",
+        "**/*.spec.tsx",
+        "**/*.stories.ts",
+        "**/*.stories.tsx",
     ],
     maxFileSize: 1024 * 1024, // 1MB
     followSymlinks: false,

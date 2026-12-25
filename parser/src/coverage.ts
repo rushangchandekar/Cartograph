@@ -4,7 +4,10 @@
 
 import { ImportEdge, CoverageReport, UnresolvedReason } from "./types.js";
 
-export function computeCoverage(edges: ImportEdge[]): CoverageReport {
+export function computeCoverage(
+    edges: ImportEdge[],
+    fileCounts?: { totalFiles: number; skippedFiles: number },
+): CoverageReport {
     const totalImports = edges.length;
     let resolved = 0;
     let external = 0;
@@ -15,6 +18,7 @@ export function computeCoverage(edges: ImportEdge[]): CoverageReport {
         ambiguous: 0,
         excluded: 0,
         unsupported: 0,
+        not_a_module: 0,
         barrel_unresolved: 0,
     };
     const unresolvedExamples: CoverageReport["unresolvedExamples"] = [];
@@ -46,6 +50,8 @@ export function computeCoverage(edges: ImportEdge[]): CoverageReport {
     }
 
     return {
+        totalFiles: fileCounts?.totalFiles ?? 0,
+        skippedFiles: fileCounts?.skippedFiles ?? 0,
         totalImports,
         resolved,
         external,
@@ -68,7 +74,11 @@ export function computeFanIn(edges: ImportEdge[]): Record<string, number> {
 export function computeFanOut(edges: ImportEdge[]): Record<string, number> {
     const fanOut: Record<string, number> = {};
     for (const edge of edges) {
-        fanOut[edge.from] = (fanOut[edge.from] ?? 0) + 1;
+        // Fan-out is how many files this file pulls in. An import that went
+        // nowhere is coverage information, not a dependency.
+        if (edge.resolved && edge.to) {
+            fanOut[edge.from] = (fanOut[edge.from] ?? 0) + 1;
+        }
     }
     return fanOut;
 }

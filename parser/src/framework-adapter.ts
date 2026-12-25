@@ -1,6 +1,7 @@
 /**
  * Framework adapter system.
  * The fallback adapter assumes no framework - returns empty results.
+ * Nothing calls adapters yet: Phase 3 ships the interface and the fallback only.
  */
 
 import { FrameworkAdapter, FrameworkAnalysis, ParsedFile } from "./types.js";
@@ -40,35 +41,4 @@ export function getAdapterForFile(
         }
     }
     return fallbackAdapter;
-}
-
-/**
- * Run framework analysis on all parsed files.
- */
-export function analyzeFrameworks(
-    files: ParsedFile[],
-    readFile: (path: string) => string
-): FrameworkAnalysis {
-    const combined: FrameworkAnalysis = {
-        routes: [],
-        fileRoles: [],
-        metadata: {},
-    };
-
-    for (const file of files) {
-        if (!file.parsed) continue;
-        try {
-            const content = readFile(file.path);
-            const adapter = getAdapterForFile(file, content);
-            const analysis = adapter.analyze(file, null); // sourceFile would be passed in real implementation
-            combined.routes.push(...analysis.routes);
-            combined.fileRoles.push(...analysis.fileRoles);
-            // Merge metadata
-            Object.assign(combined.metadata, analysis.metadata);
-        } catch (error) {
-            console.warn(`Framework analysis failed for ${file.relativePath}:`, error);
-        }
-    }
-
-    return combined;
 }

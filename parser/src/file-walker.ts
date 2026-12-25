@@ -1,14 +1,17 @@
 /**
  * File discovery and filtering.
- * Structural selection — walks from entry points or keeps whole directories.
+ * Structural selection only: entry points walked outward, or whole directories.
+ * Nothing here decides that two files are connected — that is resolve.ts.
  */
 
 import * as fs from "fs";
 import * as path from "path";
 import { minimatch } from "minimatch";
-import { ParsedFile, ParserConfig, DEFAULT_CONFIG } from "./types.js";
 import { createHash } from "crypto";
 import { Project } from "ts-morph";
+import { ParsedFile, ParserConfig, DEFAULT_CONFIG } from "./types.js";
+import { PathAliasMap, addSourceFiles, extractImports } from "./import-resolver.js";
+import { createRepoIndex } from "./resolve.js";
 
 export function createConfig(rootDir: string, overrides?: Partial<ParserConfig>): ParserConfig {
     return {
@@ -18,40 +21,41 @@ export function createConfig(rootDir: string, overrides?: Partial<ParserConfig>)
     };
 }
 
-function shouldExclude(relPath: string, config: ParserConfig): boolean {
-    const normalized = relPath.replace(/\\/g, "/");
-    const segments = normalized.split("/");
-
-    for (const dir of config.excludeDirs) {
-        if (segments.includes(dir) || normalized.startsWith(dir + "/") || normalized === dir) {
-            return true;
-        }
-    }
-
-    for (const pattern of config.excludeFiles) {
-        if (minimatch(normalized, pattern, { dot: true })) {
-            return true;
-        }
-    }
-
-    return false;
+function posix(relPath: string): string {
+    return relPath.replace(/\\/g, "/");
 }
 
-function isSupportedExtension(filePath: string, config: ParserConfig): boolean {
-    const ext = path.extname(filePath);
-    return config.extensions.includes(ext);
+function excludedDir(relPath: string, config: ParserConfig): string | null {
+    const normalized = posix(relPath);
+    const segments = normalized.split("/");
+    for (const dir of config.excludeDirs) {
+        if (segments.includes(dir) || normalized.startsWith(dir + "/") || normalized === dir) {
+            return dir;
+        }
+    }
+    return null;
+}
+
+/** Why this file is out of scope, or null when the parser will read it. */
+function skipReasonFor(relPath: string, config: ParserConfig): string | null {
+    const normalized = posix(relPath);
+    const dir = excludedDir(normalized, config);
+    if (dir) return `excluded directory (${dir})`;
+
+    for (const pattern of config.excludeFiles) {
+        if (minimatch(normalized, pattern, { dot: true })) return `excluded pattern (${pattern})`;
+    }
+
+    const ext = path.posix.extname(normalized);
+    if (!config.extensions.includes(ext)) return `unsupported extension (${ext || "none"})`;
+
+    return null;
 }
 
 function getLanguageFromExt(ext: string): string {
     switch (ext) {
-        case ".ts": return "typescript";
-        case ".tsx": return "typescript";
-        case ".js": return "javascript";
-        case ".jsx": return "javascript";
-        case ".mjs": return "javascript";
-        case ".cjs": return "javascript";
-        case ".vue": return "vue";
-        case ".svelte": return "svelte";
+        case ".ts": case ".tsx": case ".mts": return "typescript";
+        case ".js": case ".jsx": case ".mjs": case ".cjs": return "javascript";
         default: return "unknown";
     }
 }
@@ -81,233 +85,169 @@ function countLines(content: string): { loc: number; totalLines: number } {
     return { loc, totalLines: lines.length };
 }
 
-function createParsedFile(fullPath: string, relPath: string, rootDir: string, config: ParserConfig, content?: string): ParsedFile {
-    const folder = path.posix.dirname(relPath);
-    const ext = path.extname(fullPath);
-    const stat = content ? { size: Buffer.byteLength(content, "utf-8") } : fs.statSync(fullPath);
+function unread(relPath: string, config: ParserConfig, reason: string): ParsedFile {
+    const fullPath = path.resolve(config.rootDir, relPath);
+    const ext = path.posix.extname(posix(relPath));
+    const folder = path.posix.dirname(posix(relPath));
+    return {
+        path: fullPath,
+        relativePath: posix(relPath),
+        folder: folder === "." ? "root" : folder,
+        ext,
+        loc: 0,
+        totalLines: 0,
+        hash: "",
+        sizeBytes: 0,
+        language: getLanguageFromExt(ext),
+        parsed: false,
+        skipReason: reason,
+    };
+}
 
-    if (stat.size > config.maxFileSize) {
-        return {
-            path: fullPath,
-            relativePath: relPath,
-            folder: folder === "." ? "root" : folder,
-            ext,
-            loc: 0,
-            totalLines: 0,
-            hash: "",
-            language: getLanguageFromExt(ext),
-            parsed: false,
-            skipReason: `File too large (${stat.size} bytes)`,
-        };
+function createParsedFile(relPath: string, config: ParserConfig): ParsedFile {
+    const fullPath = path.resolve(config.rootDir, relPath);
+    const ext = path.posix.extname(posix(relPath));
+    const folder = path.posix.dirname(posix(relPath));
+
+    let stat: fs.Stats;
+    try {
+        stat = fs.statSync(fullPath);
+    } catch (error) {
+        return unread(relPath, config, `unreadable (${error instanceof Error ? error.message : error})`);
     }
 
-    const fileContent = content ?? fs.readFileSync(fullPath, "utf-8");
-    const hash = createHash("sha256").update(fileContent).digest("hex");
-    const { loc, totalLines } = countLines(fileContent);
+    if (stat.size > config.maxFileSize) {
+        return unread(relPath, config, `file too large (${stat.size} bytes)`);
+    }
+
+    // shortcut: binary or huge files are read as UTF-8 text; upgrade if a
+    // non-text supported extension is ever added.
+    let content: string;
+    try {
+        content = fs.readFileSync(fullPath, "utf-8");
+    } catch (error) {
+        return unread(relPath, config, `unreadable (${error instanceof Error ? error.message : error})`);
+    }
+
+    const hash = createHash("sha256").update(content).digest("hex");
+    const { loc, totalLines } = countLines(content);
 
     return {
         path: fullPath,
-        relativePath: relPath,
+        relativePath: posix(relPath),
         folder: folder === "." ? "root" : folder,
         ext,
         loc,
         totalLines,
         hash,
+        sizeBytes: stat.size,
         language: getLanguageFromExt(ext),
         parsed: true,
     };
 }
 
-/** Quick scan to find all supported files without parsing content */
-function quickScan(config: ParserConfig): ParsedFile[] {
-    const files: ParsedFile[] = [];
+export interface FileScan {
+    /** Files this parser read. */
+    inScope: ParsedFile[];
+    /** Files it saw and left out, each with the reason it was left out. */
+    outOfScope: ParsedFile[];
+}
+
+function scanAll(config: ParserConfig): FileScan {
     const rootDir = path.resolve(config.rootDir);
+    const inScope: ParsedFile[] = [];
+    const outOfScope: ParsedFile[] = [];
 
     function walk(dir: string): void {
-        const entries = fs.readdirSync(dir, { withFileTypes: true });
+        let entries: fs.Dirent[];
+        try {
+            entries = fs.readdirSync(dir, { withFileTypes: true });
+        } catch (error) {
+            console.warn(`[parser] Unreadable directory ${dir}: ${error instanceof Error ? error.message : error}`);
+            return;
+        }
 
         for (const entry of entries) {
-            const fullPath = path.join(dir, entry.name);
-            const relPath = path.relative(rootDir, fullPath).replace(/\\/g, "/");
-
-            if (shouldExclude(relPath, config)) {
-                continue;
-            }
+            const relPath = path.relative(rootDir, path.join(dir, entry.name));
 
             if (entry.isDirectory()) {
-                walk(fullPath);
-            } else if (entry.isFile() && isSupportedExtension(fullPath, config)) {
-                files.push(createParsedFile(fullPath, relPath, rootDir, config));
+                if (!excludedDir(relPath, config)) walk(path.join(dir, entry.name));
+                continue;
             }
+            if (!entry.isFile()) continue;
+
+            const reason = skipReasonFor(relPath, config);
+            if (reason) outOfScope.push(unread(relPath, config, reason));
+            else inScope.push(createParsedFile(relPath, config));
         }
     }
 
     walk(rootDir);
-    return files;
+    return { inScope, outOfScope };
 }
 
-/** Find entry points for structural file selection */
+/** Named files a repository starts from. */
 export function findEntryPoints(files: ParsedFile[]): ParsedFile[] {
-    const entryPatterns = [
-        "index.ts", "index.tsx", "index.js", "index.jsx",
-        "main.ts", "main.tsx", "main.js", "main.jsx",
-        "app.ts", "app.tsx", "app.js", "app.jsx",
-        "server.ts", "server.js",
-        "cli.ts", "cli.js",
-    ];
-
+    const entryNames = new Set(["index", "main", "app", "server", "cli"]);
     return files.filter(f =>
-        f.parsed &&
-        entryPatterns.some(p =>
-            f.relativePath === p ||
-            f.relativePath.endsWith("/" + p) ||
-            f.relativePath.endsWith("\\" + p)
-        )
+        f.parsed && entryNames.has(path.posix.basename(f.relativePath, path.extname(f.relativePath)))
     );
 }
 
-/** Extract imports from a file using ts-morph (for entry-point traversal) */
-function extractImportsFromFile(
-    filePath: string,
-    project: Project
-): Array<{ specifier: string; resolved: boolean; targetPath?: string; reason?: string }> {
-    const results: Array<{ specifier: string; resolved: boolean; targetPath?: string; reason?: string }> = [];
-    try {
-        const sourceFile = project.addSourceFileAtPath(filePath);
-        for (const importDecl of sourceFile.getImportDeclarations()) {
-            const specifier = importDecl.getModuleSpecifierValue();
-            results.push({ specifier, resolved: false, reason: "external" });
-        }
-    } catch {
-        // Ignore parse errors
-    }
-    return results;
-}
-
-/** Walk repository using entry-point strategy */
-function walkFromEntryPoints(config: ParserConfig): ParsedFile[] {
-    const rootDir = path.resolve(config.rootDir);
-
-    // Quick scan to find all candidate files and entry points
-    const allFiles = quickScan(config);
-    const entryPoints = findEntryPoints(allFiles);
+/**
+ * Seed from entry points and walk outward. Files no import reaches stay in the
+ * output as skipped, with a reason and a count — never silently dropped.
+ */
+function walkFromEntryPoints(config: ParserConfig, project: Project, aliasMap?: PathAliasMap): FileScan {
+    const scan = scanAll(config);
+    const entryPoints = findEntryPoints(scan.inScope);
 
     if (entryPoints.length === 0) {
         console.log("[parser] No entry points found, falling back to whole-directories");
-        return walkWholeDirectories(config);
+        return scan;
     }
 
-    console.log(`[parser] Found ${entryPoints.length} entry point(s)`);
-    for (const ep of entryPoints) {
-        console.log(`  - ${ep.relativePath}`);
-    }
+    console.log(`[parser] Entry points: ${entryPoints.map(f => f.relativePath).join(", ")}`);
 
-    // Create ts-morph project for import extraction
-    const project = new Project({
-        useInMemoryFileSystem: false,
-        compilerOptions: {
-            target: 99, module: 99, moduleResolution: 2,
-            allowJs: true, jsx: 4, resolveJsonModule: true,
-            allowSyntheticDefaultImports: true, esModuleInterop: true,
-            skipLibCheck: true, noEmit: true,
-        },
-    });
+    const sourceFileMap = addSourceFiles(project, scan.inScope);
+    const index = createRepoIndex(config.rootDir, scan.inScope);
 
-    // Build file map for quick lookup
-    const fileMap = new Map(allFiles.map(f => [f.relativePath, f]));
-
-    // BFS from entry points following imports
     const visited = new Set<string>();
-    const queue = [...entryPoints.map(f => f.relativePath)];
-    const reachableFiles: ParsedFile[] = [];
-
-    function tryResolveImport(specifier: string, fromFile: string): string | null {
-        if (!specifier.startsWith(".") && !specifier.startsWith("/")) return null; // external
-
-        const fromDir = path.posix.dirname(fromFile);
-        let targetPath: string;
-        if (specifier.startsWith("/")) {
-            targetPath = path.posix.join(rootDir, specifier);
-        } else {
-            targetPath = path.resolve(rootDir, fromDir, specifier);
-        }
-
-        // Try with extensions
-        const extensions = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"];
-        for (const ext of extensions) {
-            const withExt = targetPath + ext;
-            const relWithExt = path.relative(rootDir, withExt).replace(/\\/g, "/");
-            if (fileMap.has(relWithExt)) return relWithExt;
-        }
-        // Try index files
-        for (const ext of extensions) {
-            const indexPath = path.posix.join(targetPath, `index${ext}`);
-            const relIndex = path.relative(rootDir, indexPath).replace(/\\/g, "/");
-            if (fileMap.has(relIndex)) return relIndex;
-        }
-        return null;
-    }
+    const queue = entryPoints.map(f => f.relativePath);
 
     while (queue.length > 0) {
         const currentRel = queue.shift()!;
         if (visited.has(currentRel)) continue;
         visited.add(currentRel);
 
-        const file = fileMap.get(currentRel);
-        if (!file || !file.parsed) continue;
+        const sourceFile = sourceFileMap.get(currentRel);
+        if (!sourceFile) continue;
 
-        reachableFiles.push(file);
-
-        // Extract imports from this file
-        const imports = extractImportsFromFile(file.path, project);
-        for (const imp of imports) {
-            const resolved = tryResolveImport(imp.specifier, currentRel);
-            if (resolved && !visited.has(resolved)) {
-                queue.push(resolved);
-            }
+        for (const imp of extractImports(sourceFile, currentRel, index, config.rootDir, aliasMap)) {
+            if (imp.targetPath && !visited.has(imp.targetPath)) queue.push(imp.targetPath);
         }
     }
 
-    console.log(`[parser] Reachable from entry points: ${reachableFiles.length} files`);
+    const reachable = scan.inScope.filter(f => visited.has(f.relativePath));
+    const unreachable = scan.inScope
+        .filter(f => !visited.has(f.relativePath))
+        .map(f => unread(f.relativePath, config, "not reachable from an entry point"));
 
-    // Parse content for reachable files
-    return reachableFiles.map(f => createParsedFile(f.path, f.relativePath, rootDir, config));
+    console.log(`[parser] Reachable from entry points: ${reachable.length}/${scan.inScope.length}`);
+
+    return { inScope: reachable, outOfScope: [...unreachable, ...scan.outOfScope] };
 }
 
-/** Walk repository using whole-directories strategy (current behavior) */
-function walkWholeDirectories(config: ParserConfig): ParsedFile[] {
-    const files: ParsedFile[] = [];
-    const rootDir = path.resolve(config.rootDir);
-
-    function walk(dir: string): void {
-        const entries = fs.readdirSync(dir, { withFileTypes: true });
-
-        for (const entry of entries) {
-            const fullPath = path.join(dir, entry.name);
-            const relPath = path.relative(rootDir, fullPath).replace(/\\/g, "/");
-
-            if (shouldExclude(relPath, config)) {
-                continue;
-            }
-
-            if (entry.isDirectory()) {
-                walk(fullPath);
-            } else if (entry.isFile() && isSupportedExtension(fullPath, config)) {
-                files.push(createParsedFile(fullPath, relPath, rootDir, config));
-            }
-        }
-    }
-
-    walk(rootDir);
-    return files;
-}
-
-export function walkRepository(config: ParserConfig): ParsedFile[] {
+export function walkRepository(
+    config: ParserConfig,
+    project: Project,
+    aliasMap?: PathAliasMap
+): FileScan {
     switch (config.selectionStrategy) {
         case "entry-points":
-            return walkFromEntryPoints(config);
+            return walkFromEntryPoints(config, project, aliasMap);
         case "whole-directories":
         default:
-            return walkWholeDirectories(config);
+            return scanAll(config);
     }
 }

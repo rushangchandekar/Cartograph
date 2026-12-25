@@ -1,81 +1,35 @@
 "use client";
 
 import { useMemo } from "react";
-import type { GraphData } from "@/lib/graph-layout";
-
-interface Category {
-    folder: string;
-    fileCount: number;
-    color: string;
-    expanded: boolean;
-    isFocused: boolean;
-    isDimmed: boolean;
-    matchCount: number;
-}
+import { filesInTopFolder, getFolderColor, topLevelFolder } from "@/lib/graph-layout";
+import type { ParseResult } from "@/lib/parse-result";
 
 interface CanvasLeftRailProps {
-    graphData: GraphData;
-    expandedFolders: Set<string>;
-    onToggleFolder: (folder: string) => void;
-    focusSet: Set<string>;
-    selectedNodeId: string | null;
+    parseResult: ParseResult;
     activeCategory: string | null;
     onCategoryClick: (folder: string | null) => void;
 }
 
 export function CanvasLeftRail({
-    graphData,
-    expandedFolders,
-    onToggleFolder,
-    focusSet,
-    selectedNodeId,
+    parseResult,
     activeCategory,
     onCategoryClick,
 }: CanvasLeftRailProps) {
-    const categories = useMemo((): Category[] => {
-        const folderMap = new Map<string, { count: number; color: string }>();
-
-        for (const node of graphData.nodes) {
-            const folder = node.data.folder || "root";
-            const fileCount = node.data.fileCount ?? 1;
-            const existing = folderMap.get(folder);
-            if (existing) {
-                existing.count += fileCount;
-            } else {
-                folderMap.set(folder, {
-                    count: fileCount,
-                    color: node.data.color || "#888"
-                });
-            }
+    const categories = useMemo(() => {
+        const counts = new Map<string, number>();
+        for (const file of parseResult.files) {
+            const folder = topLevelFolder(file.relativePath);
+            counts.set(folder, (counts.get(folder) ?? 0) + 1);
         }
-
-        return Array.from(folderMap.entries())
-            .map(([folder, { count, color }]) => {
-                const isFocused = focusSet.has(folder);
-                const isDimmed = selectedNodeId !== null && !isFocused;
-                // Count how many files in this category match the active filter
-                let matchCount = 0;
-                if (activeCategory) {
-                    const activeCategoryNode = graphData.nodes.find(n => n.data.folder === activeCategory);
-                    if (activeCategoryNode) {
-                        // This is a simplification - in reality we'd match files
-                        matchCount = folder === activeCategory ? count : 0;
-                    }
-                } else {
-                    matchCount = count;
-                }
-                return {
-                    folder,
-                    fileCount: count,
-                    color,
-                    expanded: expandedFolders.has(folder),
-                    isFocused,
-                    isDimmed: activeCategory !== null && folder !== activeCategory,
-                    matchCount,
-                };
-            })
+        return Array.from(counts.entries())
+            .map(([folder, fileCount]) => ({ folder, fileCount, color: getFolderColor(folder) }))
             .sort((a, b) => b.fileCount - a.fileCount);
-    }, [graphData.nodes, expandedFolders, focusSet, selectedNodeId, activeCategory]);
+    }, [parseResult.files]);
+
+    const openFiles = useMemo(
+        () => (activeCategory ? filesInTopFolder(parseResult.files, activeCategory) : []),
+        [parseResult.files, activeCategory]
+    );
 
     if (categories.length === 0) {
         return (
@@ -93,10 +47,6 @@ export function CanvasLeftRail({
         transition: "opacity 150ms ease, filter 150ms ease",
     });
 
-    const activeStyle = (folder: string) => activeCategory === folder
-        ? { borderLeft: "2px solid var(--accent-blue)", marginLeft: "-2px" }
-        : {};
-
     return (
         <div className="w-48 flex-shrink-0 border-r border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-3 overflow-y-auto">
             <div className="flex items-center justify-between mb-3">
@@ -113,49 +63,54 @@ export function CanvasLeftRail({
                 )}
             </div>
             <div className="space-y-2">
-                {categories.map((cat) => (
-                    <div key={cat.folder} className="group" style={dimmedStyle(cat.isDimmed)}>
-                        <button
-                            onClick={() => onCategoryClick(activeCategory === cat.folder ? null : cat.folder)}
-                            className={`w-full flex items-center gap-2 px-2 py-1.5 rounded text-left transition-colors ${
-                                activeCategory === cat.folder
-                                    ? "bg-zinc-200 dark:bg-zinc-800"
-                                    : "hover:bg-zinc-200 dark:hover:bg-zinc-800"
-                            }`}
-                            style={activeStyle(cat.folder)}
-                            aria-expanded={cat.expanded}
-                            aria-pressed={activeCategory === cat.folder}
+                {categories.map((cat) => {
+                    const isActive = activeCategory === cat.folder;
+                    return (
+                        <div
+                            key={cat.folder}
+                            className="group"
+                            style={dimmedStyle(activeCategory !== null && !isActive)}
                         >
-                            <span
-                                className="w-3 h-3 rounded flex-shrink-0"
-                                style={{ backgroundColor: cat.color }}
-                            />
-                            <span className="text-sm font-mono text-zinc-900 dark:text-zinc-100 truncate flex-1">
-                                {cat.folder === "root" ? "(root)" : cat.folder}
-                            </span>
-                            <span className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
-                                {cat.matchCount}/{cat.fileCount}
-                            </span>
-                        </button>
-                        {cat.expanded && (
-                            <div className="ml-6 mt-1 space-y-1 border-l border-zinc-300 dark:border-zinc-700 pl-2" style={dimmedStyle(cat.isDimmed)}>
-                                {graphData.nodes
-                                    .filter(n => n.data.folder === cat.folder)
-                                    .slice(0, 10)
-                                    .map((node) => (
-                                        <div key={node.id} className="text-xs text-zinc-600 dark:text-zinc-300 font-mono truncate">
-                                            {node.data.label}
+                            <button
+                                onClick={() => onCategoryClick(isActive ? null : cat.folder)}
+                                className={`w-full flex items-center gap-2 px-2 py-1.5 rounded text-left transition-colors ${
+                                    isActive
+                                        ? "bg-zinc-200 dark:bg-zinc-800"
+                                        : "hover:bg-zinc-200 dark:hover:bg-zinc-800"
+                                }`}
+                                style={isActive
+                                    ? { borderLeft: "2px solid var(--accent-blue)", marginLeft: "-2px" }
+                                    : {}}
+                                aria-pressed={isActive}
+                            >
+                                <span
+                                    className="w-3 h-3 rounded flex-shrink-0"
+                                    style={{ backgroundColor: cat.color }}
+                                />
+                                <span className="text-sm font-mono text-zinc-900 dark:text-zinc-100 truncate flex-1">
+                                    {cat.folder === "root" ? "(root)" : cat.folder}
+                                </span>
+                                <span className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
+                                    {cat.fileCount}
+                                </span>
+                            </button>
+                            {isActive && (
+                                <div className="ml-6 mt-1 space-y-1 border-l border-zinc-300 dark:border-zinc-700 pl-2">
+                                    {openFiles.slice(0, 10).map((path) => (
+                                        <div key={path} className="text-xs text-zinc-600 dark:text-zinc-300 font-mono truncate">
+                                            {path}
                                         </div>
                                     ))}
-                                {graphData.nodes.filter(n => n.data.folder === cat.folder).length > 10 && (
-                                    <div className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
-                                        +{graphData.nodes.filter(n => n.data.folder === cat.folder).length - 10} more
-                                    </div>
-                                )}
-                            </div>
-                        )}
-                    </div>
-                ))}
+                                    {openFiles.length > 10 && (
+                                        <div className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
+                                            +{openFiles.length - 10} more
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    );
+                })}
             </div>
         </div>
     );

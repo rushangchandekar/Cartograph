@@ -1,34 +1,21 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-import { getSupabaseClientWithToken } from "@/lib/supabase-client";
-import { parseResultSchema, type ParseResult } from "@/lib/parse-result";
-import { CanvasShell } from "@/components/canvas-shell";
+import { withOrgScope } from "@/lib/db";
 import styles from "./dashboard.module.css";
 
-interface SupabaseAnalysisRow {
+interface AnalysisRow {
     id: string;
-    project_id: string;
     repository_url: string;
     repository_branch: string;
     status: string;
-    coverage_report: unknown;
     error_message: string | null;
     started_at: string | null;
     completed_at: string | null;
     created_at: string;
-    updated_at: string;
-    projects: { name: string } | Array<{ name: string }> | null;
-    current_stage?: string | null;
-    stage_message?: string | null;
-    commit_sha?: string | null;
-}
-
-interface SubmissionState {
-    id: string;
-    status: "pending" | "running" | "completed" | "failed";
-    message: string;
-    startedAt: string;
-    updatedAt: string;
+    current_stage: string | null;
+    stage_message: string | null;
+    project_name: string | null;
+    is_stale: boolean;
 }
 
 export default async function Dashboard() {
@@ -46,66 +33,20 @@ export default async function Dashboard() {
     const client = await clerkClient();
     const organization = orgId ? await client.organizations.getOrganization({ organizationId: orgId }) : null;
 
-    const supabase = await getSupabaseClientWithToken();
-    
-    // Try to select with new columns, fall back if they don't exist
-    let analyses: SupabaseAnalysisRow[] = [];
-    let error: { code?: string; message?: string } | null = null;
-    const result = await supabase
-        .from("analyses")
-        .select(`
-            id,
-            project_id,
-            repository_url,
-            repository_branch,
-            status,
-            coverage_report,
-            error_message,
-            started_at,
-            completed_at,
-            created_at,
-            updated_at,
-            current_stage,
-            stage_message,
-            commit_sha,
-            projects(name)
-        `)
-        .order("created_at", { ascending: false });
-    
-    analyses = result.data as SupabaseAnalysisRow[];
-    error = result.error;
-
-    // If new columns don't exist, retry without them
-    if (error && error.code === "42703") {
-        console.warn("New analysis columns not found, falling back to basic query");
-        const fallback = await supabase
-            .from("analyses")
-            .select(`
-                id,
-                project_id,
-                repository_url,
-                repository_branch,
-                status,
-                coverage_report,
-                error_message,
-                started_at,
-                completed_at,
-                created_at,
-                updated_at,
-                projects(name)
-            `)
-            .order("created_at", { ascending: false });
-        analyses = fallback.data as SupabaseAnalysisRow[];
-        error = fallback.error;
-    }
-
-    // Add default values for optional fields if they're missing (migration not applied)
-    const analysesData = (analyses ?? []).map(a => ({
-        ...a,
-        current_stage: a.current_stage ?? null,
-        stage_message: a.stage_message ?? null,
-        commit_sha: a.commit_sha ?? null,
-    }));
+    const analyses = await withOrgScope(orgId, userId, async (db) => {
+        const result = await db.query<AnalysisRow>(
+            `SELECT a.id, a.repository_url, a.repository_branch, a.status, a.error_message,
+                    a.started_at, a.completed_at, a.created_at, a.current_stage, a.stage_message,
+                    p.name AS project_name,
+                    COALESCE(a.status IN ('pending', 'running')
+                      AND a.started_at < NOW() - INTERVAL '5 minutes', false) AS is_stale
+               FROM analyses a
+               LEFT JOIN projects p ON p.id = a.project_id
+              ORDER BY a.created_at DESC
+              LIMIT 50`,
+        );
+        return result.rows;
+    });
 
     return (
         <div className={styles.container}>
@@ -143,10 +84,10 @@ export default async function Dashboard() {
                 </form>
             </section>
 
-            {analysesData.length === 0 ? (
+            {analyses.length === 0 ? (
                 <div className={styles.emptyState}>
                     <svg className={styles.emptyIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5}>
-                        <path d="M9 12h6M9 16h6M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M9 12h6M9 16h6M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1-2-2z" strokeLinecap="round" strokeLinejoin="round" />
                         <path d="M9 8v8M15 8v8" strokeLinecap="round" />
                     </svg>
                     <h2 className={styles.emptyTitle}>No analyses</h2>
@@ -158,7 +99,7 @@ export default async function Dashboard() {
                 </div>
             ) : (
                 <div className={styles.list} role="list">
-                    {analysesData.map((analysis) => (
+                    {analyses.map((analysis) => (
                         <AnalysisCard key={analysis.id} analysis={analysis} />
                     ))}
                 </div>
@@ -167,17 +108,9 @@ export default async function Dashboard() {
     );
 }
 
-function AnalysisCard({ analysis }: { analysis: SupabaseAnalysisRow }) {
+function AnalysisCard({ analysis }: { analysis: AnalysisRow }) {
     const repoName = analysis.repository_url.split("/").slice(-2).join("/");
-    const projectName = Array.isArray(analysis.projects)
-        ? (analysis.projects[0]?.name ?? "—")
-        : (analysis.projects?.name ?? "—");
-
-    const formatDate = (dateStr: string | null) => {
-        if (!dateStr) return "—";
-        const d = new Date(dateStr);
-        return `${d.getMonth() + 1}/${d.getDate()} ${d.getHours().toString().padStart(2, "0")}:${d.getMinutes().toString().padStart(2, "0")}`;
-    };
+    const projectName = analysis.project_name ?? "—";
 
     const formatRelative = (dateStr: string | null) => {
         if (!dateStr) return "—";
@@ -193,13 +126,16 @@ function AnalysisCard({ analysis }: { analysis: SupabaseAnalysisRow }) {
         return `${diffDays}d ago`;
     };
 
-    const now = Date.now();
     const isRunning = analysis.status === "running" || analysis.status === "pending";
-    const isStale = isRunning && analysis.started_at && (now - new Date(analysis.started_at).getTime()) > 5 * 60 * 1000; // 5 minutes
+    // Whether a run is stale is the database's judgement, made in the same read
+    // as the row, so the card does no clock arithmetic of its own.
+    const isStale = analysis.is_stale;
 
     // Link to progress page for running/pending, canvas for completed
     const linkHref = isRunning ? `/dashboard/progress/${analysis.id}` : `/dashboard/canvas/${analysis.id}`;
     const linkLabel = isRunning ? "View progress" : "View map";
+
+    const canReRun = analysis.status === "completed" || analysis.status === "failed";
 
     const statusClass = `${styles.status} ${styles[analysis.status]}${isStale ? ` ${styles.stale}` : ""}`;
 
@@ -260,6 +196,13 @@ function AnalysisCard({ analysis }: { analysis: SupabaseAnalysisRow }) {
                     )}
                 </div>
             </div>
+            {canReRun && (
+                <form action={`/api/analyses/${analysis.id}/rerun`} method="POST" className={styles.rerunForm}>
+                    <button type="submit" className={styles.rerunButton}>
+                        Re-analyse
+                    </button>
+                </form>
+            )}
         </article>
     );
 }

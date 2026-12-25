@@ -19,7 +19,6 @@ export interface Insight {
     title: string;
     description: string;
     files: string[];
-    severity: "info" | "warning" | "critical";
 }
 
 export interface CycleResult {
@@ -78,15 +77,33 @@ function bfsWithinDepth(
 }
 
 /**
- * Blast radius: everything that breaks if this file changes (transitive fan-out)
+ * The files one file imports, and the files that import it, straight from the
+ * parsed edge list. Pane counts and pane lists must come from here: the layout
+ * drops edges whose ends are not drawn rows (folded and collapsed panels), so a
+ * number built from drawn edges is not that file's real number.
+ */
+export function fileNeighbours(
+    edges: ImportEdge[],
+    filePath: string
+): { imports: string[]; importers: string[] } {
+    const { forward, reverse } = buildAdjacencyMaps(edges);
+    return {
+        imports: Array.from(forward.get(filePath) ?? []).sort(),
+        importers: Array.from(reverse.get(filePath) ?? []).sort(),
+    };
+}
+
+/**
+ * Blast radius: everything that breaks if this file changes. That is the files
+ * importing it, and what imports those, so it walks the reverse map.
  */
 export function computeBlastRadius(
     filePath: string,
     edges: ImportEdge[],
     maxDepth: number = 2
 ): BlastRadiusResult {
-    const { forward } = buildAdjacencyMaps(edges);
-    const visited = bfsWithinDepth(filePath, forward, maxDepth);
+    const { reverse } = buildAdjacencyMaps(edges);
+    const visited = bfsWithinDepth(filePath, reverse, maxDepth);
     const files = Array.from(visited.keys()).filter(f => f !== filePath);
     return {
         files,
@@ -96,15 +113,15 @@ export function computeBlastRadius(
 }
 
 /**
- * Dependency chain: everything this file needs (transitive fan-in)
+ * Dependency chain: everything this file needs, so it walks what it imports.
  */
 export function computeDependencyChain(
     filePath: string,
     edges: ImportEdge[],
     maxDepth: number = 2
 ): DependencyChainResult {
-    const { reverse } = buildAdjacencyMaps(edges);
-    const visited = bfsWithinDepth(filePath, reverse, maxDepth);
+    const { forward } = buildAdjacencyMaps(edges);
+    const visited = bfsWithinDepth(filePath, forward, maxDepth);
     const files = Array.from(visited.keys()).filter(f => f !== filePath);
     return {
         files,
@@ -248,9 +265,8 @@ export function computeInsights(
         insights.push({
             kind: "unused",
             title: "Files nothing imports",
-            description: `${noImports.length} file${noImports.length !== 1 ? "s" : ""} are not imported by anything in the repository. These may be entry points, unused code, or framework-reached files.`,
+            description: `${noImports.length} file${noImports.length !== 1 ? "s" : ""} are not imported by any other file in the repository.`,
             files: noImports,
-            severity: "info",
         });
     }
 
@@ -262,9 +278,8 @@ export function computeInsights(
         insights.push({
             kind: "cycles",
             title: "Import cycles",
-            description: `${cycles.length} circular import cycle${cycles.length !== 1 ? "s" : ""} detected. Cycles make code harder to understand and can cause build issues.`,
+            description: `${cycles.length} circular import cycle${cycles.length !== 1 ? "s" : ""} detected: each file in the list takes part in one.`,
             files: cycleFiles,
-            severity: "warning",
         });
     }
 
@@ -287,9 +302,8 @@ export function computeInsights(
             insights.push({
                 kind: "high-fan-in",
                 title: "Highly depended-on files",
-                description: `${highFanIn.length} file${highFanIn.length !== 1 ? "s" : ""} are imported by an unusually large number of other files (threshold: ${Math.round(threshold)}). These are critical infrastructure — changes here have wide blast radius.`,
+                description: `${highFanIn.length} file${highFanIn.length !== 1 ? "s" : ""} are imported by at least ${Math.round(threshold)} other files.`,
                 files: highFanIn,
-                severity: "info",
             });
         }
     }
@@ -305,9 +319,8 @@ export function computeInsights(
         insights.push({
             kind: "oversized",
             title: "Oversized files",
-            description: `${oversized.length} file${oversized.length !== 1 ? "s" : ""} exceed 500 lines. Large files are harder to maintain and understand.`,
+            description: `${oversized.length} file${oversized.length !== 1 ? "s" : ""} are longer than 500 lines.`,
             files: oversized,
-            severity: "warning",
         });
     }
 

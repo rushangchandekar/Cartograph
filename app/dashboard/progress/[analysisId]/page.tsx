@@ -1,11 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { createBrowserClient } from "@supabase/ssr";
 import { useRouter } from "next/navigation";
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
+import styles from "../progress.module.css";
 
 interface AnalysisProgress {
     id: string;
@@ -26,75 +23,54 @@ interface AnalysisProgress {
     repository_branch: string;
 }
 
-const STAGE_ORDER: Array<{ key: string; label: string }> = [
-    { key: "fetching", label: "Fetching repository" },
-    { key: "selecting", label: "Selecting files" },
-    { key: "parsing", label: "Parsing code" },
-    { key: "storing", label: "Storing results" },
-    { key: "completed", label: "Complete" },
-];
+// The stage names the pipeline writes, in order. "pending" and "failed" are
+// states, not stages, so they are not rows here.
+const STAGES = ["fetching", "selecting", "parsing", "storing", "completed"];
 
 export default function ProgressPage({ params }: { params: Promise<{ analysisId: string }> }) {
     const [analysis, setAnalysis] = useState<AnalysisProgress | null>(null);
-    const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const router = useRouter();
 
     useEffect(() => {
         let mounted = true;
-        let channel: ReturnType<typeof createBrowserClient>["channel"] | null = null;
+        let source: EventSource | null = null;
+        let redirectTimer: ReturnType<typeof setTimeout> | null = null;
 
         async function loadAnalysis() {
             try {
                 const { analysisId } = await params;
-                const supabase = createBrowserClient(supabaseUrl, supabaseKey);
 
-                // Initial fetch
-                const { data, error: fetchError } = await supabase
-                    .from("analyses")
-                    .select("*")
-                    .eq("id", analysisId)
-                    .single();
-
-                if (fetchError || !data) {
-                    throw new Error(fetchError?.message || "Analysis not found");
+                // Same URL, changing answer: a cached read would stall the page.
+                const response = await fetch(`/api/analyses/${analysisId}/status`, { cache: "no-store" });
+                if (!response.ok) {
+                    throw new Error((await response.json().catch(() => null))?.error || "Analysis not found");
                 }
+                const initial = (await response.json()) as AnalysisProgress;
 
                 if (mounted) {
-                    setAnalysis(data as AnalysisProgress);
-                    setLoading(false);
+                    setAnalysis(initial);
+                    // Opened on an analysis that already finished: still land on the map.
+                    if (initial.status === "completed") {
+                        redirectTimer = setTimeout(() => router.push(`/dashboard/canvas/${analysisId}`), 1500);
+                    }
                 }
 
-                // Subscribe to realtime updates
-                channel = supabase
-                    .channel(`analysis:${analysisId}`)
-                    .on(
-                        "postgres_changes",
-                        {
-                            event: "UPDATE",
-                            schema: "public",
-                            table: "analyses",
-                            filter: `id=eq.${analysisId}`,
-                        },
-                        (payload) => {
-                            if (mounted) {
-                                setAnalysis(payload.new as AnalysisProgress);
-                                // Navigate to canvas on completion
-                                if (payload.new.status === "completed") {
-                                    setTimeout(() => {
-                                        router.push(`/dashboard/canvas/${analysisId}`);
-                                    }, 1500);
-                                }
-                            }
-                        }
-                    )
-                    .subscribe();
-
+                // Stage updates arrive from the DB trigger over SSE.
+                source = new EventSource(`/api/analyses/${analysisId}/events`);
+                source.onmessage = (event) => {
+                    if (!mounted) return;
+                    const update = JSON.parse(event.data) as Partial<AnalysisProgress>;
+                    setAnalysis((previous) => (previous ? { ...previous, ...update } : previous));
+                    if (update.status === "completed") {
+                        redirectTimer = setTimeout(() => router.push(`/dashboard/canvas/${analysisId}`), 1500);
+                    }
+                };
+                source.onerror = () => {
+                    if (mounted) setError("Progress stream lost. Reload to see the latest state.");
+                };
             } catch (err) {
-                if (mounted) {
-                    setError(err instanceof Error ? err.message : "Failed to load analysis");
-                    setLoading(false);
-                }
+                if (mounted) setError(err instanceof Error ? err.message : "Failed to load analysis");
             }
         }
 
@@ -102,175 +78,85 @@ export default function ProgressPage({ params }: { params: Promise<{ analysisId:
 
         return () => {
             mounted = false;
-            if (channel) {
-                supabaseUrl && channel.unsubscribe();
-            }
+            if (redirectTimer) clearTimeout(redirectTimer);
+            source?.close();
         };
     }, [params, router]);
 
-    if (loading) {
-        return (
-            <div className="flex h-screen items-center justify-center bg-zinc-50 dark:bg-zinc-950">
-                <div className="text-center p-8">
-                    <div className="animate-spin rounded-full h-8 w-8 border-2 border-blue-500 border-t-transparent mx-auto mb-4" />
-                    <p className="text-sm text-zinc-500 dark:text-zinc-400 font-mono">Loading...</p>
-                </div>
-            </div>
-        );
-    }
-
-    if (error) {
-        return (
-            <div className="flex h-screen items-center justify-center bg-zinc-50 dark:bg-zinc-950">
-                <div className="text-center p-8">
-                    <p className="text-sm text-red-600 dark:text-red-400 font-mono mb-2">Failed to load</p>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">{error}</p>
-                </div>
-            </div>
-        );
-    }
-
     if (!analysis) {
-        return null;
+        return <div className={styles.centered}>{error ? `Failed to load: ${error}` : "Loading..."}</div>;
     }
 
-    const currentStageIndex = STAGE_ORDER.findIndex(s => s.key === analysis.current_stage);
-    const progress = analysis.status === "completed" ? 100 : 
-        analysis.status === "failed" ? 0 : 
-        Math.max(10, (currentStageIndex / (STAGE_ORDER.length - 1)) * 100);
-
-    const formatDate = (dateStr: string) => {
-        const d = new Date(dateStr);
-        return `${d.getMonth() + 1}/${d.getDate()} ${d.getHours().toString().padStart(2, "0")}:${d.getMinutes().toString().padStart(2, "0")}`;
-    };
+    const currentIndex = STAGES.indexOf(analysis.current_stage);
+    const failed = analysis.status === "failed";
+    const repo = analysis.repository_url.split("/").slice(-2).join("/");
 
     return (
-        <div className="flex h-screen flex-col bg-zinc-50 dark:bg-zinc-950">
-            {/* Header */}
-            <header className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-6 py-4">
-                <div className="max-w-4xl mx-auto flex items-center justify-between">
-                    <div>
-                        <h1 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono mb-1">
-                            Analysis Progress
-                        </h1>
-                        <p className="text-sm font-mono text-zinc-900 dark:text-zinc-100 truncate max-w-md">
-                            {analysis.repository_url.split("/").slice(-2).join("/")} @{analysis.repository_branch}
-                        </p>
+        <div className={styles.page}>
+            <header className={styles.header}>
+                <div>
+                    <div className={styles.kicker}>
+                        {analysis.status === "pending" ? "queued" : analysis.status}
+                        {analysis.commit_sha && ` · commit ${analysis.commit_sha.slice(0, 8)}`}
                     </div>
-                    <div className="text-right">
-                        <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
-                            Updated {formatDate(analysis.updated_at)}
-                        </p>
-                        {analysis.commit_sha && (
-                            <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono mt-1">
-                                Commit {analysis.commit_sha.slice(0, 8)}
-                            </p>
-                        )}
+                    <div className={styles.repo}>
+                        {repo} @{analysis.repository_branch}
                     </div>
+                </div>
+                <div className={styles.stamp}>
+                    {new Date(analysis.updated_at).toLocaleTimeString([], { hour12: false })}
+                    {error && <> · {error}</>}
                 </div>
             </header>
 
-            {/* Progress Bar */}
-            <div className="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-6 py-3">
-                <div className="max-w-4xl mx-auto">
-                    <div className="h-2 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
-                        <div
-                            className={`h-full transition-all duration-500 ${
-                                analysis.status === "failed" ? "bg-red-500" : "bg-blue-500"
-                            }`}
-                            style={{ width: `${progress}%` }}
-                        />
-                    </div>
-                </div>
-            </div>
+            <main className={styles.main}>
+                <div className={styles.list}>
+                    {STAGES.map((stage, index) => {
+                        const isCurrent = index === currentIndex;
+                        const isFailed = failed && isCurrent;
+                        const isDone = !failed && (analysis.status === "completed" || index < currentIndex);
+                        const isRunning = isCurrent && analysis.status === "running";
 
-            {/* Stages */}
-            <main className="flex-1 overflow-y-auto px-6 py-6">
-                <div className="max-w-4xl mx-auto space-y-4">
-                    {STAGE_ORDER.map((stage, index) => {
-                        const isCurrent = stage.key === analysis.current_stage;
-                        const isCompleted = analysis.status === "completed" || 
-                            (analysis.status === "running" && index < currentStageIndex) ||
-                            (analysis.status === "failed" && index < currentStageIndex);
-                        const isFailed = analysis.status === "failed" && index === currentStageIndex;
+                        const row = [styles.stage];
+                        const marker = [styles.marker];
+                        if (isFailed) {
+                            row.push(styles.stageFailed);
+                            marker.push(styles.markerFailed);
+                        } else if (isRunning) {
+                            row.push(styles.stageRunning);
+                            marker.push(styles.markerRunning);
+                        } else if (isDone) {
+                            row.push(styles.stageCompleted);
+                            marker.push(styles.markerCompleted);
+                        }
+
+                        const message = isFailed ? analysis.error_message : isRunning ? analysis.stage_message : null;
 
                         return (
-                            <div
-                                key={stage.key}
-                                className={`flex items-start gap-4 p-4 rounded border transition-colors ${
-                                    isCurrent ? "bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800" :
-                                    isFailed ? "bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800" :
-                                    isCompleted ? "bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800" :
-                                    "bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800"
-                                }`}
-                            >
-                                <div className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-mono text-xs">
-                                    {isCompleted ? (
-                                        <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                                        </svg>
-                                    ) : isFailed ? (
-                                        <svg className="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                                        </svg>
-                                    ) : isCurrent ? (
-                                        <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                                    ) : (
-                                        <span className="text-zinc-400 dark:text-zinc-600">{index + 1}</span>
-                                    )}
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                    <p className={`font-mono text-sm ${isCurrent ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 dark:text-zinc-400"}`}>
-                                        {stage.label}
-                                    </p>
-                                    {isCurrent && analysis.stage_message && (
-                                        <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono mt-1 truncate">
-                                            {analysis.stage_message}
-                                        </p>
-                                    )}
-                                </div>
-                                {isCurrent && (
-                                    <div className="flex-shrink-0 w-8 h-8 rounded-full border-2 border-blue-500 border-t-transparent animate-spin" />
-                                )}
+                            <div key={stage} className={row.join(" ")}>
+                                <span className={marker.join(" ")} aria-hidden="true">
+                                    {isFailed ? "x" : isDone ? "+" : isRunning ? ">" : "·"}
+                                </span>
+                                <span className={styles.label}>
+                                    {stage}
+                                    {message && <span className={styles.message}>{message}</span>}
+                                </span>
                             </div>
                         );
                     })}
-
-                    {/* Coverage banner (shown when parsing complete) */}
-                    {analysis.coverage_summary && analysis.status !== "pending" && (
-                        <div className="p-4 rounded border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20">
-                            <div className="flex items-center justify-between mb-2">
-                                <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono">
-                                    Coverage
-                                </span>
-                                <span className="text-xs font-mono text-amber-700 dark:text-amber-300">
-                                    {analysis.coverage_summary.resolved}/{analysis.coverage_summary.totalImports} resolved ({(analysis.coverage_summary.totalImports > 0 ? ((analysis.coverage_summary.resolved / analysis.coverage_summary.totalImports) * 100).toFixed(1) : "0")}%)
-                                </span>
-                            </div>
-                            <div className="flex gap-4 text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                                <span>External: {analysis.coverage_summary.external}</span>
-                                <span>Unresolved: {analysis.coverage_summary.unresolved}</span>
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Error message */}
-                    {analysis.error_message && (
-                        <div className="p-4 rounded border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20">
-                            <p className="text-xs font-semibold text-red-700 dark:text-red-300 font-mono mb-1">Error</p>
-                            <p className="text-xs text-red-600 dark:text-red-400 font-mono">{analysis.error_message}</p>
-                        </div>
-                    )}
-
-                    {/* Redirect message */}
-                    {analysis.status === "completed" && (
-                        <div className="p-4 text-center">
-                            <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">
-                                Redirecting to map...
-                            </p>
-                        </div>
-                    )}
                 </div>
+
+                {analysis.coverage_summary && (
+                    <div className={`${styles.notice} ${styles.noticeCoverage}`}>
+                        coverage: {analysis.coverage_summary.resolved}/{analysis.coverage_summary.totalImports} imports
+                        resolved · {analysis.coverage_summary.external} external ·{" "}
+                        {analysis.coverage_summary.unresolved} unresolved
+                    </div>
+                )}
+
+                {analysis.status === "completed" && (
+                    <div className={styles.notice}>Opening the map...</div>
+                )}
             </main>
         </div>
     );

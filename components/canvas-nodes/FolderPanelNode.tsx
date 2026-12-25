@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { Handle, Position, type NodeProps } from "reactflow";
-import type { GraphNodeData } from "@/lib/graph-layout";
+import { collapsedHeight, panelHeight, visibleRows, type GraphNodeData } from "@/lib/graph-layout";
 
 type FolderPanelNodeProps = NodeProps<GraphNodeData>;
 
@@ -18,9 +18,12 @@ export function FolderPanelNode({ data }: FolderPanelNodeProps) {
         files,
         expanded,
         dimmed,
+        matchedCount,
         selectedFilePath,
+        hoveredPath,
         onSelectFile,
         onToggleFolder,
+        onHoverFile,
     } = data;
 
     const handleStyle = useMemo(() => ({
@@ -31,8 +34,16 @@ export function FolderPanelNode({ data }: FolderPanelNodeProps) {
         borderRadius: "50%",
     }), [color]);
 
+    // A category is on: the panel says how much of it it holds, folded files
+    // included. Off, it says how many files it holds at all.
+    const countText = matchedCount === undefined
+        ? `${fileCount}`
+        : `${matchedCount}/${fileCount}`;
+
     if (!expanded || !files || files.length === 0) {
-        const nodeHeight = Math.min(120, 36 + fanIn * 6);
+        const nodeHeight = collapsedHeight(fanIn);
+        // No row to light here, so the panel itself takes the highlight.
+        const hovered = hoveredPath !== null;
 
         return (
             <div
@@ -41,8 +52,8 @@ export function FolderPanelNode({ data }: FolderPanelNodeProps) {
                 }`}
                 style={{
                     width,
-                    backgroundColor: color + "18",
-                    borderColor: color,
+                    backgroundColor: hovered ? "#3b82f618" : color + "18",
+                    borderColor: hovered ? "#3b82f6" : color,
                     height: nodeHeight,
                     minHeight: nodeHeight,
                 }}
@@ -53,7 +64,7 @@ export function FolderPanelNode({ data }: FolderPanelNodeProps) {
                     <span className="truncate text-zinc-900 dark:text-zinc-100 font-medium">{label}</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-[10px] text-zinc-500 dark:text-zinc-400 font-mono flex-shrink-0">
-                    <span>{fileCount}</span>
+                    <span>{countText}</span>
                     <span>↑{fanIn}</span>
                     <span>↓{fanOut}</span>
                 </div>
@@ -62,23 +73,24 @@ export function FolderPanelNode({ data }: FolderPanelNodeProps) {
         );
     }
 
-    const visibleFiles = files.slice(0, 50);
-    const panelHeight = Math.min(400, 52 + visibleFiles.length * 26);
+    const panelRows = visibleRows(data);
+    const hiddenFiles = (files?.length ?? 0) - panelRows.length;
+    const height = panelHeight(files?.length ?? 0);
 
     return (
         <div
             className={`relative ${dimmed ? "opacity-20" : "opacity-100"}`}
             style={{
                 width: 320,
-                minHeight: panelHeight,
-                maxHeight: panelHeight,
+                minHeight: height,
+                maxHeight: height,
             }}
         >
             <div
                 className="rounded border overflow-hidden bg-white dark:bg-zinc-950"
                 style={{
                     borderColor: color,
-                    minHeight: panelHeight,
+                    minHeight: height,
                 }}
             >
                 {/* Header — click closes panel */}
@@ -100,15 +112,15 @@ export function FolderPanelNode({ data }: FolderPanelNodeProps) {
                         </span>
                     </div>
                     <div className="flex items-center gap-2 text-[10px] text-zinc-500 dark:text-zinc-400 font-mono flex-shrink-0">
-                        <span>{fileCount} files</span>
+                        <span>{countText} files</span>
                         <span>↑{fanIn}</span>
                         <span>↓{fanOut}</span>
                     </div>
                 </div>
 
                 {/* File rows */}
-                <div className="py-1 overflow-y-auto" style={{ maxHeight: panelHeight - 36 }}>
-                    {visibleFiles.map((file) => {
+                <div className="py-1 overflow-y-auto" style={{ maxHeight: height - 36 }}>
+                    {panelRows.map((file) => {
                         const rowId = `${folder}::${file.path}`;
                         const isSelected = selectedFilePath === file.path;
                         const fileName = file.path.split("/").pop() || file.path;
@@ -120,10 +132,14 @@ export function FolderPanelNode({ data }: FolderPanelNodeProps) {
                                     e.stopPropagation();
                                     onSelectFile?.(file.path);
                                 }}
+                                onMouseEnter={() => onHoverFile?.(file.path)}
+                                onMouseLeave={() => onHoverFile?.(null)}
                                 className={`relative flex items-center justify-between px-3 py-1 text-[11px] font-mono cursor-pointer ${
                                     isSelected
                                         ? "bg-zinc-200 dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 font-medium"
-                                        : "hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200"
+                                        : hoveredPath === file.path
+                                          ? "bg-blue-100 dark:bg-blue-950 text-zinc-900 dark:text-zinc-100"
+                                          : "hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200"
                                 }`}
                             >
                                 <Handle
@@ -149,12 +165,12 @@ export function FolderPanelNode({ data }: FolderPanelNodeProps) {
                             </div>
                         );
                     })}
-                    {files.length > 50 && (
+                    {hiddenFiles > 0 && (
                         <div
                             className="px-3 py-1 text-[10px] text-zinc-500 dark:text-zinc-400 font-mono text-center border-t"
                             style={{ borderColor: color + "40" }}
                         >
-                            +{files.length - 50} more files
+                            +{hiddenFiles} more files
                         </div>
                     )}
                 </div>

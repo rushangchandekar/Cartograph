@@ -17,9 +17,15 @@ export interface GraphNodeData {
     files?: Array<{ path: string; fanIn: number; fanOut: number }>;
     expanded?: boolean;
     dimmed?: boolean;
+    /** Files here that are in the rail's active category. Undefined when none is active. */
+    matchedCount?: number;
     selectedFilePath?: string | null;
+    /** File the pointer is on, on the pane or on a row of another panel. */
+    hoveredPath?: string | null;
     onSelectFile?: (filePath: string) => void;
     onToggleFolder?: (folder: string) => void;
+    /** Hovering a row lights that path in the pane. */
+    onHoverFile?: (filePath: string | null) => void;
 }
 
 export interface GraphEdgeData {
@@ -27,11 +33,78 @@ export interface GraphEdgeData {
     to: string;
     sourceHandle?: string;
     targetHandle?: string;
+    /** Both ends live inside one opened panel, so it ranks as one node. */
+    internal?: boolean;
 }
 
 export interface GraphData {
     nodes: Array<{ id: string; data: GraphNodeData }>;
     edges: GraphEdgeData[];
+    /** Real folder -> the panel it is drawn as. Folded folders map to their parent. */
+    folderToNode: Map<string, string>;
+}
+
+/** The panel a file is drawn in, folded or not. */
+export function nodeForFile(folderToNode: Map<string, string>, relativePath: string): string {
+    const normalized = normalizePath(relativePath);
+    return folderToNode.get(getFolderName(normalized)) || getFolderName(normalized);
+}
+
+/**
+ * Every real file drawn inside a panel, including the ones a folded panel
+ * swallowed. The pane needs these to describe a panel that is not one real folder.
+ */
+export function filesInNode(
+    files: Array<{ relativePath: string }>,
+    folderToNode: Map<string, string>,
+    nodeId: string
+): string[] {
+    return files
+        .filter((f) => nodeForFile(folderToNode, f.relativePath) === nodeId)
+        .map((f) => normalizePath(f.relativePath))
+        .sort();
+}
+
+/** The rail's category for a file: its first path segment. */
+export function topLevelFolder(filePath: string): string {
+    const parts = normalizePath(filePath).split("/");
+    return parts.length > 1 ? parts[0] : "root";
+}
+
+/**
+ * Every real file in one rail category. The rail cannot derive its list from the
+ * panels: folding hides whole folders, so panel data gives categories like
+ * "src/jwt" and no "src" at all.
+ */
+export function filesInTopFolder(
+    files: Array<{ relativePath: string }>,
+    topFolder: string
+): string[] {
+    return files
+        .filter((f) => topLevelFolder(f.relativePath) === topFolder)
+        .map((f) => normalizePath(f.relativePath))
+        .sort();
+}
+
+export const MAX_VISIBLE_ROWS = 12;
+const ROW_HEIGHT = 26;
+const HEADER_HEIGHT = 36;
+const FOOTER_HEIGHT = 22;
+
+/** An opened panel shows this many rows and then says how many more there are. */
+export function panelHeight(fileCount: number): number {
+    const rows = Math.min(fileCount, MAX_VISIBLE_ROWS);
+    const overflow = fileCount > MAX_VISIBLE_ROWS ? FOOTER_HEIGHT : 0;
+    return HEADER_HEIGHT + rows * ROW_HEIGHT + overflow;
+}
+
+/**
+ * Height carries how many things depend on the node. A linear factor saturates
+ * at a dozen dependents, so every busy node ends up the same height; a square
+ * root keeps them distinguishable up to a thousand.
+ */
+export function collapsedHeight(fanIn: number): number {
+    return Math.min(300, 36 + Math.round(Math.sqrt(fanIn) * 24));
 }
 
 const CATEGORY_COLORS = [
@@ -44,7 +117,7 @@ function normalizePath(p: string): string {
     return p.replace(/\\/g, "/");
 }
 
-function getFolderColor(folder: string): string {
+export function getFolderColor(folder: string): string {
     let hash = 0;
     for (let i = 0; i < folder.length; i++) {
         hash = ((hash << 5) - hash) + folder.charCodeAt(i);
@@ -53,14 +126,15 @@ function getFolderColor(folder: string): string {
     return CATEGORY_COLORS[Math.abs(hash) % CATEGORY_COLORS.length];
 }
 
-function getFolderName(filePath: string): string {
+/** The deepest panel that file would be drawn in, folded or not. */
+export function getFolderName(filePath: string): string {
     const normalized = normalizePath(filePath);
     const parts = normalized.split("/");
     if (parts.length <= 1) return "root";
     return parts.slice(0, -1).join("/");
 }
 
-function buildFolderTree(files: ParsedFile[]): Map<string, Set<string>> {
+export function buildFolderTree(files: ParsedFile[]): Map<string, Set<string>> {
     const folderMap = new Map<string, Set<string>>();
 
     for (const file of files) {
@@ -83,12 +157,12 @@ function getParentFolder(folder: string): string | null {
     return parts.join("/");
 }
 
-function computeFolding(
-    initialFolderMap: Map<string, Set<string>>,
-    maxNodes: number = 24,
-    minFilesPerNode: number = 2
-): Map<string, string> {
-    // Clone map so we don't mutate caller state
+/**
+ * One folding at one threshold, computed fresh from the untouched folder tree:
+ * every directory is judged on the files it really holds, so no merge at one
+ * depth changes what a merge at another depth sees. Deepest-first.
+ */
+function foldingAt(initialFolderMap: Map<string, Set<string>>, threshold: number): Map<string, string> {
     const nodeFiles = new Map<string, Set<string>>();
     const folderToNode = new Map<string, string>();
 
@@ -97,72 +171,54 @@ function computeFolding(
         folderToNode.set(folder, folder);
     }
 
-    const mergePass = (threshold: number) => {
-        // Compute max depth present
-        const allNodes = Array.from(nodeFiles.keys());
-        const depths = new Map<string, number>();
-        let maxDepth = 0;
-        for (const n of allNodes) {
-            const d = n === "root" ? 0 : n.split("/").length;
-            depths.set(n, d);
-            if (d > maxDepth) maxDepth = d;
-        }
+    const depthOf = (folder: string) => (folder === "root" ? 0 : folder.split("/").length);
+    let maxDepth = 0;
+    for (const folder of nodeFiles.keys()) maxDepth = Math.max(maxDepth, depthOf(folder));
 
-        // Work deepest-first; each depth pass is computed fresh from snapshot sizes
-        for (let depth = maxDepth; depth >= 1; depth--) {
-            const atDepth = Array.from(nodeFiles.keys()).filter(
-                (n) => (n === "root" ? 0 : n.split("/").length) === depth
-            );
+    for (let depth = maxDepth; depth >= 1; depth--) {
+        // Top-level directories have nothing above them but the root box. Raising
+        // their threshold folds a whole repository into one node, so they only ever
+        // merge away when they hold a single file.
+        const limit = depth === 1 ? Math.min(threshold, 2) : threshold;
 
-            // Snapshot sizes at this depth before mutating
-            const snapshotSizes = new Map<string, number>();
-            for (const n of atDepth) {
-                snapshotSizes.set(n, nodeFiles.get(n)?.size ?? 0);
-            }
+        for (const node of Array.from(nodeFiles.keys())) {
+            if (depthOf(node) !== depth) continue;
+            const files = nodeFiles.get(node);
+            if (!files || files.size >= limit) continue;
 
-            for (const node of atDepth) {
-                const size = snapshotSizes.get(node) ?? 0;
-                if (size >= threshold) continue;
+            const parent = getParentFolder(node);
+            if (!parent) continue;
 
-                const parent = getParentFolder(node);
-                if (!parent) continue;
+            const target = nodeFiles.get(parent) ?? new Set<string>();
+            nodeFiles.set(parent, target);
+            for (const f of files) target.add(f);
+            nodeFiles.delete(node);
 
-                // Ensure parent exists as a node if we're merging into it
-                if (!nodeFiles.has(parent)) {
-                    nodeFiles.set(parent, new Set());
-                }
-
-                const filesToMove = nodeFiles.get(node);
-                if (filesToMove) {
-                    const targetSet = nodeFiles.get(parent)!;
-                    for (const f of filesToMove) {
-                        targetSet.add(f);
-                    }
-                    nodeFiles.delete(node);
-                    // Update any original folders that pointed to `node`
-                    for (const [origFolder, mapped] of folderToNode.entries()) {
-                        if (mapped === node) {
-                            folderToNode.set(origFolder, parent);
-                        }
-                    }
-                }
+            for (const [origFolder, mapped] of folderToNode.entries()) {
+                if (mapped === node) folderToNode.set(origFolder, parent);
             }
         }
-    };
-
-    // Always run the base pass (< 2 files merge into parent, deepest-first)
-    let threshold = minFilesPerNode;
-    mergePass(threshold);
-
-    // If still above maxNodes, raise threshold until <= maxNodes
-    while (nodeFiles.size > maxNodes && threshold <= 20) {
-        threshold++;
-        const before = nodeFiles.size;
-        mergePass(threshold);
-        if (nodeFiles.size === before) break;
     }
 
     return folderToNode;
+}
+
+/** The lowest threshold that lands under roughly two dozen nodes. */
+export function computeFolding(
+    initialFolderMap: Map<string, Set<string>>,
+    maxNodes: number = 24
+): Map<string, string> {
+    let narrowest: Map<string, string> | null = null;
+
+    for (let threshold = 2; threshold <= 20; threshold++) {
+        const folding = foldingAt(initialFolderMap, threshold);
+        if (folding.size <= maxNodes) return folding;
+        if (!narrowest || folding.size < narrowest.size) narrowest = folding;
+    }
+
+    // shortcut: more than ~20 top-level directories can't be folded under maxNodes,
+    // because top-level folders are never merged into root. Show them all.
+    return narrowest ?? new Map();
 }
 
 /** Compute the shortest unique suffix label among all visible nodes */
@@ -210,7 +266,7 @@ function computeUniqueLabels(nodeIds: string[]): Map<string, string> {
     return labels;
 }
 
-function buildGraphNodes(
+export function buildGraphNodes(
     files: ParsedFile[],
     fanIn: Record<string, number>,
     fanOut: Record<string, number>,
@@ -242,11 +298,14 @@ function buildGraphNodes(
         const color = getFolderColor(nodeId);
         const label = uniqueLabels.get(nodeId) ?? nodeId;
 
-        const fileRows = fileList.map((f) => ({
-            path: f.relativePath,
-            fanIn: fanIn[f.relativePath] ?? 0,
-            fanOut: fanOut[f.relativePath] ?? 0,
-        }));
+        // Busiest files first, so the rows that get cut are the least loaded ones.
+        const fileRows = fileList
+            .map((f) => ({
+                path: f.relativePath,
+                fanIn: fanIn[f.relativePath] ?? 0,
+                fanOut: fanOut[f.relativePath] ?? 0,
+            }))
+            .sort((a, b) => (b.fanIn + b.fanOut) - (a.fanIn + a.fanOut) || a.path.localeCompare(b.path));
 
         const totalFanIn = fileRows.reduce((sum, f) => sum + f.fanIn, 0);
         const totalFanOut = fileRows.reduce((sum, f) => sum + f.fanOut, 0);
@@ -274,13 +333,22 @@ function buildGraphNodes(
     return nodes;
 }
 
-function buildGraphEdges(
+/** The rows a panel actually renders. Everything after this is counted, not drawn. */
+export function visibleRows(data: GraphNodeData): Array<{ path: string; fanIn: number; fanOut: number }> {
+    return data.expanded ? (data.files ?? []).slice(0, MAX_VISIBLE_ROWS) : [];
+}
+
+export function buildGraphEdges(
     edges: ImportEdge[],
     folderToNode: Map<string, string>,
     expandedFolders: Set<string>,
     nodes: Array<{ id: string; data: GraphNodeData }>
 ): GraphEdgeData[] {
     const nodeMap = new Map(nodes.map((n) => [n.id, n]));
+    const drawnPaths = new Map<string, Set<string>>();
+    for (const n of nodes) {
+        drawnPaths.set(n.id, new Set(visibleRows(n.data).map((r) => r.path)));
+    }
     const edgeSet = new Set<string>();
     const result: GraphEdgeData[] = [];
 
@@ -296,47 +364,31 @@ function buildGraphEdges(
         const fromNode = folderToNode.get(fromFolder) || fromFolder;
         const toNode = folderToNode.get(toFolder) || toFolder;
 
-        if (fromNode === toNode) continue; // Internal edge within same folded panel
         if (!nodeMap.has(fromNode) || !nodeMap.has(toNode)) continue;
 
-        const fromExpanded = expandedFolders.has(fromNode);
-        const toExpanded = expandedFolders.has(toNode);
-        const fromNodeData = nodeMap.get(fromNode);
-        const toNodeData = nodeMap.get(toNode);
+        const internal = fromNode === toNode;
+        const fromRow = drawnPaths.get(fromNode)?.has(normalizedFrom);
+        const toRow = drawnPaths.get(toNode)?.has(normalizedTo);
 
-        let sourceHandle: string | undefined;
-        let targetHandle: string | undefined;
+        // An import between two files that live in the same opened panel has to
+        // land on the rows. If either file is past the rows that fit, there is no
+        // line to draw — the panel's ↑ and ↓ counts still carry it.
+        if (internal && !(fromRow && toRow)) continue;
 
-        if (fromExpanded && fromNodeData?.data.files) {
-            const file = fromNodeData.data.files.find((f) => f.path === normalizedFrom);
-            if (file) {
-                sourceHandle = `${fromNode}::${normalizedFrom}`;
-            }
-        }
-
-        if (toExpanded && toNodeData?.data.files) {
-            const file = toNodeData.data.files.find((f) => f.path === normalizedTo);
-            if (file) {
-                targetHandle = `${toNode}::${normalizedTo}`;
-            }
-        }
+        const sourceHandle = fromRow ? `${fromNode}::${normalizedFrom}` : undefined;
+        const targetHandle = toRow ? `${toNode}::${normalizedTo}` : undefined;
 
         const edgeKey = `${fromNode}:${sourceHandle ?? ""}=>${toNode}:${targetHandle ?? ""}`;
         if (!edgeSet.has(edgeKey)) {
             edgeSet.add(edgeKey);
-            result.push({
-                from: fromNode,
-                to: toNode,
-                sourceHandle,
-                targetHandle,
-            });
+            result.push({ from: fromNode, to: toNode, sourceHandle, targetHandle, internal });
         }
     }
 
     return result;
 }
 
-function applyDagreLayout(
+export function applyDagreLayout(
     nodes: Array<{ id: string; data: GraphNodeData }>,
     edges: GraphEdgeData[]
 ): { nodes: Node[]; edges: Edge[] } {
@@ -346,19 +398,15 @@ function applyDagreLayout(
 
     for (const node of nodes) {
         const data = node.data;
-        const width = data.width;
-        let height: number;
-
-        if (data.expanded && data.files) {
-            height = Math.min(400, 52 + Math.min(data.files.length, 50) * 26);
-        } else {
-            height = Math.min(120, 36 + data.fanIn * 6);
-        }
-
-        g.setNode(node.id, { width, height });
+        const height = data.expanded
+            ? panelHeight(data.files?.length ?? 0)
+            : collapsedHeight(data.fanIn);
+        g.setNode(node.id, { width: data.width, height });
     }
 
+    // Edges inside one opened panel rank nothing: both ends are the same node.
     for (const edge of edges) {
+        if (edge.internal) continue;
         if (g.hasNode(edge.from) && g.hasNode(edge.to)) {
             g.setEdge(edge.from, edge.to);
         }
@@ -395,8 +443,7 @@ function applyDagreLayout(
     return { nodes: rfNodes, edges: rfEdges };
 }
 
-export function useGraphLayout(graphData: GraphData, _expandedFolders: Set<string> = new Set()) {
-    void _expandedFolders;
+export function useGraphLayout(graphData: GraphData) {
     return useMemo(() => {
         return applyDagreLayout(graphData.nodes, graphData.edges);
     }, [graphData.nodes, graphData.edges]);
@@ -420,6 +467,6 @@ export function useParseResult(parseResult: ParseResult, expandedFolders: Set<st
             nodes
         );
 
-        return { nodes, edges };
+        return { nodes, edges, folderToNode };
     }, [parseResult, expandedFolders]);
 }

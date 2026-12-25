@@ -363,6 +363,37 @@
     font-size: 11px;
 }
 
+/* Re-run form */
+.rerunForm {
+    margin-left: auto;
+    align-self: flex-start;
+}
+
+.rerunButton {
+    height: 24px;
+    padding: 0 10px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-family: var(--font-mono);
+    color: var(--accent-blue);
+    background: transparent;
+    border: 1px solid var(--accent-blue);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease;
+}
+
+.rerunButton:hover {
+    background: var(--accent-blue);
+    color: #fff;
+}
+
+.rerunButton:active {
+    background: var(--accent-blue-active);
+}
+
 /* CSS Custom Properties — defined in globals.css
    Light theme defaults: */
 :root {

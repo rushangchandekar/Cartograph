@@ -1,0 +1,2549 @@
+{
+  "rootPath": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph",
+  "files": [
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\app\\api\\auth\\clerk-webhook\\route.ts",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/app/api/auth/clerk-webhook/route.ts",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/app/api/auth/clerk-webhook",
+      "ext": ".ts",
+      "loc": 40,
+      "totalLines": 53,
+      "hash": "1cb068e7c73c99b8045191de4c516b95ac9594db6b8f54f69cb348a437c9ebc3",
+      "sizeBytes": 1692,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\app\\dashboard\\page.tsx",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/app/dashboard/page.tsx",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/app/dashboard",
+      "ext": ".tsx",
+      "loc": 145,
+      "totalLines": 162,
+      "hash": "2f1e6a9dd75f2cf73f2ce2846676226e7cba55e39b9caf1d320fa0cdddf101d7",
+      "sizeBytes": 6330,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\app\\layout.tsx",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/app/layout.tsx",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/app",
+      "ext": ".tsx",
+      "loc": 28,
+      "totalLines": 32,
+      "hash": "a7f01b19ab49bba145d9bf1dcf9711783cce22279a2728ff5a3f998bcc6e7415",
+      "sizeBytes": 907,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\app\\page.tsx",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/app/page.tsx",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/app",
+      "ext": ".tsx",
+      "loc": 50,
+      "totalLines": 52,
+      "hash": "81841e4de88da470396564bf495a2683e95c711c908d4781c72b380a4b13edd3",
+      "sizeBytes": 2296,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\app\\select-org\\page.tsx",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/app/select-org/page.tsx",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/app/select-org",
+      "ext": ".tsx",
+      "loc": 91,
+      "totalLines": 101,
+      "hash": "c82db841b8ea59b0ed7b6f277914b69af9647fc3978c078b36ede1e1af8606ca",
+      "sizeBytes": 3980,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\app\\sign-in\\[[...sign-in]]\\page.tsx",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/app/sign-in/[[...sign-in]]/page.tsx",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/app/sign-in/[[...sign-in]]",
+      "ext": ".tsx",
+      "loc": 8,
+      "totalLines": 10,
+      "hash": "fc90756e73f0bd4401a06b69cb34b73e78045cc671548b2ceb6378d2a973817d",
+      "sizeBytes": 203,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\app\\sign-up\\[[...sign-up]]\\page.tsx",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/app/sign-up/[[...sign-up]]/page.tsx",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/app/sign-up/[[...sign-up]]",
+      "ext": ".tsx",
+      "loc": 8,
+      "totalLines": 10,
+      "hash": "e48f799ed3b7214b9959c065b2ab915e00f7b82cc93027e19272a06f0ba297d8",
+      "sizeBytes": 203,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\components\\app-shell.tsx",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/components/app-shell.tsx",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/components",
+      "ext": ".tsx",
+      "loc": 43,
+      "totalLines": 45,
+      "hash": "4bc3e9303338a15d026859d9b1682648ec7903f8bb85d8f7880835f3a52fde44",
+      "sizeBytes": 1556,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\components\\org-switcher.tsx",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/components/org-switcher.tsx",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/components",
+      "ext": ".tsx",
+      "loc": 25,
+      "totalLines": 30,
+      "hash": "4a7ff0f9aac0f96d13ed27bb94f901819718aff1c6bc0e215d6d77355b524864",
+      "sizeBytes": 1149,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\components\\theme-toggle.tsx",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/components/theme-toggle.tsx",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/components",
+      "ext": ".tsx",
+      "loc": 18,
+      "totalLines": 21,
+      "hash": "9a758ae72de1bcf756758f60efeccc03be8f676f8adc956525a80faa97dea0ff",
+      "sizeBytes": 677,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\components\\ui\\select.tsx",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/components/ui/select.tsx",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/components/ui",
+      "ext": ".tsx",
+      "loc": 142,
+      "totalLines": 153,
+      "hash": "0c38a115ebc96d9f7f11f31cb3e1070d3c475803fb247eed8c9243fa6ebed554",
+      "sizeBytes": 5858,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\eslint.config.mjs",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/eslint.config.mjs",
+      "folder": ".claude/worktrees/nextjs-security-upgrade",
+      "ext": ".mjs",
+      "loc": 19,
+      "totalLines": 25,
+      "hash": "0bd2b9bf65e19420ccc5fbd8a74064c1a778abcd728ddfcd25872e303246ffcd",
+      "sizeBytes": 718,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\lib\\env.ts",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/lib/env.ts",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/lib",
+      "ext": ".ts",
+      "loc": 22,
+      "totalLines": 31,
+      "hash": "18b07cf3b42d83153650842853fb01e37338e7874c7740fd70484bfe76b0da1f",
+      "sizeBytes": 911,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\lib\\org-context.tsx",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/lib/org-context.tsx",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/lib",
+      "ext": ".tsx",
+      "loc": 48,
+      "totalLines": 57,
+      "hash": "5e495806378522bfd462a7d63d05b9c030697f473f8bc208963e64f636c84d2b",
+      "sizeBytes": 1656,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\lib\\org-server.ts",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/lib/org-server.ts",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/lib",
+      "ext": ".ts",
+      "loc": 9,
+      "totalLines": 15,
+      "hash": "74a8525a48a45643e65b67a51b5f7e83399a19e553fb888a0bb22a9de53abe21",
+      "sizeBytes": 489,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\lib\\supabase-client.ts",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/lib/supabase-client.ts",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/lib",
+      "ext": ".ts",
+      "loc": 62,
+      "totalLines": 79,
+      "hash": "3f2c890c2a878a08f8e928050f3a53da645536e2cefde708cc8041024cc3f147",
+      "sizeBytes": 2261,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\lib\\theme-provider.tsx",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/lib/theme-provider.tsx",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/lib",
+      "ext": ".tsx",
+      "loc": 63,
+      "totalLines": 82,
+      "hash": "be74bf7013b7e769809f32fa81a1d5067610ce78ad73003db038c00c98bf1cb6",
+      "sizeBytes": 2561,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\lib\\utils.ts",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/lib/utils.ts",
+      "folder": ".claude/worktrees/nextjs-security-upgrade/lib",
+      "ext": ".ts",
+      "loc": 5,
+      "totalLines": 6,
+      "hash": "c16e1a3010d9e45db3fcb9897c1aa7471b19ac4a86746dda6198c1dceaafd0a8",
+      "sizeBytes": 173,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\middleware.ts",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/middleware.ts",
+      "folder": ".claude/worktrees/nextjs-security-upgrade",
+      "ext": ".ts",
+      "loc": 30,
+      "totalLines": 42,
+      "hash": "5416f0d2ed645ba539f9f6aaa986d296fae4fb2193662d475f6b895c546780da",
+      "sizeBytes": 1132,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\.claude\\worktrees\\nextjs-security-upgrade\\next.config.ts",
+      "relativePath": ".claude/worktrees/nextjs-security-upgrade/next.config.ts",
+      "folder": ".claude/worktrees/nextjs-security-upgrade",
+      "ext": ".ts",
+      "loc": 15,
+      "totalLines": 18,
+      "hash": "1109dad2507a5da62c878e8bae34781c15dc880160d206830b1745ff6515fa47",
+      "sizeBytes": 329,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\app\\api\\analyses\\route.ts",
+      "relativePath": "app/api/analyses/route.ts",
+      "folder": "app/api/analyses",
+      "ext": ".ts",
+      "loc": 71,
+      "totalLines": 89,
+      "hash": "e5b7f23ebe69964fa4134689f33be4f985498c3b114966c9fa0fd4a62593075e",
+      "sizeBytes": 3678,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\app\\api\\analyses\\[analysisId]\\events\\route.ts",
+      "relativePath": "app/api/analyses/[analysisId]/events/route.ts",
+      "folder": "app/api/analyses/[analysisId]/events",
+      "ext": ".ts",
+      "loc": 71,
+      "totalLines": 95,
+      "hash": "a1a76ff792609d7852cbdb4d1dd4812d0c71ccf8f8c7d8920c2e3545d01ddad5",
+      "sizeBytes": 3274,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\app\\api\\analyses\\[analysisId]\\route.ts",
+      "relativePath": "app/api/analyses/[analysisId]/route.ts",
+      "folder": "app/api/analyses/[analysisId]",
+      "ext": ".ts",
+      "loc": 108,
+      "totalLines": 123,
+      "hash": "32091ebeb7bdc717c369d2c6243e034bdbb824dacffd57a2fa0fd4042f62d1a1",
+      "sizeBytes": 4321,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\app\\api\\analyses\\[analysisId]\\status\\route.ts",
+      "relativePath": "app/api/analyses/[analysisId]/status/route.ts",
+      "folder": "app/api/analyses/[analysisId]/status",
+      "ext": ".ts",
+      "loc": 28,
+      "totalLines": 35,
+      "hash": "0cbc9fded49329781251e3e7866fbfbee558ab81cdc179fd6e04f48b49bf3baa",
+      "sizeBytes": 1067,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\app\\api\\auth\\clerk-webhook\\route.ts",
+      "relativePath": "app/api/auth/clerk-webhook/route.ts",
+      "folder": "app/api/auth/clerk-webhook",
+      "ext": ".ts",
+      "loc": 40,
+      "totalLines": 53,
+      "hash": "1cb068e7c73c99b8045191de4c516b95ac9594db6b8f54f69cb348a437c9ebc3",
+      "sizeBytes": 1692,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\app\\dashboard\\canvas\\[analysisId]\\page.tsx",
+      "relativePath": "app/dashboard/canvas/[analysisId]/page.tsx",
+      "folder": "app/dashboard/canvas/[analysisId]",
+      "ext": ".tsx",
+      "loc": 73,
+      "totalLines": 83,
+      "hash": "7af15d0d04cba05b4d157dd1f45c92be266408a4596635d819f4f6c46e52d139",
+      "sizeBytes": 2983,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\app\\dashboard\\page.tsx",
+      "relativePath": "app/dashboard/page.tsx",
+      "folder": "app/dashboard",
+      "ext": ".tsx",
+      "loc": 181,
+      "totalLines": 200,
+      "hash": "1257ba393fbfeda3d3c8d1cc658df5d6155c3752299aef7c0e369744cec822ca",
+      "sizeBytes": 9025,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\app\\dashboard\\progress\\[analysisId]\\page.tsx",
+      "relativePath": "app/dashboard/progress/[analysisId]/page.tsx",
+      "folder": "app/dashboard/progress/[analysisId]",
+      "ext": ".tsx",
+      "loc": 238,
+      "totalLines": 266,
+      "hash": "81b2c5776319eb308c32b4a9f2d000354bd4cd5cbd59a8bc58600e0d8289345e",
+      "sizeBytes": 13633,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\app\\layout.tsx",
+      "relativePath": "app/layout.tsx",
+      "folder": "app",
+      "ext": ".tsx",
+      "loc": 29,
+      "totalLines": 33,
+      "hash": "8ce5665b746a48ec4a31b0fe5780be979cc894dbb77fb2740febae0fdcc942e1",
+      "sizeBytes": 924,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\app\\page.tsx",
+      "relativePath": "app/page.tsx",
+      "folder": "app",
+      "ext": ".tsx",
+      "loc": 50,
+      "totalLines": 52,
+      "hash": "81841e4de88da470396564bf495a2683e95c711c908d4781c72b380a4b13edd3",
+      "sizeBytes": 2296,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\app\\select-org\\page.tsx",
+      "relativePath": "app/select-org/page.tsx",
+      "folder": "app/select-org",
+      "ext": ".tsx",
+      "loc": 91,
+      "totalLines": 101,
+      "hash": "c82db841b8ea59b0ed7b6f277914b69af9647fc3978c078b36ede1e1af8606ca",
+      "sizeBytes": 3980,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\app\\sign-in\\[[...sign-in]]\\page.tsx",
+      "relativePath": "app/sign-in/[[...sign-in]]/page.tsx",
+      "folder": "app/sign-in/[[...sign-in]]",
+      "ext": ".tsx",
+      "loc": 8,
+      "totalLines": 10,
+      "hash": "fc90756e73f0bd4401a06b69cb34b73e78045cc671548b2ceb6378d2a973817d",
+      "sizeBytes": 203,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\app\\sign-up\\[[...sign-up]]\\page.tsx",
+      "relativePath": "app/sign-up/[[...sign-up]]/page.tsx",
+      "folder": "app/sign-up/[[...sign-up]]",
+      "ext": ".tsx",
+      "loc": 8,
+      "totalLines": 10,
+      "hash": "e48f799ed3b7214b9959c065b2ab915e00f7b82cc93027e19272a06f0ba297d8",
+      "sizeBytes": 203,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\components\\app-shell.tsx",
+      "relativePath": "components/app-shell.tsx",
+      "folder": "components",
+      "ext": ".tsx",
+      "loc": 43,
+      "totalLines": 45,
+      "hash": "f39f4e4a2e8d7c2bf98c231ee6ddc4297a94e71cbee1b9db74bd7db3ea15e99e",
+      "sizeBytes": 1578,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\components\\canvas-left-rail.tsx",
+      "relativePath": "components/canvas-left-rail.tsx",
+      "folder": "components",
+      "ext": ".tsx",
+      "loc": 150,
+      "totalLines": 162,
+      "hash": "28328f37ee27568e5c848557dce118a7f2b5f36675524ff0258ce331bd8d344a",
+      "sizeBytes": 7105,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\components\\canvas-nodes\\FolderPanelNode.tsx",
+      "relativePath": "components/canvas-nodes/FolderPanelNode.tsx",
+      "folder": "components/canvas-nodes",
+      "ext": ".tsx",
+      "loc": 157,
+      "totalLines": 169,
+      "hash": "708c4ac128c009995e1d5de24723eafcf9f79034c58e04debae4da9479b2e773",
+      "sizeBytes": 7524,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\components\\canvas-right-pane.tsx",
+      "relativePath": "components/canvas-right-pane.tsx",
+      "folder": "components",
+      "ext": ".tsx",
+      "loc": 352,
+      "totalLines": 378,
+      "hash": "0eef17d2dc58540bc617b41007560147a12137f4292858cb1e8a0024b08b6d3d",
+      "sizeBytes": 21852,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\components\\canvas-shell.tsx",
+      "relativePath": "components/canvas-shell.tsx",
+      "folder": "components",
+      "ext": ".tsx",
+      "loc": 181,
+      "totalLines": 204,
+      "hash": "88865eab5339296711dab088dcaf74e37a4b52f322aa3c22e8e42dcc3c1e3891",
+      "sizeBytes": 8076,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\components\\coverage-banner.tsx",
+      "relativePath": "components/coverage-banner.tsx",
+      "folder": "components",
+      "ext": ".tsx",
+      "loc": 44,
+      "totalLines": 50,
+      "hash": "7680e3964b442bc230eb1ad5f500397bc12a059831a1d856e8acc19dd7b54ee8",
+      "sizeBytes": 1867,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\components\\org-switcher.tsx",
+      "relativePath": "components/org-switcher.tsx",
+      "folder": "components",
+      "ext": ".tsx",
+      "loc": 25,
+      "totalLines": 30,
+      "hash": "4a7ff0f9aac0f96d13ed27bb94f901819718aff1c6bc0e215d6d77355b524864",
+      "sizeBytes": 1149,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\components\\theme-toggle.tsx",
+      "relativePath": "components/theme-toggle.tsx",
+      "folder": "components",
+      "ext": ".tsx",
+      "loc": 18,
+      "totalLines": 21,
+      "hash": "9a758ae72de1bcf756758f60efeccc03be8f676f8adc956525a80faa97dea0ff",
+      "sizeBytes": 677,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\components\\ui\\select.tsx",
+      "relativePath": "components/ui/select.tsx",
+      "folder": "components/ui",
+      "ext": ".tsx",
+      "loc": 142,
+      "totalLines": 153,
+      "hash": "0c38a115ebc96d9f7f11f31cb3e1070d3c475803fb247eed8c9243fa6ebed554",
+      "sizeBytes": 5858,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\db\\apply.mjs",
+      "relativePath": "db/apply.mjs",
+      "folder": "db",
+      "ext": ".mjs",
+      "loc": 60,
+      "totalLines": 80,
+      "hash": "b91d0db6884afe021e8478f21a43fcd5ef9f10df165f6235810f229f61cacef9",
+      "sizeBytes": 3406,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\db\\selfcheck.mjs",
+      "relativePath": "db/selfcheck.mjs",
+      "folder": "db",
+      "ext": ".mjs",
+      "loc": 52,
+      "totalLines": 70,
+      "hash": "c5e58fd49e0120a57cc6cb866b35c7d968b3df7b7980e46893a90c27a174b6f4",
+      "sizeBytes": 3428,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\eslint.config.mjs",
+      "relativePath": "eslint.config.mjs",
+      "folder": "root",
+      "ext": ".mjs",
+      "loc": 21,
+      "totalLines": 27,
+      "hash": "6f379981c3a3f64d55c2a315f99932ee9e335fbbda2c55fffcfc144111786889",
+      "sizeBytes": 760,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\lib\\db.ts",
+      "relativePath": "lib/db.ts",
+      "folder": "lib",
+      "ext": ".ts",
+      "loc": 53,
+      "totalLines": 75,
+      "hash": "ff7be33e4c7c7bb15dd57cbd28eaf7c97f9e4ed755db422408125c8147a155e0",
+      "sizeBytes": 2328,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\lib\\env.ts",
+      "relativePath": "lib/env.ts",
+      "folder": "lib",
+      "ext": ".ts",
+      "loc": 22,
+      "totalLines": 31,
+      "hash": "7cd1f1d9e1ad6d4110cc0627b07625e80f323be4f42bd613104a2cb71d73ad11",
+      "sizeBytes": 884,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\lib\\graph-layout.ts",
+      "relativePath": "lib/graph-layout.ts",
+      "folder": "lib",
+      "ext": ".ts",
+      "loc": 352,
+      "totalLines": 426,
+      "hash": "a7e4f2a3c871e6a01cb48762c9b4094fc1a787fa3a8d68b036832ff352013fde",
+      "sizeBytes": 13959,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\lib\\graph-math.ts",
+      "relativePath": "lib/graph-math.ts",
+      "folder": "lib",
+      "ext": ".ts",
+      "loc": 239,
+      "totalLines": 315,
+      "hash": "b1de562bed74327c93d6df4597d07e0d102318257c29f731a309497cfc604ebe",
+      "sizeBytes": 10659,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\lib\\org-context.tsx",
+      "relativePath": "lib/org-context.tsx",
+      "folder": "lib",
+      "ext": ".tsx",
+      "loc": 45,
+      "totalLines": 53,
+      "hash": "6fa13bc2120e4a494ce822d825a7a523936ec9aaf94a8de6e81b461620b9d019",
+      "sizeBytes": 1660,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\lib\\org-server.ts",
+      "relativePath": "lib/org-server.ts",
+      "folder": "lib",
+      "ext": ".ts",
+      "loc": 9,
+      "totalLines": 15,
+      "hash": "74a8525a48a45643e65b67a51b5f7e83399a19e553fb888a0bb22a9de53abe21",
+      "sizeBytes": 489,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\lib\\parse-result.ts",
+      "relativePath": "lib/parse-result.ts",
+      "folder": "lib",
+      "ext": ".ts",
+      "loc": 69,
+      "totalLines": 75,
+      "hash": "6f735fff84f8a3ac1ba11156c05e902f468973c1234ad1da288402fc4be404f5",
+      "sizeBytes": 2033,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\lib\\pipeline.ts",
+      "relativePath": "lib/pipeline.ts",
+      "folder": "lib",
+      "ext": ".ts",
+      "loc": 273,
+      "totalLines": 326,
+      "hash": "cc104b8b6d2bd1451d0baf743f71a1450cc2d53860d67e77636fc72be81f8fa5",
+      "sizeBytes": 11634,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\lib\\theme-provider.tsx",
+      "relativePath": "lib/theme-provider.tsx",
+      "folder": "lib",
+      "ext": ".tsx",
+      "loc": 60,
+      "totalLines": 78,
+      "hash": "ab98159ff998ec6fb30a40a1b66bd71e77ea8c83ead069ac667ed8b33a314214",
+      "sizeBytes": 2506,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\lib\\utils.ts",
+      "relativePath": "lib/utils.ts",
+      "folder": "lib",
+      "ext": ".ts",
+      "loc": 5,
+      "totalLines": 6,
+      "hash": "c16e1a3010d9e45db3fcb9897c1aa7471b19ac4a86746dda6198c1dceaafd0a8",
+      "sizeBytes": 173,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\neon.ts",
+      "relativePath": "neon.ts",
+      "folder": "root",
+      "ext": ".ts",
+      "loc": 13,
+      "totalLines": 21,
+      "hash": "dcc567e40e681d8184962c85a48002949c3e3ab07674c5643e84b75ae2d6d009",
+      "sizeBytes": 550,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\next.config.ts",
+      "relativePath": "next.config.ts",
+      "folder": "root",
+      "ext": ".ts",
+      "loc": 15,
+      "totalLines": 18,
+      "hash": "1109dad2507a5da62c878e8bae34781c15dc880160d206830b1745ff6515fa47",
+      "sizeBytes": 329,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\parser\\.scratch\\measure.ts",
+      "relativePath": "parser/.scratch/measure.ts",
+      "folder": "parser/.scratch",
+      "ext": ".ts",
+      "loc": 207,
+      "totalLines": 226,
+      "hash": "65ec378528ae53b395d8c59ffd2ed9a95bd80d4710266b3c8f6cb9400fbd3c89",
+      "sizeBytes": 12645,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\parser\\src\\coverage.ts",
+      "relativePath": "parser/src/coverage.ts",
+      "folder": "parser/src",
+      "ext": ".ts",
+      "loc": 78,
+      "totalLines": 94,
+      "hash": "7221f1189e48a5d9c154a8cdbdd9ec9a26841446f24c67a016c7ac36491abe9c",
+      "sizeBytes": 2824,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\parser\\src\\file-walker.ts",
+      "relativePath": "parser/src/file-walker.ts",
+      "folder": "parser/src",
+      "ext": ".ts",
+      "loc": 199,
+      "totalLines": 254,
+      "hash": "f59645921bef2fc2b772bf49002cf349777518524f5a4b5cd3cab391ee6316f3",
+      "sizeBytes": 8438,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\parser\\src\\framework-adapter.ts",
+      "relativePath": "parser/src/framework-adapter.ts",
+      "folder": "parser/src",
+      "ext": ".ts",
+      "loc": 24,
+      "totalLines": 45,
+      "hash": "471bef2081ac50ad19ee67612d39d23e19950a0c5b84181a7cc61f0849d7c870",
+      "sizeBytes": 1215,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\parser\\src\\import-resolver.ts",
+      "relativePath": "parser/src/import-resolver.ts",
+      "folder": "parser/src",
+      "ext": ".ts",
+      "loc": 204,
+      "totalLines": 257,
+      "hash": "04a63db16b13cbac4bcb9df1c7e0c7c77972f19fc52aefc95303f7071a1df5a1",
+      "sizeBytes": 9238,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\parser\\src\\index.ts",
+      "relativePath": "parser/src/index.ts",
+      "folder": "parser/src",
+      "ext": ".ts",
+      "loc": 217,
+      "totalLines": 270,
+      "hash": "8afe7cbaf84dadce640c18cbb07c35f990485b8b64539f5abe614c7cb86b3a5c",
+      "sizeBytes": 10987,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\parser\\src\\resolve.ts",
+      "relativePath": "parser/src/resolve.ts",
+      "folder": "parser/src",
+      "ext": ".ts",
+      "loc": 59,
+      "totalLines": 90,
+      "hash": "e3f804a09baedac87aef7cbd5357c3964705397f82ebd1a100f5bda2a76f0816",
+      "sizeBytes": 3153,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\parser\\src\\types.ts",
+      "relativePath": "parser/src/types.ts",
+      "folder": "parser/src",
+      "ext": ".ts",
+      "loc": 117,
+      "totalLines": 187,
+      "hash": "9531dffbc9ecbdb50c3c47fa3345f1156986cb3cb69ca7578e28561b615bc6ef",
+      "sizeBytes": 5929,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\parser\\test-extract.ts",
+      "relativePath": "parser/test-extract.ts",
+      "folder": "parser",
+      "ext": ".ts",
+      "loc": 22,
+      "totalLines": 30,
+      "hash": "1ecfb39f1e18e6042e227864c5729f451e9ed897110a1bfb51e28d28589315eb",
+      "sizeBytes": 1495,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\parser\\test-paths.ts",
+      "relativePath": "parser/test-paths.ts",
+      "folder": "parser",
+      "ext": ".ts",
+      "loc": 14,
+      "totalLines": 18,
+      "hash": "5d03d14246ac501ef3fd53f57222b1e1838bd8871736eeed29fe1bf1006e0ef5",
+      "sizeBytes": 879,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\parser\\test-resolve.ts",
+      "relativePath": "parser/test-resolve.ts",
+      "folder": "parser",
+      "ext": ".ts",
+      "loc": 21,
+      "totalLines": 30,
+      "hash": "caea3b9dd246ab7166f5ba094807992fd95671a4111a7dfcd4e8cd3c4fb2420e",
+      "sizeBytes": 1124,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\Desktop\\Personal Projects\\cartograph\\proxy.ts",
+      "relativePath": "proxy.ts",
+      "folder": "root",
+      "ext": ".ts",
+      "loc": 30,
+      "totalLines": 42,
+      "hash": "5416f0d2ed645ba539f9f6aaa986d296fae4fb2193662d475f6b895c546780da",
+      "sizeBytes": 1132,
+      "language": "typescript",
+      "parsed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/api/auth/clerk-webhook/route.ts",
+      "to": "",
+      "specifier": "svix",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/api/auth/clerk-webhook/route.ts",
+      "to": "",
+      "specifier": "next/headers",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/api/auth/clerk-webhook/route.ts",
+      "to": "",
+      "specifier": "next/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/dashboard/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/dashboard/page.tsx",
+      "to": "",
+      "specifier": "next/navigation",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/dashboard/page.tsx",
+      "to": "",
+      "specifier": "@/lib/supabase-client",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "missing",
+      "line": 3
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/dashboard/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "dynamic",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 48
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/layout.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/layout.tsx",
+      "to": "",
+      "specifier": "next",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/layout.tsx",
+      "to": "",
+      "specifier": "next/font/google",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/layout.tsx",
+      "to": "",
+      "specifier": "./globals.css",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "not_a_module",
+      "line": 4
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/layout.tsx",
+      "to": "components/app-shell.tsx",
+      "specifier": "@/components/app-shell",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/page.tsx",
+      "to": "",
+      "specifier": "next/link",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/select-org/page.tsx",
+      "to": "",
+      "specifier": "@clerk/react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/select-org/page.tsx",
+      "to": "",
+      "specifier": "next/navigation",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/select-org/page.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/select-org/page.tsx",
+      "to": "",
+      "specifier": "next/link",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 6
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/sign-in/[[...sign-in]]/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/app/sign-up/[[...sign-up]]/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/components/app-shell.tsx",
+      "to": "lib/theme-provider.tsx",
+      "specifier": "@/lib/theme-provider",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/components/app-shell.tsx",
+      "to": "lib/org-context.tsx",
+      "specifier": "@/lib/org-context",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/components/app-shell.tsx",
+      "to": "components/org-switcher.tsx",
+      "specifier": "@/components/org-switcher",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/components/app-shell.tsx",
+      "to": "components/theme-toggle.tsx",
+      "specifier": "@/components/theme-toggle",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/components/app-shell.tsx",
+      "to": "",
+      "specifier": "@clerk/react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 7
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/components/app-shell.tsx",
+      "to": "",
+      "specifier": "next/link",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 13
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/components/org-switcher.tsx",
+      "to": "",
+      "specifier": "@clerk/react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/components/org-switcher.tsx",
+      "to": "components/ui/select.tsx",
+      "specifier": "@/components/ui/select",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/components/theme-toggle.tsx",
+      "to": "lib/theme-provider.tsx",
+      "specifier": "@/lib/theme-provider",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/components/theme-toggle.tsx",
+      "to": "components/ui/select.tsx",
+      "specifier": "@/components/ui/select",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/components/ui/select.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/components/ui/select.tsx",
+      "to": "",
+      "specifier": "@radix-ui/react-select",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/components/ui/select.tsx",
+      "to": "",
+      "specifier": "lucide-react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/components/ui/select.tsx",
+      "to": "lib/utils.ts",
+      "specifier": "@/lib/utils",
+      "kind": "static",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/eslint.config.mjs",
+      "to": "",
+      "specifier": "eslint/config",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/eslint.config.mjs",
+      "to": "",
+      "specifier": "eslint-config-next/core-web-vitals",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/eslint.config.mjs",
+      "to": "",
+      "specifier": "eslint-config-next/typescript",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/lib/org-context.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/lib/org-context.tsx",
+      "to": "",
+      "specifier": "@clerk/react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/lib/org-server.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/lib/org-server.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "dynamic",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 10
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/lib/supabase-client.ts",
+      "to": "",
+      "specifier": "@supabase/ssr",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/lib/supabase-client.ts",
+      "to": "",
+      "specifier": "next/headers",
+      "kind": "dynamic",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 19
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/lib/supabase-client.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "dynamic",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 45
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/lib/theme-provider.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/lib/utils.ts",
+      "to": "",
+      "specifier": "clsx",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/lib/utils.ts",
+      "to": "",
+      "specifier": "tailwind-merge",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/middleware.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/middleware.ts",
+      "to": "",
+      "specifier": "next/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": ".claude/worktrees/nextjs-security-upgrade/next.config.ts",
+      "to": "",
+      "specifier": "next",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/api/analyses/route.ts",
+      "to": "",
+      "specifier": "next/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/api/analyses/route.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "app/api/analyses/route.ts",
+      "to": "lib/db.ts",
+      "specifier": "@/lib/db",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "app/api/analyses/route.ts",
+      "to": "lib/pipeline.ts",
+      "specifier": "@/lib/pipeline",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 81
+    },
+    {
+      "from": "app/api/analyses/[analysisId]/events/route.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/api/analyses/[analysisId]/events/route.ts",
+      "to": "lib/db.ts",
+      "specifier": "@/lib/db",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "app/api/analyses/[analysisId]/route.ts",
+      "to": "",
+      "specifier": "next/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/api/analyses/[analysisId]/route.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "app/api/analyses/[analysisId]/route.ts",
+      "to": "lib/db.ts",
+      "specifier": "@/lib/db",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "app/api/analyses/[analysisId]/route.ts",
+      "to": "lib/parse-result.ts",
+      "specifier": "@/lib/parse-result",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "app/api/analyses/[analysisId]/status/route.ts",
+      "to": "",
+      "specifier": "next/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/api/analyses/[analysisId]/status/route.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "app/api/analyses/[analysisId]/status/route.ts",
+      "to": "lib/db.ts",
+      "specifier": "@/lib/db",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "app/api/auth/clerk-webhook/route.ts",
+      "to": "",
+      "specifier": "svix",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/api/auth/clerk-webhook/route.ts",
+      "to": "",
+      "specifier": "next/headers",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "app/api/auth/clerk-webhook/route.ts",
+      "to": "",
+      "specifier": "next/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "app/dashboard/canvas/[analysisId]/page.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "app/dashboard/canvas/[analysisId]/page.tsx",
+      "to": "components/canvas-shell.tsx",
+      "specifier": "@/components/canvas-shell",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "app/dashboard/canvas/[analysisId]/page.tsx",
+      "to": "components/coverage-banner.tsx",
+      "specifier": "@/components/coverage-banner",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "app/dashboard/canvas/[analysisId]/page.tsx",
+      "to": "lib/parse-result.ts",
+      "specifier": "@/lib/parse-result",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
+      "from": "app/dashboard/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/dashboard/page.tsx",
+      "to": "",
+      "specifier": "next/navigation",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "app/dashboard/page.tsx",
+      "to": "lib/db.ts",
+      "specifier": "@/lib/db",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "app/dashboard/page.tsx",
+      "to": "",
+      "specifier": "./dashboard.module.css",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "not_a_module",
+      "line": 4
+    },
+    {
+      "from": "app/dashboard/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "dynamic",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 32
+    },
+    {
+      "from": "app/dashboard/progress/[analysisId]/page.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "app/dashboard/progress/[analysisId]/page.tsx",
+      "to": "",
+      "specifier": "next/navigation",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "app/layout.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/layout.tsx",
+      "to": "",
+      "specifier": "next",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "app/layout.tsx",
+      "to": "",
+      "specifier": "next/font/google",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "app/layout.tsx",
+      "to": "",
+      "specifier": "./globals.css",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "not_a_module",
+      "line": 4
+    },
+    {
+      "from": "app/layout.tsx",
+      "to": "lib/env.ts",
+      "specifier": "@/lib/env",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "app/layout.tsx",
+      "to": "components/app-shell.tsx",
+      "specifier": "@/components/app-shell",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
+      "from": "app/page.tsx",
+      "to": "",
+      "specifier": "next/link",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "app/select-org/page.tsx",
+      "to": "",
+      "specifier": "@clerk/react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "app/select-org/page.tsx",
+      "to": "",
+      "specifier": "next/navigation",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "app/select-org/page.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": "app/select-org/page.tsx",
+      "to": "",
+      "specifier": "next/link",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 6
+    },
+    {
+      "from": "app/sign-in/[[...sign-in]]/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "app/sign-up/[[...sign-up]]/page.tsx",
+      "to": "",
+      "specifier": "@clerk/nextjs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "components/app-shell.tsx",
+      "to": "lib/theme-provider.tsx",
+      "specifier": "@/lib/theme-provider",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "components/app-shell.tsx",
+      "to": "lib/org-context.tsx",
+      "specifier": "@/lib/org-context",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "components/app-shell.tsx",
+      "to": "components/org-switcher.tsx",
+      "specifier": "@/components/org-switcher",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "components/app-shell.tsx",
+      "to": "components/theme-toggle.tsx",
+      "specifier": "@/components/theme-toggle",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
+      "from": "components/app-shell.tsx",
+      "to": "",
+      "specifier": "@clerk/react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 7
+    },
+    {
+      "from": "components/app-shell.tsx",
+      "to": "",
+      "specifier": "next/link",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 13
+    },
+    {
+      "from": "components/canvas-left-rail.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "components/canvas-left-rail.tsx",
+      "to": "lib/graph-layout.ts",
+      "specifier": "@/lib/graph-layout",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "components/canvas-nodes/FolderPanelNode.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "components/canvas-nodes/FolderPanelNode.tsx",
+      "to": "",
+      "specifier": "reactflow",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "components/canvas-nodes/FolderPanelNode.tsx",
+      "to": "lib/graph-layout.ts",
+      "specifier": "@/lib/graph-layout",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "components/canvas-right-pane.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "components/canvas-right-pane.tsx",
+      "to": "lib/graph-layout.ts",
+      "specifier": "@/lib/graph-layout",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "components/canvas-right-pane.tsx",
+      "to": "",
+      "specifier": "reactflow",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": "components/canvas-right-pane.tsx",
+      "to": "lib/parse-result.ts",
+      "specifier": "@/lib/parse-result",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
+      "from": "components/canvas-right-pane.tsx",
+      "to": "lib/graph-math.ts",
+      "specifier": "@/lib/graph-math",
+      "kind": "static",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "",
+      "specifier": "reactflow",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "",
+      "specifier": "reactflow/dist/style.css",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "not_a_module",
+      "line": 5
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "components/canvas-left-rail.tsx",
+      "specifier": "./canvas-left-rail",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "components/canvas-right-pane.tsx",
+      "specifier": "./canvas-right-pane",
+      "kind": "static",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "components/canvas-nodes/FolderPanelNode.tsx",
+      "specifier": "./canvas-nodes/FolderPanelNode",
+      "kind": "static",
+      "resolved": true,
+      "line": 8
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "lib/graph-layout.ts",
+      "specifier": "@/lib/graph-layout",
+      "kind": "static",
+      "resolved": true,
+      "line": 9
+    },
+    {
+      "from": "components/canvas-shell.tsx",
+      "to": "lib/parse-result.ts",
+      "specifier": "@/lib/parse-result",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "components/coverage-banner.tsx",
+      "to": "lib/parse-result.ts",
+      "specifier": "@/lib/parse-result",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "components/org-switcher.tsx",
+      "to": "",
+      "specifier": "@clerk/react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "components/org-switcher.tsx",
+      "to": "components/ui/select.tsx",
+      "specifier": "@/components/ui/select",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "components/theme-toggle.tsx",
+      "to": "lib/theme-provider.tsx",
+      "specifier": "@/lib/theme-provider",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "components/theme-toggle.tsx",
+      "to": "components/ui/select.tsx",
+      "specifier": "@/components/ui/select",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "components/ui/select.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "components/ui/select.tsx",
+      "to": "",
+      "specifier": "@radix-ui/react-select",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "components/ui/select.tsx",
+      "to": "",
+      "specifier": "lucide-react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": "components/ui/select.tsx",
+      "to": "lib/utils.ts",
+      "specifier": "@/lib/utils",
+      "kind": "static",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": "db/apply.mjs",
+      "to": "",
+      "specifier": "fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "db/apply.mjs",
+      "to": "",
+      "specifier": "module",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": "db/selfcheck.mjs",
+      "to": "",
+      "specifier": "module",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "db/selfcheck.mjs",
+      "to": "",
+      "specifier": "fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 11
+    },
+    {
+      "from": "eslint.config.mjs",
+      "to": "",
+      "specifier": "eslint/config",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "eslint.config.mjs",
+      "to": "",
+      "specifier": "eslint-config-next/core-web-vitals",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "eslint.config.mjs",
+      "to": "",
+      "specifier": "eslint-config-next/typescript",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "lib/db.ts",
+      "to": "",
+      "specifier": "pg",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "lib/graph-layout.ts",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "lib/graph-layout.ts",
+      "to": "",
+      "specifier": "dagre",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "lib/graph-layout.ts",
+      "to": "",
+      "specifier": "reactflow",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": "lib/graph-layout.ts",
+      "to": "lib/parse-result.ts",
+      "specifier": "@/lib/parse-result",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
+      "from": "lib/graph-math.ts",
+      "to": "lib/parse-result.ts",
+      "specifier": "@/lib/parse-result",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "lib/org-context.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "lib/org-context.tsx",
+      "to": "",
+      "specifier": "@clerk/react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "lib/org-server.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "lib/org-server.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "dynamic",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 10
+    },
+    {
+      "from": "lib/parse-result.ts",
+      "to": "",
+      "specifier": "zod",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "lib/pipeline.ts",
+      "to": "lib/parse-result.ts",
+      "specifier": "@/lib/parse-result",
+      "kind": "static",
+      "resolved": true,
+      "line": 1
+    },
+    {
+      "from": "lib/pipeline.ts",
+      "to": "lib/db.ts",
+      "specifier": "@/lib/db",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "lib/pipeline.ts",
+      "to": "",
+      "specifier": "fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "lib/pipeline.ts",
+      "to": "",
+      "specifier": "path",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "lib/pipeline.ts",
+      "to": "",
+      "specifier": "child_process",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": "lib/theme-provider.tsx",
+      "to": "",
+      "specifier": "react",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "lib/utils.ts",
+      "to": "",
+      "specifier": "clsx",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "lib/utils.ts",
+      "to": "",
+      "specifier": "tailwind-merge",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "neon.ts",
+      "to": "",
+      "specifier": "@neon/config/v1",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "next.config.ts",
+      "to": "",
+      "specifier": "next",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "parser/.scratch/measure.ts",
+      "to": "",
+      "specifier": "node:fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "parser/src/coverage.ts",
+      "to": "parser/src/types.ts",
+      "specifier": "./types.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "parser/src/file-walker.ts",
+      "to": "",
+      "specifier": "fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 7
+    },
+    {
+      "from": "parser/src/file-walker.ts",
+      "to": "",
+      "specifier": "path",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 8
+    },
+    {
+      "from": "parser/src/file-walker.ts",
+      "to": "",
+      "specifier": "minimatch",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 9
+    },
+    {
+      "from": "parser/src/file-walker.ts",
+      "to": "",
+      "specifier": "crypto",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 10
+    },
+    {
+      "from": "parser/src/file-walker.ts",
+      "to": "",
+      "specifier": "ts-morph",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 11
+    },
+    {
+      "from": "parser/src/file-walker.ts",
+      "to": "parser/src/types.ts",
+      "specifier": "./types.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 12
+    },
+    {
+      "from": "parser/src/file-walker.ts",
+      "to": "parser/src/import-resolver.ts",
+      "specifier": "./import-resolver.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 13
+    },
+    {
+      "from": "parser/src/file-walker.ts",
+      "to": "parser/src/resolve.ts",
+      "specifier": "./resolve.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 14
+    },
+    {
+      "from": "parser/src/framework-adapter.ts",
+      "to": "parser/src/types.ts",
+      "specifier": "./types.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": "parser/src/import-resolver.ts",
+      "to": "",
+      "specifier": "ts-morph",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 7
+    },
+    {
+      "from": "parser/src/import-resolver.ts",
+      "to": "",
+      "specifier": "fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 8
+    },
+    {
+      "from": "parser/src/import-resolver.ts",
+      "to": "",
+      "specifier": "path",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 9
+    },
+    {
+      "from": "parser/src/import-resolver.ts",
+      "to": "parser/src/types.ts",
+      "specifier": "./types.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "parser/src/import-resolver.ts",
+      "to": "parser/src/resolve.ts",
+      "specifier": "./resolve.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "parser/src/index.ts",
+      "to": "",
+      "specifier": "fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 7
+    },
+    {
+      "from": "parser/src/index.ts",
+      "to": "",
+      "specifier": "path",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 8
+    },
+    {
+      "from": "parser/src/index.ts",
+      "to": "parser/src/types.ts",
+      "specifier": "./types.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 9
+    },
+    {
+      "from": "parser/src/index.ts",
+      "to": "parser/src/file-walker.ts",
+      "specifier": "./file-walker.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 16
+    },
+    {
+      "from": "parser/src/index.ts",
+      "to": "parser/src/import-resolver.ts",
+      "specifier": "./import-resolver.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 17
+    },
+    {
+      "from": "parser/src/index.ts",
+      "to": "parser/src/resolve.ts",
+      "specifier": "./resolve.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 23
+    },
+    {
+      "from": "parser/src/index.ts",
+      "to": "parser/src/coverage.ts",
+      "specifier": "./coverage.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 24
+    },
+    {
+      "from": "parser/src/resolve.ts",
+      "to": "",
+      "specifier": "fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 12
+    },
+    {
+      "from": "parser/src/resolve.ts",
+      "to": "",
+      "specifier": "path",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 13
+    },
+    {
+      "from": "parser/src/resolve.ts",
+      "to": "parser/src/types.ts",
+      "specifier": "./types.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 14
+    },
+    {
+      "from": "parser/test-extract.ts",
+      "to": "",
+      "specifier": "ts-morph",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "parser/test-extract.ts",
+      "to": "",
+      "specifier": "path",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "parser/test-extract.ts",
+      "to": "parser/src/import-resolver.ts",
+      "specifier": "./src/import-resolver.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "parser/test-paths.ts",
+      "to": "",
+      "specifier": "ts-morph",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "parser/test-resolve.ts",
+      "to": "",
+      "specifier": "path",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "proxy.ts",
+      "to": "",
+      "specifier": "@clerk/nextjs/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "proxy.ts",
+      "to": "",
+      "specifier": "next/server",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    }
+  ],
+  "coverage": {
+    "totalImports": 185,
+    "resolved": 58,
+    "external": 122,
+    "unresolved": 5,
+    "unresolvedByReason": {
+      "external": 122,
+      "missing": 1,
+      "ambiguous": 0,
+      "excluded": 0,
+      "unsupported": 0,
+      "not_a_module": 4,
+      "barrel_unresolved": 0
+    },
+    "unresolvedExamples": [
+      {
+        "from": ".claude/worktrees/nextjs-security-upgrade/app/dashboard/page.tsx",
+        "specifier": "@/lib/supabase-client",
+        "reason": "missing",
+        "line": 3
+      },
+      {
+        "from": ".claude/worktrees/nextjs-security-upgrade/app/layout.tsx",
+        "specifier": "./globals.css",
+        "reason": "not_a_module",
+        "line": 4
+      },
+      {
+        "from": "app/dashboard/page.tsx",
+        "specifier": "./dashboard.module.css",
+        "reason": "not_a_module",
+        "line": 4
+      },
+      {
+        "from": "app/layout.tsx",
+        "specifier": "./globals.css",
+        "reason": "not_a_module",
+        "line": 4
+      },
+      {
+        "from": "components/canvas-shell.tsx",
+        "specifier": "reactflow/dist/style.css",
+        "reason": "not_a_module",
+        "line": 5
+      }
+    ]
+  },
+  "fanIn": {
+    "components/app-shell.tsx": 2,
+    "lib/theme-provider.tsx": 4,
+    "lib/org-context.tsx": 2,
+    "components/org-switcher.tsx": 2,
+    "components/theme-toggle.tsx": 2,
+    "components/ui/select.tsx": 4,
+    "lib/utils.ts": 2,
+    "lib/db.ts": 6,
+    "lib/pipeline.ts": 1,
+    "lib/parse-result.ts": 8,
+    "components/canvas-shell.tsx": 1,
+    "components/coverage-banner.tsx": 1,
+    "lib/env.ts": 1,
+    "lib/graph-layout.ts": 4,
+    "lib/graph-math.ts": 1,
+    "components/canvas-left-rail.tsx": 1,
+    "components/canvas-right-pane.tsx": 1,
+    "components/canvas-nodes/FolderPanelNode.tsx": 1,
+    "parser/src/types.ts": 6,
+    "parser/src/import-resolver.ts": 3,
+    "parser/src/resolve.ts": 3,
+    "parser/src/file-walker.ts": 1,
+    "parser/src/coverage.ts": 1
+  },
+  "fanOut": {
+    ".claude/worktrees/nextjs-security-upgrade/app/layout.tsx": 1,
+    ".claude/worktrees/nextjs-security-upgrade/components/app-shell.tsx": 4,
+    ".claude/worktrees/nextjs-security-upgrade/components/org-switcher.tsx": 1,
+    ".claude/worktrees/nextjs-security-upgrade/components/theme-toggle.tsx": 2,
+    ".claude/worktrees/nextjs-security-upgrade/components/ui/select.tsx": 1,
+    "app/api/analyses/route.ts": 2,
+    "app/api/analyses/[analysisId]/events/route.ts": 1,
+    "app/api/analyses/[analysisId]/route.ts": 2,
+    "app/api/analyses/[analysisId]/status/route.ts": 1,
+    "app/dashboard/canvas/[analysisId]/page.tsx": 3,
+    "app/dashboard/page.tsx": 1,
+    "app/layout.tsx": 2,
+    "components/app-shell.tsx": 4,
+    "components/canvas-left-rail.tsx": 1,
+    "components/canvas-nodes/FolderPanelNode.tsx": 1,
+    "components/canvas-right-pane.tsx": 3,
+    "components/canvas-shell.tsx": 5,
+    "components/coverage-banner.tsx": 1,
+    "components/org-switcher.tsx": 1,
+    "components/theme-toggle.tsx": 2,
+    "components/ui/select.tsx": 1,
+    "lib/graph-layout.ts": 1,
+    "lib/graph-math.ts": 1,
+    "lib/pipeline.ts": 2,
+    "parser/src/coverage.ts": 1,
+    "parser/src/file-walker.ts": 3,
+    "parser/src/framework-adapter.ts": 1,
+    "parser/src/import-resolver.ts": 2,
+    "parser/src/index.ts": 5,
+    "parser/src/resolve.ts": 1,
+    "parser/test-extract.ts": 1
+  },
+  "timestamp": "2026-12-22T13:20:29.296Z",
+  "parserVersion": "1.0.0"
+}

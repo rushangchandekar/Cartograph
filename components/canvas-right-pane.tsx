@@ -1,89 +1,106 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { GraphData } from "@/lib/graph-layout";
-import type { Node, Edge } from "reactflow";
+import { filesInNode, MAX_VISIBLE_ROWS, nodeForFile, type GraphData } from "@/lib/graph-layout";
 import type { ParseResult } from "@/lib/parse-result";
-import { computeBlastRadius, computeDependencyChain, computeInsights, type Insight } from "@/lib/graph-math";
+import {
+    computeBlastRadius,
+    computeDependencyChain,
+    computeInsights,
+    fileNeighbours,
+    type Insight,
+} from "@/lib/graph-math";
 
 interface CanvasRightPaneProps {
     selectedNodeId: string | null;
     selectedFilePath?: string | null;
     graphData: GraphData;
-    layout: { nodes: Node[]; edges: Edge[] };
     parseResult: ParseResult;
     onSelectFile: (nodeId: string, filePath: string) => void;
-    onSelectNode: (nodeId: string) => void;
     hoveredKey: string | null;
     onHoverKey: (key: string | null) => void;
 }
 
 type Tab = "structure" | "explanation" | "insights";
 
+/** Insights lead with where reading starts; the verdict-shaped ones go underneath. */
+const INSIGHT_ORDER = ["unused", "high-fan-in", "oversized", "cycles"];
+
 export function CanvasRightPane({
     selectedNodeId,
     selectedFilePath,
     graphData,
-    layout,
     parseResult,
     onSelectFile,
-    onSelectNode,
     hoveredKey,
     onHoverKey,
 }: CanvasRightPaneProps) {
     const [tab, setTab] = useState<Tab>("structure");
     const [insightsOpen, setInsightsOpen] = useState(false);
-    const [blastRadiusDepth, setBlastRadiusDepth] = useState(2);
-    const [dependencyChainDepth, setDependencyChainDepth] = useState(2);
+    const [blastRadius, setBlastRadius] = useState(false);
+    const [dependencyChain, setDependencyChain] = useState(false);
 
     const selectedNode = useMemo(() => {
         if (!selectedNodeId) return null;
-        return layout.nodes.find(n => n.id === selectedNodeId) || null;
-    }, [selectedNodeId, layout.nodes]);
+        return graphData.nodes.find(n => n.id === selectedNodeId) || null;
+    }, [selectedNodeId, graphData.nodes]);
 
     const isFile = Boolean(selectedFilePath);
+
+    /**
+     * The file's real neighbours, from the parsed edge list. Not from the drawn
+     * edges: the layout drops any edge whose end is not a drawn row, so a number
+     * built there is smaller than the file's real number.
+     */
+    const neighbours = useMemo(() => {
+        if (!isFile) return { imports: [], importers: [] };
+        return fileNeighbours(parseResult.edges, selectedFilePath!);
+    }, [isFile, selectedFilePath, parseResult.edges]);
+
     const selectedFileMeta = useMemo(() => {
-        if (!isFile || !selectedNode) return null;
-        const data = selectedNode.data as { files?: Array<{ path: string; fanIn: number; fanOut: number }> };
-        return data.files?.find(f => f.path === selectedFilePath) || null;
-    }, [isFile, selectedNode, selectedFilePath]);
+        if (!isFile) return null;
+        return parseResult.files.find(f => f.relativePath === selectedFilePath) || null;
+    }, [isFile, selectedFilePath, parseResult.files]);
 
-    const connectedEdges = useMemo(() => {
-        if (!selectedNode) return { incoming: [] as Edge[], outgoing: [] as Edge[] };
-        const handle = selectedFilePath ? `${selectedNode.id}::${selectedFilePath}` : null;
+    /** Panel view: the files drawn inside this panel, folded children included. */
+    const panelFiles = useMemo(() => {
+        if (isFile || !selectedNode) return [];
+        return filesInNode(parseResult.files, graphData.folderToNode, selectedNode.id);
+    }, [isFile, selectedNode, parseResult.files, graphData.folderToNode]);
+
+    /** Panel view: distinct files outside the panel that it imports, and imports it. */
+    const panelNeighbours = useMemo(() => {
+        if (isFile || !selectedNode) return { imports: [] as string[], importers: [] as string[] };
+        const inside = new Set(panelFiles);
+        const imports = new Set<string>();
+        const importers = new Set<string>();
+        for (const e of parseResult.edges) {
+            if (!e.resolved || !e.to) continue;
+            const from = nodeForFile(graphData.folderToNode, e.from);
+            const to = nodeForFile(graphData.folderToNode, e.to);
+            if (from === selectedNode.id && to !== selectedNode.id) imports.add(e.to);
+            if (to === selectedNode.id && from !== selectedNode.id) importers.add(e.from);
+        }
         return {
-            incoming: layout.edges.filter(e => e.target === selectedNode.id && (!handle || e.targetHandle === handle)),
-            outgoing: layout.edges.filter(e => e.source === selectedNode.id && (!handle || e.sourceHandle === handle)),
+            imports: Array.from(imports).filter(p => !inside.has(p)).sort(),
+            importers: Array.from(importers).filter(p => !inside.has(p)).sort(),
         };
-    }, [selectedNode, layout.edges, selectedFilePath]);
+    }, [isFile, selectedNode, panelFiles, parseResult.edges, graphData.folderToNode]);
 
-    // Blast radius and dependency chain (only for files)
-    const blastRadius = useMemo(() => {
-        if (!isFile || !selectedFilePath) return null;
-        return computeBlastRadius(selectedFilePath, parseResult.edges, blastRadiusDepth);
-    }, [isFile, selectedFilePath, parseResult.edges, blastRadiusDepth]);
-
-    const dependencyChain = useMemo(() => {
-        if (!isFile || !selectedFilePath) return null;
-        return computeDependencyChain(selectedFilePath, parseResult.edges, dependencyChainDepth);
-    }, [isFile, selectedFilePath, parseResult.edges, dependencyChainDepth]);
-
-    // Insights
     const insights = useMemo(() => {
-        return computeInsights(parseResult.files, parseResult.edges, parseResult.fanIn);
+        const found = computeInsights(parseResult.files, parseResult.edges, parseResult.fanIn);
+        return [...found].sort(
+            (a, b) => INSIGHT_ORDER.indexOf(a.kind) - INSIGHT_ORDER.indexOf(b.kind)
+        );
     }, [parseResult.files, parseResult.edges, parseResult.fanIn]);
 
     const repoSummary = useMemo(() => {
         const files = parseResult.files;
-        const totalFiles = files.length;
         const totalImports = parseResult.edges.length;
-        const routes = files.filter(f => /\/(page|route)\.(tsx?|jsx?)$/.test(f.relativePath)).length;
-        const framework = detectFramework(files);
         const byFanIn = [...files].sort((a, b) => (parseResult.fanIn[b.relativePath] ?? 0) - (parseResult.fanIn[a.relativePath] ?? 0));
         const mostDepended = byFanIn.filter(f => (parseResult.fanIn[f.relativePath] ?? 0) > 0).slice(0, 8);
         const noImports = files.filter(f => (parseResult.fanIn[f.relativePath] ?? 0) === 0).slice(0, 12);
-        const unidentified = files.filter(f => !f.parsed || f.skipReason).length;
-        return { totalFiles, totalImports, routes, framework, mostDepended, noImports, unidentified };
+        return { totalFiles: files.length, totalImports, mostDepended, noImports };
     }, [parseResult]);
 
     const tabButton = (t: Tab, label: string) => (
@@ -95,9 +112,12 @@ export function CanvasRightPane({
         </button>
     );
 
-    const renderPath = (path: string, onClick?: () => void) => (
+    const selectPath = (path: string) =>
+        onSelectFile(nodeForFile(graphData.folderToNode, path), path);
+
+    const renderPath = (path: string) => (
         <button
-            onClick={onClick}
+            onClick={() => selectPath(path)}
             onMouseEnter={() => onHoverKey(path)}
             onMouseLeave={() => onHoverKey(null)}
             className={`block text-xs font-mono truncate text-left w-full ${hoveredKey === path ? "text-blue-500" : "text-zinc-600 dark:text-zinc-300"} hover:text-blue-500`}
@@ -112,50 +132,39 @@ export function CanvasRightPane({
                 {label} ({files.length})
             </h4>
             <ul className="space-y-1 max-h-48 overflow-y-auto">
-                {files.map(f => (
-                    <li key={f}>{renderPath(f, () => {
-                        const node = layout.nodes.find(n => (n.data as { files?: Array<{ path: string }> }).files?.some(x => x.path === f));
-                        if (node) onSelectFile(node.id, f);
-                    })}</li>
-                ))}
+                {files.map(f => <li key={f}>{renderPath(f)}</li>)}
             </ul>
         </div>
     );
 
     const renderInsight = (insight: Insight) => (
         <div className="border border-zinc-200 dark:border-zinc-800 rounded p-3 mb-3">
-            <div className="flex items-start gap-2 mb-2">
-                <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400 uppercase">
-                    {insight.kind === "unused" && "📄"}
-                    {insight.kind === "cycles" && "🔄"}
-                    {insight.kind === "high-fan-in" && "⚡"}
-                    {insight.kind === "oversized" && "📏"}
-                </span>
-                <div className="flex-1">
-                    <h5 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 font-mono">
-                        {insight.title}
-                    </h5>
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-                        {insight.description}
-                    </p>
-                </div>
-                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
-                    insight.severity === "critical" ? "bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300" :
-                    insight.severity === "warning" ? "bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300" :
-                    "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
-                }`}>
-                    {insight.severity}
+            <div className="flex items-baseline justify-between gap-2 mb-1">
+                <h5 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 font-mono">
+                    {insight.title}
+                </h5>
+                <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                    {insight.files.length}
                 </span>
             </div>
-            <ul className="space-y-1 text-xs font-mono max-h-32 overflow-y-auto">
-                {insight.files.map(f => (
-                    <li key={f}>{renderPath(f, () => {
-                        const node = layout.nodes.find(n => (n.data as { files?: Array<{ path: string }> }).files?.some(x => x.path === f));
-                        if (node) onSelectFile(node.id, f);
-                    })}</li>
-                ))}
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">{insight.description}</p>
+            <ul className="space-y-1 text-xs font-mono max-h-32 overflow-y-auto mt-2">
+                {insight.files.map(f => <li key={f}>{renderPath(f)}</li>)}
             </ul>
         </div>
+    );
+
+    const depthButton = (
+        open: boolean,
+        setOpen: (v: boolean) => void,
+        title: string
+    ) => (
+        <button
+            onClick={() => setOpen(!open)}
+            className="w-full text-left text-xs font-mono px-2 py-1 border border-zinc-200 dark:border-zinc-800 rounded text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+        >
+            {title} {open ? "−" : "+"}
+        </button>
     );
 
     return (
@@ -163,7 +172,7 @@ export function CanvasRightPane({
             <div className="flex gap-2 mb-3 border-b border-zinc-200 dark:border-zinc-800">
                 {tabButton("structure", "Structure")}
                 {tabButton("explanation", "Explanation")}
-                {tabButton("insights", "Insights")}
+                {tabButton("insights", `Insights (${insights.length})`)}
             </div>
 
             {tab === "explanation" ? (
@@ -182,15 +191,27 @@ export function CanvasRightPane({
                         </button>
                     </div>
                     {insights.length === 0 ? (
-                        <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">No insights found.</p>
-                    ) : (
+                        <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">Nothing to report.</p>
+                    ) : insightsOpen ? (
                         <div className="space-y-2">
                             {insights.map(insight => (
-                                <div key={insight.kind}>
-                                    {renderInsight(insight)}
-                                </div>
+                                <div key={insight.kind}>{renderInsight(insight)}</div>
                             ))}
                         </div>
+                    ) : (
+                        <ul className="space-y-1">
+                            {insights.map(insight => (
+                                <li key={insight.kind}>
+                                    <button
+                                        onClick={() => setInsightsOpen(true)}
+                                        className="flex justify-between w-full text-xs font-mono text-zinc-600 dark:text-zinc-300 hover:text-blue-500"
+                                    >
+                                        <span>{insight.title}</span>
+                                        <span>{insight.files.length}</span>
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
                     )}
                 </div>
             ) : !selectedNode ? (
@@ -199,25 +220,25 @@ export function CanvasRightPane({
                         <h3 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2 font-mono">
                             Repository
                         </h3>
-                        <p className="text-sm font-mono text-zinc-900 dark:text-zinc-100 truncate">{parseResult.rootPath.split("/").pop()}</p>
-                        <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono mt-1">Framework: {repoSummary.framework}</p>
+                        <p className="text-sm font-mono text-zinc-900 dark:text-zinc-100 truncate">
+                            {repoName(parseResult.rootPath)}
+                        </p>
+                        <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono mt-1">Framework: not detected</p>
                     </div>
                     <dl className="space-y-1 text-xs font-mono">
-                        <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Files</dt><dd>{repoSummary.totalFiles}</dd></div>
+                        <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Files parsed</dt><dd>{repoSummary.totalFiles}</dd></div>
                         <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Imports</dt><dd>{repoSummary.totalImports}</dd></div>
-                        <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Routes</dt><dd>{repoSummary.routes}</dd></div>
-                        <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Unidentified</dt><dd>{repoSummary.unidentified}</dd></div>
+                        <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Unidentified</dt><dd>{unidentified(parseResult)}</dd></div>
                     </dl>
                     <div>
                         <h4 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2 font-mono">Most depended on</h4>
                         <ul className="space-y-1">
                             {repoSummary.mostDepended.map(f => (
-                                <li key={f.relativePath}>
-                                    {renderPath(f.relativePath, () => {
-                                        const node = layout.nodes.find(n => (n.data as { files?: Array<{ path: string }> }).files?.some(x => x.path === f.relativePath));
-                                        if (node) onSelectFile(node.id, f.relativePath);
-                                    })}
-                                    <span className="text-xs text-zinc-400 font-mono"> ({parseResult.fanIn[f.relativePath] ?? 0})</span>
+                                <li key={f.relativePath} className="flex justify-between gap-2">
+                                    <span className="min-w-0 flex-1">{renderPath(f.relativePath)}</span>
+                                    <span className="text-xs text-zinc-400 font-mono flex-shrink-0">
+                                        {parseResult.fanIn[f.relativePath] ?? 0}
+                                    </span>
                                 </li>
                             ))}
                         </ul>
@@ -226,153 +247,107 @@ export function CanvasRightPane({
                         <h4 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2 font-mono">Start reading here</h4>
                         <ul className="space-y-1">
                             {repoSummary.noImports.map(f => (
-                                <li key={f.relativePath}>
-                                    {renderPath(f.relativePath, () => {
-                                        const node = layout.nodes.find(n => (n.data as { files?: Array<{ path: string }> }).files?.some(x => x.path === f.relativePath));
-                                        if (node) onSelectFile(node.id, f.relativePath);
-                                    })}
-                                </li>
+                                <li key={f.relativePath}>{renderPath(f.relativePath)}</li>
                             ))}
                         </ul>
+                    </div>
+                </div>
+            ) : isFile ? (
+                <div className="space-y-4">
+                    <div>
+                        <h3 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2 font-mono">File</h3>
+                        <span className="text-sm font-mono text-zinc-900 dark:text-zinc-100 break-all">{selectedFilePath}</span>
+                    </div>
+
+                    <dl className="space-y-1 text-xs font-mono">
+                        <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Kind</dt><dd>{selectedFileMeta?.ext || "unknown"}</dd></div>
+                        <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Lines</dt><dd>{selectedFileMeta?.totalLines ?? 0}</dd></div>
+                        <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Depends on</dt><dd>{neighbours.imports.length}</dd></div>
+                        <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Depended on by</dt><dd>{neighbours.importers.length}</dd></div>
+                    </dl>
+
+                    {renderFileList(neighbours.imports, "Depends on")}
+                    {renderFileList(neighbours.importers, "Depended on by")}
+
+                    <div>
+                        {depthButton(blastRadius, setBlastRadius, "Blast radius")}
+                        {blastRadius && (
+                            <div className="mt-2">
+                                {renderFileList(
+                                    computeBlastRadius(selectedFilePath!, parseResult.edges, 2).files,
+                                    "Breaks if changed (2 levels)"
+                                )}
+                            </div>
+                        )}
+                    </div>
+                    <div>
+                        {depthButton(dependencyChain, setDependencyChain, "Dependency chain")}
+                        {dependencyChain && (
+                            <div className="mt-2">
+                                {renderFileList(
+                                    computeDependencyChain(selectedFilePath!, parseResult.edges, 2).files,
+                                    "Needed to build (2 levels)"
+                                )}
+                            </div>
+                        )}
                     </div>
                 </div>
             ) : (
                 <div className="space-y-4">
                     <div>
-                        <h3 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2 font-mono">
-                            {isFile ? "File" : "Folder"}
-                        </h3>
-                        <span className="text-sm font-mono text-zinc-900 dark:text-zinc-100 break-all">
-                            {isFile ? selectedFilePath : (selectedNode.data as { folder?: string }).folder}
-                        </span>
+                        <h3 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2 font-mono">Folder</h3>
+                        <span className="text-sm font-mono text-zinc-900 dark:text-zinc-100 break-all">{selectedNode.data.folder}</span>
                     </div>
 
-                    {isFile && selectedFileMeta ? (
-                        <>
-                            <dl className="space-y-1 text-xs font-mono">
-                                <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Kind</dt><dd>{selectedFilePath!.split(".").pop()}</dd></div>
-                                <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Lines</dt><dd>{parseResult.files.find(f => f.relativePath === selectedFilePath)?.totalLines ?? 0}</dd></div>
-                                <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Depends on</dt><dd>{connectedEdges.outgoing.length}</dd></div>
-                                <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Depended on by</dt><dd>{connectedEdges.incoming.length}</dd></div>
-                            </dl>
+                    <dl className="space-y-1 text-xs font-mono">
+                        <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Files</dt><dd>{panelFiles.length}</dd></div>
+                        <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">File kinds</dt><dd>{groupCount(panelFiles)}</dd></div>
+                    </dl>
 
-                            {/* Blast Radius Button */}
-                            {blastRadius && (
-                                <div className="border border-zinc-200 dark:border-zinc-800 rounded p-3">
-                                    <div className="flex items-center justify-between mb-2">
-                                        <h4 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono">
-                                            Blast Radius
-                                        </h4>
-                                        <select
-                                            value={blastRadiusDepth}
-                                            onChange={e => setBlastRadiusDepth(Number(e.target.value))}
-                                            className="text-xs font-mono px-2 py-1 border border-zinc-200 dark:border-zinc-800 rounded bg-zinc-50 dark:bg-zinc-900"
-                                        >
-                                            <option value={1}>1 level</option>
-                                            <option value={2}>2 levels</option>
-                                            <option value={3}>3 levels</option>
-                                        </select>
-                                    </div>
-                                    {blastRadius.files.length > 0 ? (
-                                        renderFileList(blastRadius.files, `Breaks if changed (${blastRadiusDepth} level${blastRadiusDepth !== 1 ? "s" : ""})`)
-                                    ) : (
-                                        <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">Nothing breaks at this depth.</p>
-                                    )}
-                                </div>
-                            )}
+                    {renderFileList(panelNeighbours.imports, "Imports from outside")}
+                    {renderFileList(panelNeighbours.importers, "Imported by outside")}
 
-                            {/* Dependency Chain Button */}
-                            {dependencyChain && (
-                                <div className="border border-zinc-200 dark:border-zinc-800 rounded p-3">
-                                    <div className="flex items-center justify-between mb-2">
-                                        <h4 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-mono">
-                                            Dependency Chain
-                                        </h4>
-                                        <select
-                                            value={dependencyChainDepth}
-                                            onChange={e => setDependencyChainDepth(Number(e.target.value))}
-                                            className="text-xs font-mono px-2 py-1 border border-zinc-200 dark:border-zinc-800 rounded bg-zinc-50 dark:bg-zinc-900"
-                                        >
-                                            <option value={1}>1 level</option>
-                                            <option value={2}>2 levels</option>
-                                            <option value={3}>3 levels</option>
-                                        </select>
-                                    </div>
-                                    {dependencyChain.files.length > 0 ? (
-                                        renderFileList(dependencyChain.files, `Needed to build (${dependencyChainDepth} level${dependencyChainDepth !== 1 ? "s" : ""})`)
-                                    ) : (
-                                        <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono">No dependencies at this depth.</p>
-                                    )}
-                                </div>
-                            )}
-                        </>
-                    ) : (
-                        <dl className="space-y-1 text-xs font-mono">
-                            <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Files</dt><dd>{(selectedNode.data as { fileCount?: number }).fileCount ?? 1}</dd></div>
-                            <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Fan-in</dt><dd>{(selectedNode.data as { fanIn?: number }).fanIn ?? 0}</dd></div>
-                            <div className="flex justify-between"><dt className="text-zinc-500 dark:text-zinc-400">Fan-out</dt><dd>{(selectedNode.data as { fanOut?: number }).fanOut ?? 0}</dd></div>
-                        </dl>
-                    )}
-
-                    {!isFile && (
-                        <div>
-                            <h4 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2 font-mono">File kinds</h4>
-                            <ul className="space-y-1 text-xs font-mono">
-                                {Object.entries(groupByExt(parseResult.files.filter(f => f.folder === (selectedNode.data as { folder?: string }).folder))).map(([ext, n]) => (
-                                    <li key={ext} className="flex justify-between"><span>{ext || "(none)"}</span><span>{n}</span></li>
-                                ))}
-                            </ul>
-                        </div>
-                    )}
-
-                    {connectedEdges.outgoing.length > 0 && (
-                        <div>
-                            <h4 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2 font-mono">
-                                Depends on ({connectedEdges.outgoing.length})
-                            </h4>
-                            <ul className="space-y-1 max-h-40 overflow-y-auto">
-                                {connectedEdges.outgoing.map(e => (
-                                    <li key={e.id}>{renderPath(e.target, () => {
-                                        const node = layout.nodes.find(n => n.id === e.target);
-                                        if (node) onSelectNode(node.id);
-                                    })}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    )}
-                    {connectedEdges.incoming.length > 0 && (
-                        <div>
-                            <h4 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2 font-mono">
-                                Depended on by ({connectedEdges.incoming.length})
-                            </h4>
-                            <ul className="space-y-1 max-h-40 overflow-y-auto">
-                                {connectedEdges.incoming.map(e => (
-                                    <li key={e.id}>{renderPath(e.source, () => {
-                                        const node = layout.nodes.find(n => n.id === e.source);
-                                        if (node) onSelectNode(node.id);
-                                    })}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    )}
+                    <div>
+                        <h4 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2 font-mono">
+                            Inside this folder ({panelFiles.length})
+                        </h4>
+                        <ul className="space-y-1 max-h-48 overflow-y-auto">
+                            {panelFiles.slice(0, MAX_VISIBLE_ROWS).map(f => <li key={f}>{renderPath(f)}</li>)}
+                        </ul>
+                        {panelFiles.length > MAX_VISIBLE_ROWS && (
+                            <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono mt-1">
+                                +{panelFiles.length - MAX_VISIBLE_ROWS} more, counted not listed
+                            </p>
+                        )}
+                    </div>
                 </div>
             )}
         </div>
     );
 }
 
-function detectFramework(files: ParseResult["files"]): string {
-    const paths = files.map(f => f.relativePath);
-    if (paths.some(p => p.startsWith("app/"))) return "Next.js (App Router)";
-    if (paths.some(p => p.startsWith("pages/"))) return "Next.js (Pages Router)";
-    if (paths.some(p => p.includes("src/main."))) return "Vite/SPA";
-    return "Unknown";
+/** Absolute local paths and GitHub URLs both end in the thing worth naming. */
+function repoName(source: string): string {
+    const parts = source.replace(/\\/g, "/").replace(/\/+$/, "").split("/");
+    return parts.slice(-2).join("/");
 }
 
-function groupByExt(files: ParseResult["files"]): Record<string, number> {
-    const out: Record<string, number> = {};
-    for (const f of files) {
-        out[f.ext || "(none)"] = (out[f.ext || "(none)"] ?? 0) + 1;
+/**
+ * Files the parser saw but could not read. They never reach ParseResult.files,
+ * so the only honest source is the coverage counts.
+ */
+function unidentified(parseResult: ParseResult): number | string {
+    const { totalFiles, skippedFiles } = parseResult.coverage;
+    if (typeof totalFiles === "number") return totalFiles - parseResult.files.length;
+    if (typeof skippedFiles === "number") return skippedFiles;
+    return "unknown";
+}
+
+function groupCount(paths: string[]): string {
+    const counts: Record<string, number> = {};
+    for (const p of paths) {
+        const ext = p.includes(".") ? p.slice(p.lastIndexOf(".")) : "(none)";
+        counts[ext] = (counts[ext] ?? 0) + 1;
     }
-    return out;
+    return Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([e, n]) => `${e} ${n}`).join("  ");
 }

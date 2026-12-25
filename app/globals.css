@@ -9,6 +9,9 @@
   --fg: #111111;
   --fg-muted: #666666;
   --border-color: #e5e5e5;
+  /* The blue for one active thing: a rail row, a selected file. The dashboard's
+     copy lives in that page's CSS module, so the canvas gets it here. */
+  --accent-blue: #2563eb;
 
   --status-pending-bg: #fffbeb;
   --status-pending-fg: #92400e;
@@ -36,6 +39,7 @@
   --fg: #fafafa;
   --fg-muted: #a3a3a3;
   --border-color: #2a2a2a;
+  --accent-blue: #3b82f6;
 
   --status-pending-bg: #78350f;
   --status-pending-fg: #fde68a;

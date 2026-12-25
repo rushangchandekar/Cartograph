@@ -21,7 +21,9 @@ export default function CanvasPage({ params }: CanvasPageProps) {
             if (!analysisId) return;
             
             try {
-                const res = await fetch(`/api/analyses/${analysisId}`);
+                const res = await fetch(`/api/analyses/${analysisId}`, {
+  cache: 'no-store',
+});
                 if (!res.ok) {
                     const err = await res.json();
                     throw new Error(err.error || `Failed to load analysis: ${res.status}`);

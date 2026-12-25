@@ -1,0 +1,4483 @@
+{
+  "rootPath": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose",
+  "files": [
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\cookbook\\jwe.mjs",
+      "relativePath": "cookbook/jwe.mjs",
+      "folder": "cookbook",
+      "ext": ".mjs",
+      "loc": 670,
+      "totalLines": 671,
+      "hash": "9ed928972fefafaf76dd75fe55be7897b4b63dc672b2ad2260d12c0f194391b2",
+      "sizeBytes": 41887,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\cookbook\\jws.mjs",
+      "relativePath": "cookbook/jws.mjs",
+      "folder": "cookbook",
+      "ext": ".mjs",
+      "loc": 491,
+      "totalLines": 492,
+      "hash": "e37c4bc9a2043c7313ebd545ad29e78f3b35d11a123d9361c79df050d4a5b3c7",
+      "sizeBytes": 73130,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\playwright.config.ts",
+      "relativePath": "playwright.config.ts",
+      "folder": "root",
+      "ext": ".ts",
+      "loc": 11,
+      "totalLines": 13,
+      "hash": "57be4eff5c243f08e136bc46943c71d00c253b3d8b4d17c3e4796523bb6d3109",
+      "sizeBytes": 362,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\index.ts",
+      "relativePath": "src/index.ts",
+      "folder": "src",
+      "ext": ".ts",
+      "loc": 125,
+      "totalLines": 147,
+      "hash": "f6fd04c57bd5ff27231085c3ae6a8316523727276117c0a93239ecabe0b3d300",
+      "sizeBytes": 4576,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwe\\compact\\decrypt.ts",
+      "relativePath": "src/jwe/compact/decrypt.ts",
+      "folder": "src/jwe/compact",
+      "ext": ".ts",
+      "loc": 34,
+      "totalLines": 90,
+      "hash": "fc6586bd2dfa4ab2e5b27f7ddbc7b86d03163d9b1da9faa9fb4d305dc33b4479",
+      "sizeBytes": 3641,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwe\\compact\\encrypt.ts",
+      "relativePath": "src/jwe/compact/encrypt.ts",
+      "folder": "src/jwe/compact",
+      "ext": ".ts",
+      "loc": 34,
+      "totalLines": 108,
+      "hash": "3f9816d8fd8dba108e1c935e3e6889d3f771a4c7e80cd8ae5ce3ce7e9f88d351",
+      "sizeBytes": 3455,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwe\\flattened\\decrypt.ts",
+      "relativePath": "src/jwe/flattened/decrypt.ts",
+      "folder": "src/jwe/flattened",
+      "ext": ".ts",
+      "loc": 49,
+      "totalLines": 117,
+      "hash": "aa92f14f98794fa007d42aade65ebb8c4be5da7a7bef42a9eefa90785c524847",
+      "sizeBytes": 4378,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwe\\flattened\\encrypt.ts",
+      "relativePath": "src/jwe/flattened/encrypt.ts",
+      "folder": "src/jwe/flattened",
+      "ext": ".ts",
+      "loc": 48,
+      "totalLines": 145,
+      "hash": "ee24179e85ba7a349f599373023ea4e56ad482232cb8d341beb1cd1e4950a306",
+      "sizeBytes": 4873,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwe\\general\\decrypt.ts",
+      "relativePath": "src/jwe/general/decrypt.ts",
+      "folder": "src/jwe/general",
+      "ext": ".ts",
+      "loc": 86,
+      "totalLines": 176,
+      "hash": "93cbccf4522753d9a7445aa3d778e66d08cf2945b1e4e1935bceded33477f800",
+      "sizeBytes": 6733,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwe\\general\\encrypt.ts",
+      "relativePath": "src/jwe/general/encrypt.ts",
+      "folder": "src/jwe/general",
+      "ext": ".ts",
+      "loc": 161,
+      "totalLines": 289,
+      "hash": "7a51be0822562ec36fb979436dc89495da046bfa3ddb6c7847dba9d294e2090e",
+      "sizeBytes": 10109,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwk\\embedded.ts",
+      "relativePath": "src/jwk/embedded.ts",
+      "folder": "src/jwk",
+      "ext": ".ts",
+      "loc": 35,
+      "totalLines": 85,
+      "hash": "ee7b66eec45f99c301f9d2169cde29dbae4b63ee68f4b0dc64bcd711f4ba6a36",
+      "sizeBytes": 2819,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwk\\thumbprint.ts",
+      "relativePath": "src/jwk/thumbprint.ts",
+      "folder": "src/jwk",
+      "ext": ".ts",
+      "loc": 84,
+      "totalLines": 147,
+      "hash": "4079ff4dd0ed5f566936e2b1b190a8652ff7062306fcac81538ac67853cd44d5",
+      "sizeBytes": 5404,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwks\\local.ts",
+      "relativePath": "src/jwks/local.ts",
+      "folder": "src/jwks",
+      "ext": ".ts",
+      "loc": 112,
+      "totalLines": 225,
+      "hash": "ec70dc6427f6645ae7285eb3eea8c738adc4ef3cea3446ec74b3b15e40cc44eb",
+      "sizeBytes": 7414,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwks\\remote.ts",
+      "relativePath": "src/jwks/remote.ts",
+      "folder": "src/jwks",
+      "ext": ".ts",
+      "loc": 204,
+      "totalLines": 556,
+      "hash": "a57bb1fc72df175a025bb605785844582ed08fc5090404d6434c37c52a218d1f",
+      "sizeBytes": 17713,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jws\\compact\\sign.ts",
+      "relativePath": "src/jws/compact/sign.ts",
+      "folder": "src/jws/compact",
+      "ext": ".ts",
+      "loc": 21,
+      "totalLines": 74,
+      "hash": "79b8b0b38b3c668d8e76afe8aa27f51700aad03e85e8651aebae17cbc4d6b902",
+      "sizeBytes": 2272,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jws\\compact\\verify.ts",
+      "relativePath": "src/jws/compact/verify.ts",
+      "folder": "src/jws/compact",
+      "ext": ".ts",
+      "loc": 39,
+      "totalLines": 107,
+      "hash": "e21ee60abdc0a993d89e8817e778c04d218ced4ca798ddd26027ad4dfa05a514",
+      "sizeBytes": 3975,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jws\\flattened\\sign.ts",
+      "relativePath": "src/jws/flattened/sign.ts",
+      "folder": "src/jws/flattened",
+      "ext": ".ts",
+      "loc": 27,
+      "totalLines": 85,
+      "hash": "de671919b8d850ec169396787ef562d6f386643c039c03bba30f9bb539e9438a",
+      "sizeBytes": 2578,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jws\\flattened\\verify.ts",
+      "relativePath": "src/jws/flattened/verify.ts",
+      "folder": "src/jws/flattened",
+      "ext": ".ts",
+      "loc": 50,
+      "totalLines": 116,
+      "hash": "cca992a3aa25a435c9a4f84a5ff8bfdccb45b40c0349abcd21fd84298827307f",
+      "sizeBytes": 3967,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jws\\general\\sign.ts",
+      "relativePath": "src/jws/general/sign.ts",
+      "folder": "src/jws/general",
+      "ext": ".ts",
+      "loc": 84,
+      "totalLines": 183,
+      "hash": "0970fe40490d354751e22bbd972292d777feff552f1199fdf060ab0a4bd0b30e",
+      "sizeBytes": 5764,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jws\\general\\verify.ts",
+      "relativePath": "src/jws/general/verify.ts",
+      "folder": "src/jws/general",
+      "ext": ".ts",
+      "loc": 108,
+      "totalLines": 201,
+      "hash": "3b4e1e3685fd39a5d23a1e9b771f482a4e64b5feca312f52849eff35f13ee13f",
+      "sizeBytes": 7077,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwt\\decrypt.ts",
+      "relativePath": "src/jwt/decrypt.ts",
+      "folder": "src/jwt",
+      "ext": ".ts",
+      "loc": 104,
+      "totalLines": 182,
+      "hash": "9c9fc155b8ebaac5c03a9a14d06ba5f8d7abbe2e9173689ca669a26eb4d0d247",
+      "sizeBytes": 6809,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwt\\encrypt.ts",
+      "relativePath": "src/jwt/encrypt.ts",
+      "folder": "src/jwt",
+      "ext": ".ts",
+      "loc": 61,
+      "totalLines": 160,
+      "hash": "6903e61bb99b068d4b7b35bcde96a09fe16dbe7ab0a0853e3a2ec495bcc5428e",
+      "sizeBytes": 5421,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwt\\sign.ts",
+      "relativePath": "src/jwt/sign.ts",
+      "folder": "src/jwt",
+      "ext": ".ts",
+      "loc": 25,
+      "totalLines": 119,
+      "hash": "7f5412c84198f9f83d1d92c84cf443a71f57aef8121d7e87cbf23112655ae7ff",
+      "sizeBytes": 3667,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwt\\unsecured.ts",
+      "relativePath": "src/jwt/unsecured.ts",
+      "folder": "src/jwt",
+      "ext": ".ts",
+      "loc": 71,
+      "totalLines": 149,
+      "hash": "0e191ac1aa609671df659ff48f5daedf7b6365b68178723d4ff6f78ce3ff25a0",
+      "sizeBytes": 4533,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\jwt\\verify.ts",
+      "relativePath": "src/jwt/verify.ts",
+      "folder": "src/jwt",
+      "ext": ".ts",
+      "loc": 90,
+      "totalLines": 238,
+      "hash": "e216da53c5dad2731cd94116db579d02938f63526c2b8e26f0ec72b148881a32",
+      "sizeBytes": 8262,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\key\\export.ts",
+      "relativePath": "src/key/export.ts",
+      "folder": "src/key",
+      "ext": ".ts",
+      "loc": 46,
+      "totalLines": 117,
+      "hash": "df2ae02847da1d33fc81c499098e2cf4b6262a4c601e054cabedda648992e614",
+      "sizeBytes": 3536,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\key\\generate_key_pair.ts",
+      "relativePath": "src/key/generate_key_pair.ts",
+      "folder": "src/key",
+      "ext": ".ts",
+      "loc": 88,
+      "totalLines": 161,
+      "hash": "7f046f2211c2e35445331bb18d6c8927dac09c6715345456ceb2c6e9afdf7626",
+      "sizeBytes": 4730,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\key\\generate_secret.ts",
+      "relativePath": "src/key/generate_secret.ts",
+      "folder": "src/key",
+      "ext": ".ts",
+      "loc": 75,
+      "totalLines": 132,
+      "hash": "07f07d2c9ba762b1be39b28f8ccc033ad5519f818ea7fc1df8f0dc7446d3129c",
+      "sizeBytes": 4119,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\key\\import.ts",
+      "relativePath": "src/key/import.ts",
+      "folder": "src/key",
+      "ext": ".ts",
+      "loc": 156,
+      "totalLines": 348,
+      "hash": "9bba3343efea12e64ac21a346cc3713ec2c460fb08db9edc27764cda078c9b61",
+      "sizeBytes": 11453,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\asn1.ts",
+      "relativePath": "src/lib/asn1.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 204,
+      "totalLines": 304,
+      "hash": "f366867daf4342991247ca86c0582e04fb165c565398e1d28bca74ba9f295fdd",
+      "sizeBytes": 10353,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\buffer_utils.ts",
+      "relativePath": "src/lib/buffer_utils.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 81,
+      "totalLines": 108,
+      "hash": "a295c4d74afdb140e1b1e441ece27b82cccb3de21a0ce464eb87cc658c158a4e",
+      "sizeBytes": 3610,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\content_encryption.ts",
+      "relativePath": "src/lib/content_encryption.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 202,
+      "totalLines": 253,
+      "hash": "a5421ffa5c17ce7251ae1fd508084384af35a1ddc236e5b59847c499f7947451",
+      "sizeBytes": 7697,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\deflate.ts",
+      "relativePath": "src/lib/deflate.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 56,
+      "totalLines": 68,
+      "hash": "f60b1eabda1d274f78347f84389949f521036cab054fefb1694cc56cfecfbbb0",
+      "sizeBytes": 2362,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\jwe_algorithms.ts",
+      "relativePath": "src/lib/jwe_algorithms.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 164,
+      "totalLines": 208,
+      "hash": "48826785e4a2e83439c42e1e3fc4ff6e5071f95f05761f98ff90e87f7ff018f0",
+      "sizeBytes": 7222,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\jwe_decrypt.ts",
+      "relativePath": "src/lib/jwe_decrypt.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 344,
+      "totalLines": 421,
+      "hash": "cabb61cada39cc099bec8e3769054ce1ca1a851139989425c17addc692baa8b5",
+      "sizeBytes": 15045,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\jwe_encrypt.ts",
+      "relativePath": "src/lib/jwe_encrypt.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 245,
+      "totalLines": 298,
+      "hash": "0c3a14f22fe6142468c312e85385c38b4c470728c690a90b3377dd90229ebf89",
+      "sizeBytes": 9345,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\jws_algorithms.ts",
+      "relativePath": "src/lib/jws_algorithms.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 83,
+      "totalLines": 108,
+      "hash": "e6c0370fe89a79d52e8811382876b12cd8d855ff160a7a68b347db14de58d05d",
+      "sizeBytes": 3442,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\jws_sign.ts",
+      "relativePath": "src/lib/jws_sign.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 109,
+      "totalLines": 133,
+      "hash": "7c39d86560c335d20fc90b5cc295fc911547d5ff7971f20a988d77bb5a100a69",
+      "sizeBytes": 4539,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\jws_verify.ts",
+      "relativePath": "src/lib/jws_verify.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 190,
+      "totalLines": 233,
+      "hash": "c8adb4ad8adea2789c1f4f908922bafdbe62efdd25448774fd4812ad3f49fc60",
+      "sizeBytes": 8944,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\jwt_claims_set.ts",
+      "relativePath": "src/lib/jwt_claims_set.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 288,
+      "totalLines": 355,
+      "hash": "84e3512cbda82ca304bca2386dc4acb303a4e374e221b849b9577dbb79d802a8",
+      "sizeBytes": 10717,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\key.ts",
+      "relativePath": "src/lib/key.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 274,
+      "totalLines": 342,
+      "hash": "813bb92802fe6abe183cf10c327f0511ae7ed3c188fdbc848659682a037b57f4",
+      "sizeBytes": 11818,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\key_algorithm.ts",
+      "relativePath": "src/lib/key_algorithm.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 11,
+      "totalLines": 20,
+      "hash": "cb9bdd28f3ff93660eca6d4308655e6b00e2567a92f1d3c51674229bf6e00c42",
+      "sizeBytes": 836,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\key_descriptor.ts",
+      "relativePath": "src/lib/key_descriptor.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 25,
+      "totalLines": 55,
+      "hash": "903756464bf33dd3d312d0cb37ba052febf03bb7fa99084b77abd337d987a7a8",
+      "sizeBytes": 2476,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\key_management.ts",
+      "relativePath": "src/lib/key_management.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 379,
+      "totalLines": 482,
+      "hash": "73a36ccda031d3cdb956ad8dbf00fdacf7ce60270a221865a1a0dee63867b2be",
+      "sizeBytes": 17441,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\lib\\validate.ts",
+      "relativePath": "src/lib/validate.ts",
+      "folder": "src/lib",
+      "ext": ".ts",
+      "loc": 185,
+      "totalLines": 231,
+      "hash": "774ffd8e6d961fb67f17e1cef0d14873a4d4bd7a8d8d0dafdad148ca30873da1",
+      "sizeBytes": 7550,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\util\\base64url.ts",
+      "relativePath": "src/util/base64url.ts",
+      "folder": "src/util",
+      "ext": ".ts",
+      "loc": 12,
+      "totalLines": 60,
+      "hash": "df73e48f7d098c83487f99f792a4cb2ccd3723bfdbbafe9ab51c23f1bd1d0b29",
+      "sizeBytes": 1869,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\util\\decode_jwt.ts",
+      "relativePath": "src/util/decode_jwt.ts",
+      "folder": "src/util",
+      "ext": ".ts",
+      "loc": 37,
+      "totalLines": 79,
+      "hash": "3bdbd9e2df030db5199db461fbac835945201c3aff49dd9596371a6e7c9eabff",
+      "sizeBytes": 2836,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\util\\decode_protected_header.ts",
+      "relativePath": "src/util/decode_protected_header.ts",
+      "folder": "src/util",
+      "ext": ".ts",
+      "loc": 23,
+      "totalLines": 56,
+      "hash": "acdaa51c4f4a764c0b17d40de4b1a26b74b19a87fec03ab4b8c0e28612cdf466",
+      "sizeBytes": 1874,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\src\\util\\errors.ts",
+      "relativePath": "src/util/errors.ts",
+      "folder": "src/util",
+      "ext": ".ts",
+      "loc": 159,
+      "totalLines": 690,
+      "hash": "16b46f61ab9631c4570596238aa24cc022cdd65b46f0e0598c2e079bc056ffbc",
+      "sizeBytes": 18116,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\.browser.ts",
+      "relativePath": "tap/.browser.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 32,
+      "totalLines": 40,
+      "hash": "246fdbe2412bd98d3d4779393849fb95a0be4dc74ea71dcb58c950b579aaee94",
+      "sizeBytes": 1162,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\aes.ts",
+      "relativePath": "tap/aes.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 54,
+      "totalLines": 62,
+      "hash": "f649074b1f3d9989f7d94902580a69171d5aa637072c6a65c13fb30663120f32",
+      "sizeBytes": 1563,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\aeskw.ts",
+      "relativePath": "tap/aeskw.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 45,
+      "totalLines": 53,
+      "hash": "1d09980afb570a0434a110b1aa56253bedba6c3193baadeeb817c462f8468ad7",
+      "sizeBytes": 1469,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\cookbook.ts",
+      "relativePath": "tap/cookbook.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 237,
+      "totalLines": 289,
+      "hash": "a7edba31ac501c686dd6f592f4300555e52cb857666207470c511df9e917e07f",
+      "sizeBytes": 9324,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\ecdh.ts",
+      "relativePath": "tap/ecdh.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 57,
+      "totalLines": 67,
+      "hash": "8b2cf4c2c16626ee6286222ac15ea939dfdb6a45877064ae6e642dd375c9ae22",
+      "sizeBytes": 1875,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\encrypt.ts",
+      "relativePath": "tap/encrypt.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 155,
+      "totalLines": 180,
+      "hash": "3b05f864598fbd01cd26f09f8ad09eaecea2eaf9393f52d1edbb5217d26b39be",
+      "sizeBytes": 5386,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\env.ts",
+      "relativePath": "tap/env.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 43,
+      "totalLines": 65,
+      "hash": "5272b6fadd47336c8f243f850dbc7a20f8f5b5c9d99d5058806d9bce1b2374b0",
+      "sizeBytes": 2114,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\fixtures.ts",
+      "relativePath": "tap/fixtures.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 383,
+      "totalLines": 384,
+      "hash": "de2cbe8e3503ac6cdbaa6ee6ed25c0919c0bca327f92ee41b0e6857acee8e007",
+      "sizeBytes": 29472,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\general.ts",
+      "relativePath": "tap/general.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 52,
+      "totalLines": 66,
+      "hash": "6d3395ddd4220b5385459040ddc806f9caacf5b4e2b9f06f1889e28af8675c57",
+      "sizeBytes": 2433,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\generate_options.ts",
+      "relativePath": "tap/generate_options.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 34,
+      "totalLines": 40,
+      "hash": "97406e896e740000dbf36472bb5c195a0134136ac7f3aad7e33fc0ac85652179",
+      "sizeBytes": 1445,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\hmac.ts",
+      "relativePath": "tap/hmac.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 40,
+      "totalLines": 48,
+      "hash": "74a10b652b927d76bfeafc87bf10c02fba4c7752ed5b76d5a8e62ffe3eeb9f88",
+      "sizeBytes": 1404,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\jwk.ts",
+      "relativePath": "tap/jwk.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 92,
+      "totalLines": 107,
+      "hash": "2707c38dc26a788e20b9234f71af57c67d88b5b70fe74b8f4e5ca253bc085f0b",
+      "sizeBytes": 3042,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\jwks.ts",
+      "relativePath": "tap/jwks.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 219,
+      "totalLines": 237,
+      "hash": "0a0d4b6f561ee0d599ff3954fbdac452d77e0372fbb30d76ab0c3efdc78c8250",
+      "sizeBytes": 11408,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\jws.ts",
+      "relativePath": "tap/jws.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 59,
+      "totalLines": 67,
+      "hash": "35d32dce5ac36e3753dd8e9651d1aa8a4b57d0e25cf0096cd79bbe894b26ec2a",
+      "sizeBytes": 1574,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\keyobject-stub.ts",
+      "relativePath": "tap/keyobject-stub.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 107,
+      "totalLines": 120,
+      "hash": "f47f4646c34b1030f6d7d945a121f740dfec8532702c349ec788212ba6769143",
+      "sizeBytes": 3256,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\noop.ts",
+      "relativePath": "tap/noop.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 3,
+      "totalLines": 6,
+      "hash": "4e1cbecc8f8ee77e6cd54d0e2db768ab4da5a6a036c0955f126dcb7de740cb2a",
+      "sizeBytes": 150,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\pbes2.ts",
+      "relativePath": "tap/pbes2.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 39,
+      "totalLines": 46,
+      "hash": "a74cd06c0c894ab06d49edea6bf2c341f46e94fdfdfd99a6f09d4fa898d5e8da",
+      "sizeBytes": 1290,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\pem.ts",
+      "relativePath": "tap/pem.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 153,
+      "totalLines": 164,
+      "hash": "e6c349beca50b27b5b4a1b7d6b8e0e6e6250d4c555b4e357f8b7a5b26ba824d0",
+      "sizeBytes": 5274,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\rsaes.ts",
+      "relativePath": "tap/rsaes.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 44,
+      "totalLines": 54,
+      "hash": "816f401b43a87612660ade247147a49617e2a7bc2eff4c579dc279558b18db46",
+      "sizeBytes": 1449,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\run-browser.ts",
+      "relativePath": "tap/run-browser.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 6,
+      "totalLines": 9,
+      "hash": "da6545570df6dec01e2db1fcd17cd685ff99f488add5fc4b4dd5812e76181e5d",
+      "sizeBytes": 181,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\run-bun.ts",
+      "relativePath": "tap/run-bun.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 9,
+      "totalLines": 13,
+      "hash": "523125740a4dd8cc505534a3c7c6ee7b7fb7f3d3266d4c69ab0fc135aeca9595",
+      "sizeBytes": 270,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\run-deno.ts",
+      "relativePath": "tap/run-deno.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 8,
+      "totalLines": 11,
+      "hash": "63cfdd5788ddfd86e9dd250bb7233f0931523cf3ee5b832e0df274b249a5a2d8",
+      "sizeBytes": 208,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\run-electron.ts",
+      "relativePath": "tap/run-electron.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 13,
+      "totalLines": 17,
+      "hash": "2de2094dfb14ed434351fc27b7672ed9917b9e6ac18a1a3c5be08fc1eada8a39",
+      "sizeBytes": 328,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\run-llrt.ts",
+      "relativePath": "tap/run-llrt.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 9,
+      "totalLines": 13,
+      "hash": "e0dce8b9b1d1fc2a7d3be11764e76994d494692a4173e7b39f8f358ca5f7cbc8",
+      "sizeBytes": 269,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\run-node.ts",
+      "relativePath": "tap/run-node.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 14,
+      "totalLines": 23,
+      "hash": "fe1508ade1b4e0d979cb7440670aa1eeee793870fccbd33d6974cc2041c21f79",
+      "sizeBytes": 506,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\run-workerd.ts",
+      "relativePath": "tap/run-workerd.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 16,
+      "totalLines": 19,
+      "hash": "0cc716da72d794005e0053b9e65efdf8e58a8d886d2ab7c4c9dfa50158c9ec06",
+      "sizeBytes": 382,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\run.ts",
+      "relativePath": "tap/run.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 34,
+      "totalLines": 40,
+      "hash": "65266838367f39836e0817a1ee2b1f8ca76a72f83ad9621b5eae2301cfbaa92c",
+      "sizeBytes": 1113,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tap\\sign.ts",
+      "relativePath": "tap/sign.ts",
+      "folder": "tap",
+      "ext": ".ts",
+      "loc": 117,
+      "totalLines": 135,
+      "hash": "6ca08dab3924b7eaffeef8450c3aaafebe8286f983b8077536ec9943e960d43c",
+      "sizeBytes": 4177,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\test\\jwt\\time_setters.ts",
+      "relativePath": "test/jwt/time_setters.ts",
+      "folder": "test/jwt",
+      "ext": ".ts",
+      "loc": 33,
+      "totalLines": 38,
+      "hash": "7b3b77377c55aa3a64c7dcee134b134f2c7fdfdc382b67f4e7b206e65db56af2",
+      "sizeBytes": 1077,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\test\\_errors.ts",
+      "relativePath": "test/_errors.ts",
+      "folder": "test",
+      "ext": ".ts",
+      "loc": 42,
+      "totalLines": 50,
+      "hash": "da7e3d97dc0a6ff8f310531ff1f1b3c73136590036f7b839777fa906c2337a54",
+      "sizeBytes": 1386,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\test\\_undici.ts",
+      "relativePath": "test/_undici.ts",
+      "folder": "test",
+      "ext": ".ts",
+      "loc": 19,
+      "totalLines": 25,
+      "hash": "0b40f886f013987831e70a0b31a3c6f04eac5bd5a9b158362f666afd06786719",
+      "sizeBytes": 963,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\test-d\\api.ts",
+      "relativePath": "test-d/api.ts",
+      "folder": "test-d",
+      "ext": ".ts",
+      "loc": 428,
+      "totalLines": 555,
+      "hash": "b54763e75bb3dbf2f50f85ae1f8160e180c00361fa0fac1d7557bef0653c87c7",
+      "sizeBytes": 25014,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\test-d\\fallback.ts",
+      "relativePath": "test-d/fallback.ts",
+      "folder": "test-d",
+      "ext": ".ts",
+      "loc": 37,
+      "totalLines": 51,
+      "hash": "94784444a071f5056cc5a8d258bc95228f8898e80fcd8007cd9127e59abd649c",
+      "sizeBytes": 1346,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\test-d\\jwt_context.ts",
+      "relativePath": "test-d/jwt_context.ts",
+      "folder": "test-d",
+      "ext": ".ts",
+      "loc": 167,
+      "totalLines": 191,
+      "hash": "a5b792ec91f9b1a242913fd44d0e9700bb9a083d905185fcdb589d82aa20a50f",
+      "sizeBytes": 8989,
+      "language": "typescript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\attw-check.js",
+      "relativePath": "tools/attw-check.js",
+      "folder": "tools",
+      "ext": ".js",
+      "loc": 56,
+      "totalLines": 86,
+      "hash": "2fc639d5b1460f229d69d6ec050d76c75446ea5a991fedd45bd0e041583a0978",
+      "sizeBytes": 3393,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\bundle-report.js",
+      "relativePath": "tools/bundle-report.js",
+      "folder": "tools",
+      "ext": ".js",
+      "loc": 299,
+      "totalLines": 364,
+      "hash": "6e0eec99f3f5f01b84c93f4ce19555826f855209f1484bed55a5e392b18a08be",
+      "sizeBytes": 14012,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\check-declaration-entries.js",
+      "relativePath": "tools/check-declaration-entries.js",
+      "folder": "tools",
+      "ext": ".js",
+      "loc": 47,
+      "totalLines": 59,
+      "hash": "7a9f469c4c44f2bacc2b4ba87d05afbcbee44be5889e37334a38c9b03c676f6c",
+      "sizeBytes": 2252,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\check-package-exports.js",
+      "relativePath": "tools/check-package-exports.js",
+      "folder": "tools",
+      "ext": ".js",
+      "loc": 170,
+      "totalLines": 192,
+      "hash": "39fbf3561209f1216e4cd1789af8d16c7c8d2bc581bffdee84ff98f5b9b5917c",
+      "sizeBytes": 7558,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\check-subpaths.js",
+      "relativePath": "tools/check-subpaths.js",
+      "folder": "tools",
+      "ext": ".js",
+      "loc": 87,
+      "totalLines": 109,
+      "hash": "e0017e6e27ad20ef911c6346f443f38b43a5155862b23e89c2a63e7da85cdb83",
+      "sizeBytes": 4244,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\declaration-comments.js",
+      "relativePath": "tools/declaration-comments.js",
+      "folder": "tools",
+      "ext": ".js",
+      "loc": 214,
+      "totalLines": 293,
+      "hash": "5b7df6e067efc55ee770db2ecb95d32e020bc08e5e6046109fec84853aa525a8",
+      "sizeBytes": 11391,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\docs.cjs",
+      "relativePath": "tools/docs.cjs",
+      "folder": "tools",
+      "ext": ".cjs",
+      "loc": 48,
+      "totalLines": 83,
+      "hash": "1a213de49241f1500454e5fa9229d5b373b6cf0574cf6bfe9b1a29e0bfefe3d6",
+      "sizeBytes": 4049,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\export-map.js",
+      "relativePath": "tools/export-map.js",
+      "folder": "tools",
+      "ext": ".js",
+      "loc": 34,
+      "totalLines": 42,
+      "hash": "2cad666c04928526163266f9788b3320a24435759902e1b9d020d1684340b72d",
+      "sizeBytes": 1585,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\iife-to-umd.cjs",
+      "relativePath": "tools/iife-to-umd.cjs",
+      "folder": "tools",
+      "ext": ".cjs",
+      "loc": 26,
+      "totalLines": 30,
+      "hash": "596479cc1635b5bb52123cc1c347bd030d7a292230c5154bdad8abd4bb3ee198",
+      "sizeBytes": 1087,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\minify-syntax.js",
+      "relativePath": "tools/minify-syntax.js",
+      "folder": "tools",
+      "ext": ".js",
+      "loc": 23,
+      "totalLines": 29,
+      "hash": "6ef842ac68307369896be2fe2b729910895876cd9059ffa495abb1d3aca318c1",
+      "sizeBytes": 749,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\postbump.cjs",
+      "relativePath": "tools/postbump.cjs",
+      "folder": "tools",
+      "ext": ".cjs",
+      "loc": 35,
+      "totalLines": 42,
+      "hash": "c7d0b360335ae3e94aedbf2f2ce04c30cf02c2b8321f319b46c170e89106d79b",
+      "sizeBytes": 1258,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\postchangelog.cjs",
+      "relativePath": "tools/postchangelog.cjs",
+      "folder": "tools",
+      "ext": ".cjs",
+      "loc": 12,
+      "totalLines": 17,
+      "hash": "f3dea706651ebf82cd7262e3eafce235cd9d62e9df0cd91da124d414327265fb",
+      "sizeBytes": 406,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\prebump.cjs",
+      "relativePath": "tools/prebump.cjs",
+      "folder": "tools",
+      "ext": ".cjs",
+      "loc": 9,
+      "totalLines": 13,
+      "hash": "c3a3dbe0b5f69172b95f8f0dc7c288a9a1e2669848e85b99fd4462f833ba2189",
+      "sizeBytes": 492,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\publish.cjs",
+      "relativePath": "tools/publish.cjs",
+      "folder": "tools",
+      "ext": ".cjs",
+      "loc": 14,
+      "totalLines": 18,
+      "hash": "b125cb9740bd68840d5e94391b789107cfcfa93993d9ee71e5f5305588335305",
+      "sizeBytes": 541,
+      "language": "javascript",
+      "parsed": true
+    },
+    {
+      "path": "C:\\Users\\Rushang\\AppData\\Local\\Temp\\jose\\tools\\test.js",
+      "relativePath": "tools/test.js",
+      "folder": "tools",
+      "ext": ".js",
+      "loc": 20,
+      "totalLines": 23,
+      "hash": "1b413cc82f50e6c0973144dcec5662ed687b8a63815a60fdb5372c1457ba2b5b",
+      "sizeBytes": 800,
+      "language": "javascript",
+      "parsed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "playwright.config.ts",
+      "to": "",
+      "specifier": "@playwright/test",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "./util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 72
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/util/base64url.ts",
+      "specifier": "./util/base64url.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 84
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwe/compact/decrypt.ts",
+      "specifier": "./jwe/compact/decrypt.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 1
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwe/flattened/decrypt.ts",
+      "specifier": "./jwe/flattened/decrypt.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwe/general/decrypt.ts",
+      "specifier": "./jwe/general/decrypt.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwe/general/encrypt.ts",
+      "specifier": "./jwe/general/encrypt.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jws/compact/verify.ts",
+      "specifier": "./jws/compact/verify.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jws/flattened/verify.ts",
+      "specifier": "./jws/flattened/verify.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 12
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jws/general/verify.ts",
+      "specifier": "./jws/general/verify.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 14
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwt/verify.ts",
+      "specifier": "./jwt/verify.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 17
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwt/decrypt.ts",
+      "specifier": "./jwt/decrypt.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 19
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwe/compact/encrypt.ts",
+      "specifier": "./jwe/compact/encrypt.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 22
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwe/flattened/encrypt.ts",
+      "specifier": "./jwe/flattened/encrypt.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 23
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jws/compact/sign.ts",
+      "specifier": "./jws/compact/sign.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 25
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jws/flattened/sign.ts",
+      "specifier": "./jws/flattened/sign.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 26
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jws/general/sign.ts",
+      "specifier": "./jws/general/sign.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 27
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwt/sign.ts",
+      "specifier": "./jwt/sign.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 30
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwt/encrypt.ts",
+      "specifier": "./jwt/encrypt.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 31
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwk/thumbprint.ts",
+      "specifier": "./jwk/thumbprint.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 33
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwk/embedded.ts",
+      "specifier": "./jwk/embedded.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 34
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwks/local.ts",
+      "specifier": "./jwks/local.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 36
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwks/remote.ts",
+      "specifier": "./jwks/remote.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 38
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jwt/unsecured.ts",
+      "specifier": "./jwt/unsecured.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 47
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/key/export.ts",
+      "specifier": "./key/export.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 50
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/key/import.ts",
+      "specifier": "./key/import.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 52
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/util/decode_protected_header.ts",
+      "specifier": "./util/decode_protected_header.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 68
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/util/decode_jwt.ts",
+      "specifier": "./util/decode_jwt.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 69
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/key/generate_key_pair.ts",
+      "specifier": "./key/generate_key_pair.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 75
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/key/generate_secret.ts",
+      "specifier": "./key/generate_secret.js",
+      "kind": "reexport",
+      "resolved": true,
+      "line": 81
+    },
+    {
+      "from": "src/index.ts",
+      "to": "",
+      "specifier": "./types.d.ts",
+      "kind": "reexport",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 87
+    },
+    {
+      "from": "src/jwe/compact/decrypt.ts",
+      "to": "src/lib/jwe_decrypt.ts",
+      "specifier": "../../lib/jwe_decrypt.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 9
+    },
+    {
+      "from": "src/jwe/compact/decrypt.ts",
+      "to": "",
+      "specifier": "../../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 11
+    },
+    {
+      "from": "src/jwe/compact/encrypt.ts",
+      "to": "",
+      "specifier": "../../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 9
+    },
+    {
+      "from": "src/jwe/compact/encrypt.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jwe/compact/encrypt.ts",
+      "to": "src/lib/jwe_encrypt.ts",
+      "specifier": "../../lib/jwe_encrypt.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "src/jwe/flattened/decrypt.ts",
+      "to": "",
+      "specifier": "../../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 9
+    },
+    {
+      "from": "src/jwe/flattened/decrypt.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jwe/flattened/decrypt.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "src/jwe/flattened/decrypt.ts",
+      "to": "src/lib/jwe_decrypt.ts",
+      "specifier": "../../lib/jwe_decrypt.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 12
+    },
+    {
+      "from": "src/jwe/flattened/encrypt.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 9
+    },
+    {
+      "from": "src/jwe/flattened/encrypt.ts",
+      "to": "src/lib/jwe_encrypt.ts",
+      "specifier": "../../lib/jwe_encrypt.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jwe/flattened/encrypt.ts",
+      "to": "",
+      "specifier": "../../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 12
+    },
+    {
+      "from": "src/jwe/general/decrypt.ts",
+      "to": "src/lib/jwe_decrypt.ts",
+      "specifier": "../../lib/jwe_decrypt.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 9
+    },
+    {
+      "from": "src/jwe/general/decrypt.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 18
+    },
+    {
+      "from": "src/jwe/general/decrypt.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 19
+    },
+    {
+      "from": "src/jwe/general/decrypt.ts",
+      "to": "src/lib/jwe_algorithms.ts",
+      "specifier": "../../lib/jwe_algorithms.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 20
+    },
+    {
+      "from": "src/jwe/general/decrypt.ts",
+      "to": "",
+      "specifier": "../../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 21
+    },
+    {
+      "from": "src/jwe/general/encrypt.ts",
+      "to": "",
+      "specifier": "../../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 9
+    },
+    {
+      "from": "src/jwe/general/encrypt.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jwe/general/encrypt.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "src/jwe/general/encrypt.ts",
+      "to": "src/lib/content_encryption.ts",
+      "specifier": "../../lib/content_encryption.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 12
+    },
+    {
+      "from": "src/jwe/general/encrypt.ts",
+      "to": "src/util/base64url.ts",
+      "specifier": "../../util/base64url.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 13
+    },
+    {
+      "from": "src/jwe/general/encrypt.ts",
+      "to": "src/lib/jwe_encrypt.ts",
+      "specifier": "../../lib/jwe_encrypt.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 14
+    },
+    {
+      "from": "src/jwe/general/encrypt.ts",
+      "to": "src/lib/key_management.ts",
+      "specifier": "../../lib/key_management.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 15
+    },
+    {
+      "from": "src/jwe/general/encrypt.ts",
+      "to": "src/lib/jwe_algorithms.ts",
+      "specifier": "../../lib/jwe_algorithms.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 17
+    },
+    {
+      "from": "src/jwk/embedded.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 7
+    },
+    {
+      "from": "src/jwk/embedded.ts",
+      "to": "src/lib/key.ts",
+      "specifier": "../lib/key.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 8
+    },
+    {
+      "from": "src/jwk/embedded.ts",
+      "to": "src/lib/jws_algorithms.ts",
+      "specifier": "../lib/jws_algorithms.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 9
+    },
+    {
+      "from": "src/jwk/embedded.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jwk/embedded.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "src/jwk/thumbprint.ts",
+      "to": "src/lib/buffer_utils.ts",
+      "specifier": "../lib/buffer_utils.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": "src/jwk/thumbprint.ts",
+      "to": "src/util/base64url.ts",
+      "specifier": "../util/base64url.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 8
+    },
+    {
+      "from": "src/jwk/thumbprint.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 9
+    },
+    {
+      "from": "src/jwk/thumbprint.ts",
+      "to": "src/lib/key.ts",
+      "specifier": "../lib/key.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jwk/thumbprint.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "src/jwk/thumbprint.ts",
+      "to": "src/key/export.ts",
+      "specifier": "../key/export.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 12
+    },
+    {
+      "from": "src/jwk/thumbprint.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 14
+    },
+    {
+      "from": "src/jwks/local.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 7
+    },
+    {
+      "from": "src/jwks/local.ts",
+      "to": "src/lib/key.ts",
+      "specifier": "../lib/key.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 8
+    },
+    {
+      "from": "src/jwks/local.ts",
+      "to": "src/lib/jws_algorithms.ts",
+      "specifier": "../lib/jws_algorithms.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 9
+    },
+    {
+      "from": "src/jwks/local.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "src/jwks/local.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 17
+    },
+    {
+      "from": "src/jwks/remote.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 11
+    },
+    {
+      "from": "src/jwks/remote.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 12
+    },
+    {
+      "from": "src/jwks/remote.ts",
+      "to": "src/jwks/local.ts",
+      "specifier": "./local.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 13
+    },
+    {
+      "from": "src/jwks/remote.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 14
+    },
+    {
+      "from": "src/jws/compact/sign.ts",
+      "to": "",
+      "specifier": "../../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 9
+    },
+    {
+      "from": "src/jws/compact/sign.ts",
+      "to": "src/lib/jws_sign.ts",
+      "specifier": "../../lib/jws_sign.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jws/compact/sign.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "src/jws/compact/verify.ts",
+      "to": "",
+      "specifier": "../../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 9
+    },
+    {
+      "from": "src/jws/compact/verify.ts",
+      "to": "src/lib/jws_verify.ts",
+      "specifier": "../../lib/jws_verify.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jws/flattened/sign.ts",
+      "to": "",
+      "specifier": "../../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 9
+    },
+    {
+      "from": "src/jws/flattened/sign.ts",
+      "to": "src/lib/jws_sign.ts",
+      "specifier": "../../lib/jws_sign.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jws/flattened/sign.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 12
+    },
+    {
+      "from": "src/jws/flattened/verify.ts",
+      "to": "",
+      "specifier": "../../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 9
+    },
+    {
+      "from": "src/jws/flattened/verify.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jws/flattened/verify.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "src/jws/flattened/verify.ts",
+      "to": "src/lib/jws_verify.ts",
+      "specifier": "../../lib/jws_verify.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 12
+    },
+    {
+      "from": "src/jws/general/sign.ts",
+      "to": "",
+      "specifier": "../../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 9
+    },
+    {
+      "from": "src/jws/general/sign.ts",
+      "to": "src/lib/jws_sign.ts",
+      "specifier": "../../lib/jws_sign.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jws/general/sign.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 12
+    },
+    {
+      "from": "src/jws/general/sign.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 13
+    },
+    {
+      "from": "src/jws/general/verify.ts",
+      "to": "",
+      "specifier": "../../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 9
+    },
+    {
+      "from": "src/jws/general/verify.ts",
+      "to": "src/lib/jws_verify.ts",
+      "specifier": "../../lib/jws_verify.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jws/general/verify.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 17
+    },
+    {
+      "from": "src/jws/general/verify.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 18
+    },
+    {
+      "from": "src/jwt/decrypt.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 7
+    },
+    {
+      "from": "src/jwt/decrypt.ts",
+      "to": "src/lib/jwe_decrypt.ts",
+      "specifier": "../lib/jwe_decrypt.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 8
+    },
+    {
+      "from": "src/jwt/decrypt.ts",
+      "to": "src/lib/jwt_claims_set.ts",
+      "specifier": "../lib/jwt_claims_set.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jwt/decrypt.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "src/jwt/encrypt.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 7
+    },
+    {
+      "from": "src/jwt/encrypt.ts",
+      "to": "src/lib/jwe_encrypt.ts",
+      "specifier": "../lib/jwe_encrypt.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 8
+    },
+    {
+      "from": "src/jwt/encrypt.ts",
+      "to": "src/lib/jwt_claims_set.ts",
+      "specifier": "../lib/jwt_claims_set.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jwt/encrypt.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "src/jwt/sign.ts",
+      "to": "src/lib/jws_sign.ts",
+      "specifier": "../lib/jws_sign.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": "src/jwt/sign.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 8
+    },
+    {
+      "from": "src/jwt/sign.ts",
+      "to": "src/lib/jwt_claims_set.ts",
+      "specifier": "../lib/jwt_claims_set.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 9
+    },
+    {
+      "from": "src/jwt/sign.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jwt/sign.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 11
+    },
+    {
+      "from": "src/jwt/unsecured.ts",
+      "to": "src/util/base64url.ts",
+      "specifier": "../util/base64url.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": "src/jwt/unsecured.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 9
+    },
+    {
+      "from": "src/jwt/unsecured.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jwt/unsecured.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 17
+    },
+    {
+      "from": "src/jwt/unsecured.ts",
+      "to": "src/lib/jwt_claims_set.ts",
+      "specifier": "../lib/jwt_claims_set.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 18
+    },
+    {
+      "from": "src/jwt/verify.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 7
+    },
+    {
+      "from": "src/jwt/verify.ts",
+      "to": "src/lib/jws_verify.ts",
+      "specifier": "../lib/jws_verify.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 8
+    },
+    {
+      "from": "src/jwt/verify.ts",
+      "to": "src/lib/jwt_claims_set.ts",
+      "specifier": "../lib/jwt_claims_set.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/jwt/verify.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "src/key/export.ts",
+      "to": "src/lib/asn1.ts",
+      "specifier": "../lib/asn1.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/key/export.ts",
+      "to": "src/lib/key.ts",
+      "specifier": "../lib/key.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "src/key/export.ts",
+      "to": "src/util/base64url.ts",
+      "specifier": "../util/base64url.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 12
+    },
+    {
+      "from": "src/key/export.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 14
+    },
+    {
+      "from": "src/key/generate_key_pair.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": "src/key/generate_key_pair.ts",
+      "to": "src/lib/key.ts",
+      "specifier": "../lib/key.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 8
+    },
+    {
+      "from": "src/key/generate_key_pair.ts",
+      "to": "src/lib/key_algorithm.ts",
+      "specifier": "../lib/key_algorithm.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 9
+    },
+    {
+      "from": "src/key/generate_key_pair.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 11
+    },
+    {
+      "from": "src/key/generate_secret.ts",
+      "to": "src/lib/key_algorithm.ts",
+      "specifier": "../lib/key_algorithm.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": "src/key/generate_secret.ts",
+      "to": "src/lib/key.ts",
+      "specifier": "../lib/key.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 8
+    },
+    {
+      "from": "src/key/generate_secret.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 10
+    },
+    {
+      "from": "src/key/import.ts",
+      "to": "src/util/base64url.ts",
+      "specifier": "../util/base64url.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/key/import.ts",
+      "to": "src/lib/asn1.ts",
+      "specifier": "../lib/asn1.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "src/key/import.ts",
+      "to": "src/lib/key.ts",
+      "specifier": "../lib/key.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 12
+    },
+    {
+      "from": "src/key/import.ts",
+      "to": "src/lib/key_algorithm.ts",
+      "specifier": "../lib/key_algorithm.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 13
+    },
+    {
+      "from": "src/key/import.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 14
+    },
+    {
+      "from": "src/key/import.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 15
+    },
+    {
+      "from": "src/key/import.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 17
+    },
+    {
+      "from": "src/lib/asn1.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 1
+    },
+    {
+      "from": "src/lib/asn1.ts",
+      "to": "src/lib/key.ts",
+      "specifier": "./key.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "src/lib/asn1.ts",
+      "to": "src/lib/buffer_utils.ts",
+      "specifier": "./buffer_utils.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "src/lib/asn1.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "src/lib/asn1.ts",
+      "to": "src/lib/key_algorithm.ts",
+      "specifier": "./key_algorithm.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "src/lib/asn1.ts",
+      "to": "src/key/import.ts",
+      "specifier": "../key/import.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
+      "from": "src/lib/content_encryption.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 1
+    },
+    {
+      "from": "src/lib/content_encryption.ts",
+      "to": "src/lib/buffer_utils.ts",
+      "specifier": "./buffer_utils.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "src/lib/content_encryption.ts",
+      "to": "src/lib/key.ts",
+      "specifier": "./key.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "src/lib/content_encryption.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "src/lib/content_encryption.ts",
+      "to": "src/lib/jwe_algorithms.ts",
+      "specifier": "./jwe_algorithms.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "src/lib/deflate.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 1
+    },
+    {
+      "from": "src/lib/deflate.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "src/lib/deflate.ts",
+      "to": "src/lib/buffer_utils.ts",
+      "specifier": "./buffer_utils.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "src/lib/jwe_algorithms.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 1
+    },
+    {
+      "from": "src/lib/jwe_algorithms.ts",
+      "to": "src/lib/key_descriptor.ts",
+      "specifier": "./key_descriptor.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "src/lib/jwe_algorithms.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 4
+    },
+    {
+      "from": "src/lib/jwe_decrypt.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 1
+    },
+    {
+      "from": "src/lib/jwe_decrypt.ts",
+      "to": "src/lib/content_encryption.ts",
+      "specifier": "./content_encryption.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "src/lib/jwe_decrypt.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "./validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "src/lib/jwe_decrypt.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 13
+    },
+    {
+      "from": "src/lib/jwe_decrypt.ts",
+      "to": "src/lib/key_management.ts",
+      "specifier": "./key_management.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 14
+    },
+    {
+      "from": "src/lib/jwe_decrypt.ts",
+      "to": "src/lib/buffer_utils.ts",
+      "specifier": "./buffer_utils.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 15
+    },
+    {
+      "from": "src/lib/jwe_decrypt.ts",
+      "to": "src/lib/key.ts",
+      "specifier": "./key.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 16
+    },
+    {
+      "from": "src/lib/jwe_decrypt.ts",
+      "to": "src/lib/jwe_algorithms.ts",
+      "specifier": "./jwe_algorithms.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 17
+    },
+    {
+      "from": "src/lib/jwe_decrypt.ts",
+      "to": "src/lib/deflate.ts",
+      "specifier": "./deflate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 19
+    },
+    {
+      "from": "src/lib/jwe_encrypt.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 1
+    },
+    {
+      "from": "src/lib/jwe_encrypt.ts",
+      "to": "src/util/base64url.ts",
+      "specifier": "../util/base64url.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "src/lib/jwe_encrypt.ts",
+      "to": "src/lib/content_encryption.ts",
+      "specifier": "./content_encryption.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "src/lib/jwe_encrypt.ts",
+      "to": "src/lib/key_management.ts",
+      "specifier": "./key_management.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "src/lib/jwe_encrypt.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "src/lib/jwe_encrypt.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "./validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
+      "from": "src/lib/jwe_encrypt.ts",
+      "to": "src/lib/buffer_utils.ts",
+      "specifier": "./buffer_utils.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 15
+    },
+    {
+      "from": "src/lib/jwe_encrypt.ts",
+      "to": "src/lib/key.ts",
+      "specifier": "./key.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 16
+    },
+    {
+      "from": "src/lib/jwe_encrypt.ts",
+      "to": "src/lib/jwe_algorithms.ts",
+      "specifier": "./jwe_algorithms.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 17
+    },
+    {
+      "from": "src/lib/jwe_encrypt.ts",
+      "to": "src/lib/deflate.ts",
+      "specifier": "./deflate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 19
+    },
+    {
+      "from": "src/lib/jws_algorithms.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 1
+    },
+    {
+      "from": "src/lib/jws_algorithms.ts",
+      "to": "src/lib/key_descriptor.ts",
+      "specifier": "./key_descriptor.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "src/lib/jws_sign.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 1
+    },
+    {
+      "from": "src/lib/jws_sign.ts",
+      "to": "src/util/base64url.ts",
+      "specifier": "../util/base64url.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "src/lib/jws_sign.ts",
+      "to": "src/lib/jws_algorithms.ts",
+      "specifier": "./jws_algorithms.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "src/lib/jws_sign.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "./validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "src/lib/jws_sign.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 12
+    },
+    {
+      "from": "src/lib/jws_sign.ts",
+      "to": "src/lib/buffer_utils.ts",
+      "specifier": "./buffer_utils.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 13
+    },
+    {
+      "from": "src/lib/jws_sign.ts",
+      "to": "src/lib/key.ts",
+      "specifier": "./key.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 14
+    },
+    {
+      "from": "src/lib/jws_verify.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 1
+    },
+    {
+      "from": "src/lib/jws_verify.ts",
+      "to": "src/lib/jws_algorithms.ts",
+      "specifier": "./jws_algorithms.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "src/lib/jws_verify.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "src/lib/jws_verify.ts",
+      "to": "src/lib/buffer_utils.ts",
+      "specifier": "./buffer_utils.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "src/lib/jws_verify.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "./validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "src/lib/jws_verify.ts",
+      "to": "src/lib/key.ts",
+      "specifier": "./key.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 16
+    },
+    {
+      "from": "src/lib/jwt_claims_set.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 1
+    },
+    {
+      "from": "src/lib/jwt_claims_set.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "src/lib/jwt_claims_set.ts",
+      "to": "src/lib/buffer_utils.ts",
+      "specifier": "./buffer_utils.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "src/lib/jwt_claims_set.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "./validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "src/lib/key.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "./validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 1
+    },
+    {
+      "from": "src/lib/key.ts",
+      "to": "src/util/base64url.ts",
+      "specifier": "../util/base64url.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "src/lib/key.ts",
+      "to": "src/lib/key_descriptor.ts",
+      "specifier": "./key_descriptor.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "src/lib/key.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "src/lib/key.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 5
+    },
+    {
+      "from": "src/lib/key_algorithm.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 1
+    },
+    {
+      "from": "src/lib/key_algorithm.ts",
+      "to": "src/lib/key_descriptor.ts",
+      "specifier": "./key_descriptor.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "src/lib/key_algorithm.ts",
+      "to": "src/lib/jws_algorithms.ts",
+      "specifier": "./jws_algorithms.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "src/lib/key_algorithm.ts",
+      "to": "src/lib/jwe_algorithms.ts",
+      "specifier": "./jwe_algorithms.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "src/lib/key_management.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 1
+    },
+    {
+      "from": "src/lib/key_management.ts",
+      "to": "src/util/base64url.ts",
+      "specifier": "../util/base64url.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "src/lib/key_management.ts",
+      "to": "src/lib/key.ts",
+      "specifier": "./key.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "src/lib/key_management.ts",
+      "to": "src/lib/jwe_algorithms.ts",
+      "specifier": "./jwe_algorithms.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 13
+    },
+    {
+      "from": "src/lib/key_management.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 20
+    },
+    {
+      "from": "src/lib/key_management.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "./validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 21
+    },
+    {
+      "from": "src/lib/key_management.ts",
+      "to": "src/lib/buffer_utils.ts",
+      "specifier": "./buffer_utils.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 22
+    },
+    {
+      "from": "src/lib/key_management.ts",
+      "to": "src/lib/content_encryption.ts",
+      "specifier": "./content_encryption.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 23
+    },
+    {
+      "from": "src/lib/validate.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 1
+    },
+    {
+      "from": "src/lib/validate.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "../util/errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "src/lib/validate.ts",
+      "to": "src/util/base64url.ts",
+      "specifier": "../util/base64url.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "src/lib/validate.ts",
+      "to": "src/lib/buffer_utils.ts",
+      "specifier": "./buffer_utils.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "src/util/base64url.ts",
+      "to": "src/lib/buffer_utils.ts",
+      "specifier": "../lib/buffer_utils.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/util/decode_jwt.ts",
+      "to": "src/util/base64url.ts",
+      "specifier": "./base64url.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": "src/util/decode_jwt.ts",
+      "to": "src/lib/buffer_utils.ts",
+      "specifier": "../lib/buffer_utils.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 8
+    },
+    {
+      "from": "src/util/decode_jwt.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 9
+    },
+    {
+      "from": "src/util/decode_jwt.ts",
+      "to": "src/util/errors.ts",
+      "specifier": "./errors.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "src/util/decode_jwt.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 11
+    },
+    {
+      "from": "src/util/decode_protected_header.ts",
+      "to": "src/lib/validate.ts",
+      "specifier": "../lib/validate.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 7
+    },
+    {
+      "from": "src/util/decode_protected_header.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 8
+    },
+    {
+      "from": "src/util/errors.ts",
+      "to": "",
+      "specifier": "../types.d.ts",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "excluded",
+      "line": 12
+    },
+    {
+      "from": "tap/.browser.ts",
+      "to": "",
+      "specifier": "@playwright/test",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/.browser.ts",
+      "to": "",
+      "specifier": "node:http",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "tap/.browser.ts",
+      "to": "",
+      "specifier": "node:fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "tap/aes.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/aes.ts",
+      "to": "tap/env.ts",
+      "specifier": "./env.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/aes.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/aes.ts",
+      "to": "tap/encrypt.ts",
+      "specifier": "./encrypt.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "tap/aeskw.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/aeskw.ts",
+      "to": "tap/env.ts",
+      "specifier": "./env.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/aeskw.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/aeskw.ts",
+      "to": "tap/encrypt.ts",
+      "specifier": "./encrypt.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "tap/cookbook.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/cookbook.ts",
+      "to": "tap/env.ts",
+      "specifier": "./env.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/cookbook.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/cookbook.ts",
+      "to": "cookbook/jws.mjs",
+      "specifier": "../cookbook/jws.mjs",
+      "kind": "static",
+      "resolved": true,
+      "line": 6
+    },
+    {
+      "from": "tap/cookbook.ts",
+      "to": "cookbook/jwe.mjs",
+      "specifier": "../cookbook/jwe.mjs",
+      "kind": "static",
+      "resolved": true,
+      "line": 8
+    },
+    {
+      "from": "tap/ecdh.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/ecdh.ts",
+      "to": "tap/env.ts",
+      "specifier": "./env.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/ecdh.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/ecdh.ts",
+      "to": "tap/encrypt.ts",
+      "specifier": "./encrypt.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "tap/encrypt.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/encrypt.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/env.ts",
+      "to": "",
+      "specifier": "BOWSER",
+      "kind": "dynamic",
+      "resolved": false,
+      "unresolvedReason": "unsupported",
+      "line": 26
+    },
+    {
+      "from": "tap/general.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/general.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/generate_options.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/generate_options.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/hmac.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/hmac.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/hmac.ts",
+      "to": "tap/sign.ts",
+      "specifier": "./sign.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/jwk.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/jwk.ts",
+      "to": "tap/env.ts",
+      "specifier": "./env.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/jwk.ts",
+      "to": "tap/fixtures.ts",
+      "specifier": "./fixtures.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/jwk.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "tap/jwks.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/jwks.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/jws.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/jws.ts",
+      "to": "tap/env.ts",
+      "specifier": "./env.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/jws.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/jws.ts",
+      "to": "tap/sign.ts",
+      "specifier": "./sign.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "tap/keyobject-stub.ts",
+      "to": "",
+      "specifier": "node:util",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "tap/keyobject-stub.ts",
+      "to": "",
+      "specifier": "node:crypto",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "tap/keyobject-stub.ts",
+      "to": "",
+      "specifier": "node:buffer",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": "tap/noop.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/noop.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/pbes2.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/pbes2.ts",
+      "to": "tap/env.ts",
+      "specifier": "./env.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/pbes2.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/pbes2.ts",
+      "to": "tap/encrypt.ts",
+      "specifier": "./encrypt.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "tap/pem.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/pem.ts",
+      "to": "tap/env.ts",
+      "specifier": "./env.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/pem.ts",
+      "to": "tap/fixtures.ts",
+      "specifier": "./fixtures.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/pem.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "tap/rsaes.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/rsaes.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/rsaes.ts",
+      "to": "tap/encrypt.ts",
+      "specifier": "./encrypt.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/rsaes.ts",
+      "to": "tap/env.ts",
+      "specifier": "./env.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "tap/run-browser.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/run-browser.ts",
+      "to": "tap/run.ts",
+      "specifier": "./run.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/run-browser.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/run-bun.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/run-bun.ts",
+      "to": "tap/run.ts",
+      "specifier": "./run.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/run-bun.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/run-deno.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/run-deno.ts",
+      "to": "tap/run.ts",
+      "specifier": "./run.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/run-deno.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/run-electron.ts",
+      "to": "",
+      "specifier": "electron",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "tap/run-electron.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "tap/run-electron.ts",
+      "to": "tap/run.ts",
+      "specifier": "./run.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "tap/run-electron.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "tap/run-llrt.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/run-llrt.ts",
+      "to": "tap/run.ts",
+      "specifier": "./run.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/run-llrt.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/run-node.ts",
+      "to": "",
+      "specifier": "node:util",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "tap/run-node.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 4
+    },
+    {
+      "from": "tap/run-node.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 6
+    },
+    {
+      "from": "tap/run-node.ts",
+      "to": "tap/run.ts",
+      "specifier": "./run.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 8
+    },
+    {
+      "from": "tap/run-node.ts",
+      "to": "tap/keyobject-stub.ts",
+      "specifier": "./keyobject-stub.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 14
+    },
+    {
+      "from": "tap/run-workerd.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/run-workerd.ts",
+      "to": "tap/run.ts",
+      "specifier": "./run.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/run-workerd.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 3
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "tap/jwks.ts",
+      "specifier": "./jwks.js",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 20
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "tap/noop.ts",
+      "specifier": "./noop.js",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 20
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "tap/aes.ts",
+      "specifier": "./aes.js",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 21
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "tap/aeskw.ts",
+      "specifier": "./aeskw.js",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 22
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "tap/cookbook.ts",
+      "specifier": "./cookbook.js",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 23
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "tap/ecdh.ts",
+      "specifier": "./ecdh.js",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 24
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "tap/general.ts",
+      "specifier": "./general.js",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 25
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "tap/generate_options.ts",
+      "specifier": "./generate_options.js",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 26
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "tap/hmac.ts",
+      "specifier": "./hmac.js",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 27
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "tap/jwk.ts",
+      "specifier": "./jwk.js",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 28
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "tap/jws.ts",
+      "specifier": "./jws.js",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 29
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "tap/pbes2.ts",
+      "specifier": "./pbes2.js",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 30
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "tap/pem.ts",
+      "specifier": "./pem.js",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 31
+    },
+    {
+      "from": "tap/run.ts",
+      "to": "tap/rsaes.ts",
+      "specifier": "./rsaes.js",
+      "kind": "dynamic",
+      "resolved": true,
+      "line": 32
+    },
+    {
+      "from": "tap/sign.ts",
+      "to": "",
+      "specifier": "qunit",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tap/sign.ts",
+      "to": "src/index.ts",
+      "specifier": "../src/index.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 2
+    },
+    {
+      "from": "test/_errors.ts",
+      "to": "",
+      "specifier": "node:assert/strict",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "test/_errors.ts",
+      "to": "",
+      "specifier": "node:assert",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "test/_undici.ts",
+      "to": "",
+      "specifier": "node:module",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "test/_undici.ts",
+      "to": "",
+      "specifier": "node:worker_threads",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "test/_undici.ts",
+      "to": "",
+      "specifier": "node:zlib",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "test-d/api.ts",
+      "to": "",
+      "specifier": "jose",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 6
+    },
+    {
+      "from": "test-d/api.ts",
+      "to": "",
+      "specifier": "jose/key/generate/secret",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 7
+    },
+    {
+      "from": "test-d/api.ts",
+      "to": "",
+      "specifier": "jose/key/import",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 8
+    },
+    {
+      "from": "test-d/api.ts",
+      "to": "",
+      "specifier": "node:crypto",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 15
+    },
+    {
+      "from": "test-d/fallback.ts",
+      "to": "",
+      "specifier": "jose",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "test-d/jwt_context.ts",
+      "to": "",
+      "specifier": "jose",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tools/attw-check.js",
+      "to": "",
+      "specifier": "node:child_process",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 11
+    },
+    {
+      "from": "tools/attw-check.js",
+      "to": "",
+      "specifier": "node:fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 12
+    },
+    {
+      "from": "tools/attw-check.js",
+      "to": "",
+      "specifier": "node:module",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 13
+    },
+    {
+      "from": "tools/attw-check.js",
+      "to": "",
+      "specifier": "node:os",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 14
+    },
+    {
+      "from": "tools/attw-check.js",
+      "to": "",
+      "specifier": "node:path",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 15
+    },
+    {
+      "from": "tools/bundle-report.js",
+      "to": "",
+      "specifier": "node:fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 11
+    },
+    {
+      "from": "tools/bundle-report.js",
+      "to": "",
+      "specifier": "node:path",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 12
+    },
+    {
+      "from": "tools/bundle-report.js",
+      "to": "",
+      "specifier": "node:zlib",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 13
+    },
+    {
+      "from": "tools/bundle-report.js",
+      "to": "",
+      "specifier": "esbuild",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 14
+    },
+    {
+      "from": "tools/bundle-report.js",
+      "to": "tools/export-map.js",
+      "specifier": "./export-map.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 15
+    },
+    {
+      "from": "tools/check-declaration-entries.js",
+      "to": "",
+      "specifier": "node:fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    },
+    {
+      "from": "tools/check-declaration-entries.js",
+      "to": "",
+      "specifier": "node:path",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "tools/check-package-exports.js",
+      "to": "",
+      "specifier": "node:child_process",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "tools/check-package-exports.js",
+      "to": "",
+      "specifier": "node:fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 5
+    },
+    {
+      "from": "tools/check-package-exports.js",
+      "to": "",
+      "specifier": "node:os",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 6
+    },
+    {
+      "from": "tools/check-package-exports.js",
+      "to": "",
+      "specifier": "node:path",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 7
+    },
+    {
+      "from": "tools/check-package-exports.js",
+      "to": "",
+      "specifier": "node:url",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 8
+    },
+    {
+      "from": "tools/check-package-exports.js",
+      "to": "",
+      "specifier": "typescript",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 9
+    },
+    {
+      "from": "tools/check-package-exports.js",
+      "to": "tools/export-map.js",
+      "specifier": "./export-map.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 10
+    },
+    {
+      "from": "tools/check-package-exports.js",
+      "to": "tools/publish.cjs",
+      "specifier": "./publish.cjs",
+      "kind": "static",
+      "resolved": true,
+      "line": 11
+    },
+    {
+      "from": "tools/check-package-exports.js",
+      "to": "",
+      "specifier": "pathToFileURL(implementation).href",
+      "kind": "dynamic",
+      "resolved": false,
+      "unresolvedReason": "unsupported",
+      "line": 101
+    },
+    {
+      "from": "tools/check-subpaths.js",
+      "to": "",
+      "specifier": "node:fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "tools/check-subpaths.js",
+      "to": "tools/export-map.js",
+      "specifier": "./export-map.js",
+      "kind": "static",
+      "resolved": true,
+      "line": 5
+    },
+    {
+      "from": "tools/declaration-comments.js",
+      "to": "",
+      "specifier": "node:fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 40
+    },
+    {
+      "from": "tools/declaration-comments.js",
+      "to": "",
+      "specifier": "node:path",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 41
+    },
+    {
+      "from": "tools/minify-syntax.js",
+      "to": "",
+      "specifier": "node:fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tools/minify-syntax.js",
+      "to": "",
+      "specifier": "node:fs/promises",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "tools/minify-syntax.js",
+      "to": "",
+      "specifier": "esbuild",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 4
+    },
+    {
+      "from": "tools/test.js",
+      "to": "",
+      "specifier": "node:fs",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 1
+    },
+    {
+      "from": "tools/test.js",
+      "to": "",
+      "specifier": "node:path",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 2
+    },
+    {
+      "from": "tools/test.js",
+      "to": "",
+      "specifier": "node:child_process",
+      "kind": "static",
+      "resolved": false,
+      "unresolvedReason": "external",
+      "line": 3
+    }
+  ],
+  "coverage": {
+    "totalImports": 363,
+    "resolved": 250,
+    "external": 70,
+    "unresolved": 43,
+    "unresolvedByReason": {
+      "external": 70,
+      "missing": 0,
+      "ambiguous": 0,
+      "excluded": 41,
+      "unsupported": 2,
+      "not_a_module": 0,
+      "barrel_unresolved": 0
+    },
+    "unresolvedExamples": [
+      {
+        "from": "src/index.ts",
+        "specifier": "./types.d.ts",
+        "reason": "excluded",
+        "line": 87
+      },
+      {
+        "from": "src/jwe/compact/decrypt.ts",
+        "specifier": "../../types.d.ts",
+        "reason": "excluded",
+        "line": 11
+      },
+      {
+        "from": "src/jwe/compact/encrypt.ts",
+        "specifier": "../../types.d.ts",
+        "reason": "excluded",
+        "line": 9
+      },
+      {
+        "from": "src/jwe/flattened/decrypt.ts",
+        "specifier": "../../types.d.ts",
+        "reason": "excluded",
+        "line": 9
+      },
+      {
+        "from": "src/jwe/flattened/encrypt.ts",
+        "specifier": "../../types.d.ts",
+        "reason": "excluded",
+        "line": 12
+      },
+      {
+        "from": "src/jwe/general/decrypt.ts",
+        "specifier": "../../types.d.ts",
+        "reason": "excluded",
+        "line": 21
+      },
+      {
+        "from": "src/jwe/general/encrypt.ts",
+        "specifier": "../../types.d.ts",
+        "reason": "excluded",
+        "line": 9
+      },
+      {
+        "from": "src/jwk/embedded.ts",
+        "specifier": "../types.d.ts",
+        "reason": "excluded",
+        "line": 7
+      },
+      {
+        "from": "src/jwk/thumbprint.ts",
+        "specifier": "../types.d.ts",
+        "reason": "excluded",
+        "line": 14
+      },
+      {
+        "from": "src/jwks/local.ts",
+        "specifier": "../types.d.ts",
+        "reason": "excluded",
+        "line": 7
+      },
+      {
+        "from": "src/jwks/remote.ts",
+        "specifier": "../types.d.ts",
+        "reason": "excluded",
+        "line": 11
+      },
+      {
+        "from": "src/jws/compact/sign.ts",
+        "specifier": "../../types.d.ts",
+        "reason": "excluded",
+        "line": 9
+      },
+      {
+        "from": "src/jws/compact/verify.ts",
+        "specifier": "../../types.d.ts",
+        "reason": "excluded",
+        "line": 9
+      },
+      {
+        "from": "src/jws/flattened/sign.ts",
+        "specifier": "../../types.d.ts",
+        "reason": "excluded",
+        "line": 9
+      },
+      {
+        "from": "src/jws/flattened/verify.ts",
+        "specifier": "../../types.d.ts",
+        "reason": "excluded",
+        "line": 9
+      },
+      {
+        "from": "src/jws/general/sign.ts",
+        "specifier": "../../types.d.ts",
+        "reason": "excluded",
+        "line": 9
+      },
+      {
+        "from": "src/jws/general/verify.ts",
+        "specifier": "../../types.d.ts",
+        "reason": "excluded",
+        "line": 9
+      },
+      {
+        "from": "src/jwt/decrypt.ts",
+        "specifier": "../types.d.ts",
+        "reason": "excluded",
+        "line": 7
+      },
+      {
+        "from": "src/jwt/encrypt.ts",
+        "specifier": "../types.d.ts",
+        "reason": "excluded",
+        "line": 7
+      },
+      {
+        "from": "src/jwt/sign.ts",
+        "specifier": "../types.d.ts",
+        "reason": "excluded",
+        "line": 11
+      }
+    ]
+  },
+  "fanIn": {
+    "src/util/errors.ts": 32,
+    "src/util/base64url.ts": 12,
+    "src/jwe/compact/decrypt.ts": 1,
+    "src/jwe/flattened/decrypt.ts": 1,
+    "src/jwe/general/decrypt.ts": 1,
+    "src/jwe/general/encrypt.ts": 1,
+    "src/jws/compact/verify.ts": 1,
+    "src/jws/flattened/verify.ts": 1,
+    "src/jws/general/verify.ts": 1,
+    "src/jwt/verify.ts": 1,
+    "src/jwt/decrypt.ts": 1,
+    "src/jwe/compact/encrypt.ts": 1,
+    "src/jwe/flattened/encrypt.ts": 1,
+    "src/jws/compact/sign.ts": 1,
+    "src/jws/flattened/sign.ts": 1,
+    "src/jws/general/sign.ts": 1,
+    "src/jwt/sign.ts": 1,
+    "src/jwt/encrypt.ts": 1,
+    "src/jwk/thumbprint.ts": 1,
+    "src/jwk/embedded.ts": 1,
+    "src/jwks/local.ts": 2,
+    "src/jwks/remote.ts": 1,
+    "src/jwt/unsecured.ts": 1,
+    "src/key/export.ts": 2,
+    "src/key/import.ts": 2,
+    "src/util/decode_protected_header.ts": 1,
+    "src/util/decode_jwt.ts": 1,
+    "src/key/generate_key_pair.ts": 1,
+    "src/key/generate_secret.ts": 1,
+    "src/lib/jwe_decrypt.ts": 4,
+    "src/lib/validate.ts": 27,
+    "src/lib/jwe_encrypt.ts": 4,
+    "src/lib/jwe_algorithms.ts": 7,
+    "src/lib/content_encryption.ts": 4,
+    "src/lib/key_management.ts": 3,
+    "src/lib/key.ts": 14,
+    "src/lib/jws_algorithms.ts": 5,
+    "src/lib/buffer_utils.ts": 13,
+    "src/lib/jws_sign.ts": 4,
+    "src/lib/jws_verify.ts": 4,
+    "src/lib/jwt_claims_set.ts": 5,
+    "src/lib/asn1.ts": 2,
+    "src/lib/key_algorithm.ts": 4,
+    "src/lib/key_descriptor.ts": 4,
+    "src/lib/deflate.ts": 2,
+    "tap/env.ts": 9,
+    "src/index.ts": 24,
+    "tap/encrypt.ts": 5,
+    "cookbook/jws.mjs": 1,
+    "cookbook/jwe.mjs": 1,
+    "tap/sign.ts": 2,
+    "tap/fixtures.ts": 2,
+    "tap/run.ts": 7,
+    "tap/keyobject-stub.ts": 1,
+    "tap/jwks.ts": 1,
+    "tap/noop.ts": 1,
+    "tap/aes.ts": 1,
+    "tap/aeskw.ts": 1,
+    "tap/cookbook.ts": 1,
+    "tap/ecdh.ts": 1,
+    "tap/general.ts": 1,
+    "tap/generate_options.ts": 1,
+    "tap/hmac.ts": 1,
+    "tap/jwk.ts": 1,
+    "tap/jws.ts": 1,
+    "tap/pbes2.ts": 1,
+    "tap/pem.ts": 1,
+    "tap/rsaes.ts": 1,
+    "tools/export-map.js": 3,
+    "tools/publish.cjs": 1
+  },
+  "fanOut": {
+    "src/index.ts": 29,
+    "src/jwe/compact/decrypt.ts": 1,
+    "src/jwe/compact/encrypt.ts": 2,
+    "src/jwe/flattened/decrypt.ts": 3,
+    "src/jwe/flattened/encrypt.ts": 2,
+    "src/jwe/general/decrypt.ts": 4,
+    "src/jwe/general/encrypt.ts": 7,
+    "src/jwk/embedded.ts": 4,
+    "src/jwk/thumbprint.ts": 6,
+    "src/jwks/local.ts": 4,
+    "src/jwks/remote.ts": 3,
+    "src/jws/compact/sign.ts": 2,
+    "src/jws/compact/verify.ts": 1,
+    "src/jws/flattened/sign.ts": 2,
+    "src/jws/flattened/verify.ts": 3,
+    "src/jws/general/sign.ts": 3,
+    "src/jws/general/verify.ts": 3,
+    "src/jwt/decrypt.ts": 3,
+    "src/jwt/encrypt.ts": 3,
+    "src/jwt/sign.ts": 4,
+    "src/jwt/unsecured.ts": 4,
+    "src/jwt/verify.ts": 3,
+    "src/key/export.ts": 3,
+    "src/key/generate_key_pair.ts": 3,
+    "src/key/generate_secret.ts": 2,
+    "src/key/import.ts": 6,
+    "src/lib/asn1.ts": 5,
+    "src/lib/content_encryption.ts": 4,
+    "src/lib/deflate.ts": 2,
+    "src/lib/jwe_algorithms.ts": 2,
+    "src/lib/jwe_decrypt.ts": 8,
+    "src/lib/jwe_encrypt.ts": 9,
+    "src/lib/jws_algorithms.ts": 2,
+    "src/lib/jws_sign.ts": 6,
+    "src/lib/jws_verify.ts": 5,
+    "src/lib/jwt_claims_set.ts": 3,
+    "src/lib/key.ts": 4,
+    "src/lib/key_algorithm.ts": 4,
+    "src/lib/key_management.ts": 7,
+    "src/lib/validate.ts": 3,
+    "src/util/base64url.ts": 1,
+    "src/util/decode_jwt.ts": 4,
+    "src/util/decode_protected_header.ts": 1,
+    "tap/aes.ts": 3,
+    "tap/aeskw.ts": 3,
+    "tap/cookbook.ts": 4,
+    "tap/ecdh.ts": 3,
+    "tap/encrypt.ts": 1,
+    "tap/general.ts": 1,
+    "tap/generate_options.ts": 1,
+    "tap/hmac.ts": 2,
+    "tap/jwk.ts": 3,
+    "tap/jwks.ts": 1,
+    "tap/jws.ts": 3,
+    "tap/noop.ts": 1,
+    "tap/pbes2.ts": 3,
+    "tap/pem.ts": 3,
+    "tap/rsaes.ts": 3,
+    "tap/run-browser.ts": 2,
+    "tap/run-bun.ts": 2,
+    "tap/run-deno.ts": 2,
+    "tap/run-electron.ts": 2,
+    "tap/run-llrt.ts": 2,
+    "tap/run-node.ts": 3,
+    "tap/run-workerd.ts": 2,
+    "tap/run.ts": 15,
+    "tap/sign.ts": 1,
+    "tools/bundle-report.js": 1,
+    "tools/check-package-exports.js": 2,
+    "tools/check-subpaths.js": 1
+  },
+  "timestamp": "2026-12-22T13:13:35.351Z",
+  "parserVersion": "1.0.0"
+}
